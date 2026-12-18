@@ -9,7 +9,8 @@ A great visual edit fails if the voice-over sounds like a robotic textbook reade
 Write like a friendly, genuinely excited Indonesian creator recommending a favorite find to a friend — **NOT** like a formal Shopee product description!
 
 ### Natural Rhythm Rules
-1. **Use Real Spoken Indonesian:** `"Lagi cari..."`, `"Kenalin nih..."`, `"Enaknya tuh..."`, `"Ringan banget dipakai..."`, `"Pilihan warnanya keren-keren semua..."`, `"Yuk, cek detailnya di keranjang bawah!"`.
+1. **Rotate Across 28 Hook Patterns (Anti-Monoton):** Never repeat *"Lagi cari..."* on consecutive videos! Pick a fresh psychological family from [06-hook-library-and-layout-variants.md](./06-hook-library-and-layout-variants.md) (*Pain Interrupt*, *POV / Nyesel Baru Tahu*, *Contrarian / Stop-Doing*, *Visual Detail Curiosity*, *Before–After Upgrade*, or *Direct Honest Recommendation*).
+2. **Use Real Spoken Indonesian:** `"Capek nggak sih..."`, `"Asli nyesel baru tahu..."`, `"Kenalin nih..."`, `"Enaknya tuh..."`, `"Ringan banget dipakai..."`, `"Pilihan warnanya keren-keren semua..."`, `"Yuk, cek detailnya di keranjang bawah!"`.
 2. **Write Punctuation for Intonation:**
    - Use **`?`** for rising hook questions (*"Lagi cari sepatu jogging yang super ringan tapi solnya tetap empuk dan nggak bikin kaki sakit?"*).
    - Use **`...`** or **`,`** for natural breathing pauses before a reveal (*"Kenalin nih, ..."*).

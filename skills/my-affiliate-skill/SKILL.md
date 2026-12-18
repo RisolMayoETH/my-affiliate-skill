@@ -25,8 +25,8 @@ Before executing each phase, read the corresponding reference manual inside this
 |---|---|---|
 | **Always** | Every affiliate task | [references/01-rules-and-preferences.md](./references/01-rules-and-preferences.md) |
 | **Phase 1–2** | User sends raw product screenshots / asks for image prompts or uploads generated 2×2 grids | [references/02-photo-prompt-guide.md](./references/02-photo-prompt-guide.md) |
-| **Phase 3** | Copywriting, ElevenLabs VO generation, word timestamps, BGM & SFX | [references/04-copywriting-voiceover-audio.md](./references/04-copywriting-voiceover-audio.md) |
-| **Phase 4** | Writing/editing Remotion TSX, safe zones, blue palette, motion pacing | [references/03-remotion-editing-architecture.md](./references/03-remotion-editing-architecture.md) |
+| **Phase 3** | Copywriting, Hook Rotation, ElevenLabs VO generation, word timestamps, BGM & SFX | [references/04-copywriting-voiceover-audio.md](./references/04-copywriting-voiceover-audio.md) & [references/06-hook-library-and-layout-variants.md](./references/06-hook-library-and-layout-variants.md) |
+| **Phase 4** | Writing/editing Remotion TSX, Layout Variant Rotation (A/B/C), safe zones, blue palette, motion pacing | [references/03-remotion-editing-architecture.md](./references/03-remotion-editing-architecture.md) & [references/06-hook-library-and-layout-variants.md](./references/06-hook-library-and-layout-variants.md) |
 | **Phase 5** | Visual QC, BT.709 rendering, RenderKit ZIP packaging & Google Drive upload | [references/05-rendering-bt709-and-delivery.md](./references/05-rendering-bt709-and-delivery.md) |
 
 ---
@@ -73,7 +73,8 @@ Activate once the user sends back the generated 2×2 grid image(s).
 Follow [references/04-copywriting-voiceover-audio.md](./references/04-copywriting-voiceover-audio.md):
 
 1. **Write a 4-Scene Natural Creator Script (~24–34 seconds total):**
-   - **Scene 1 (`s1_hook`, ~7–9s):** Relatable pain question with rising intonation + warm product reveal (*"Lagi cari ... yang ... tapi nggak bikin ...? Kenalin nih, ...!"*).
+   - Pick a fresh hook from the **28 High-CTR Hook Library** ([references/06-hook-library-and-layout-variants.md](./references/06-hook-library-and-layout-variants.md)) — **never repeat the same hook family** (e.g., *"Lagi cari..."*) on consecutive videos!
+   - **Scene 1 (`s1_hook`, ~7–9s):** Scroll-stopping hook with rising intonation + warm product reveal.
    - **Scene 2 (`s2_feature`, ~7–8s):** Top 2 standout material/functional benefits (natural spoken Indonesian, zero stiff textbook specs).
    - **Scene 3 (`s3_angles`, ~6–7s):** Practical daily use cases, comfort/durability, or multi-angle advantages.
    - **Scene 4 (`s4_cta`, ~5–7s):** Color/variant appeal + mandatory closing line: **`"Yuk, cek detailnya di keranjang bawah!"`**.
@@ -89,7 +90,7 @@ Follow [references/04-copywriting-voiceover-audio.md](./references/04-copywritin
 
 ### Phase 4 — Seamless Dynamic Remotion Composition (9:16 Vertical)
 
-Follow [references/03-remotion-editing-architecture.md](./references/03-remotion-editing-architecture.md) and start from [templates/AffiliateAdTemplate.tsx](./templates/AffiliateAdTemplate.tsx):
+Follow [references/03-remotion-editing-architecture.md](./references/03-remotion-editing-architecture.md), choose the next **Seamless Layout Variant** (`Variant A: classic-dynamic-showcase`, `Variant B: before-after-upgrade`, or `Variant C: three-reasons-editorial` from [references/06-hook-library-and-layout-variants.md](./references/06-hook-library-and-layout-variants.md)), and start from [templates/AffiliateAdTemplate.tsx](./templates/AffiliateAdTemplate.tsx):
 
 1. **Canvas & Shopee `20:9` Safe Zone Lock:**
    - Canvas: `1080×1920`, `30 fps`, `durationInFrames = TOTAL_FRAMES`.

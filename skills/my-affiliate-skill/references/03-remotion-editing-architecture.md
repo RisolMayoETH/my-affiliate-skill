@@ -76,6 +76,8 @@ Never rely on one static motion! Rotate across all 6 modes so every 2–3 second
 
 ## 3. Exact 4-Scene Choreography & Pacing Blueprint (~26–34s)
 
+> **Batch Layout Rotation:** Rotate between **Variant A (`classic-dynamic-showcase`, detailed below)**, **Variant B (`before-after-upgrade`)**, and **Variant C (`three-reasons-editorial`)** defined in [06-hook-library-and-layout-variants.md](./06-hook-library-and-layout-variants.md) so consecutive videos stay fresh and varied while remaining 100% seamless and box-free.
+
 Calculate scene boundaries directly from `SCENES` inside `<slug>Transcript.ts` so every visual cut lands cleanly on the natural pause between VO sentences.
 
 ### Scene 1 — Dynamic Opening Hook (`0.0s .. ~9.0s`, NEVER Static!)

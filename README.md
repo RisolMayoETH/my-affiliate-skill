@@ -19,7 +19,8 @@ my-affiliate-skill/
         │   ├── 02-photo-prompt-guide.md      # Detailed 2x2 studio grid prompting (100% full uncropped, #FFFFFF)
         │   ├── 03-remotion-editing-architecture.md  # Seamless multiply stage, AntiBleedShield, 6 motion modes, 4-scene pacing
         │   ├── 04-copywriting-voiceover-audio.md    # Expressive Indonesian copywriting, Mona ElevenLabs tuning, SFX/BGM mix
-        │   └── 05-rendering-bt709-and-delivery.md   # Visual QC gates, BT.709 color lock, RenderKit ZIP & Google Drive upload
+        │   ├── 05-rendering-bt709-and-delivery.md   # Visual QC gates, BT.709 color lock, RenderKit ZIP & Google Drive upload
+        │   └── 06-hook-library-and-layout-variants.md  # 28 High-CTR Indonesian hooks + 3 seamless no-box layout variants (A/B/C)
         ├── scripts/
         │   ├── slice-2x2-grid.mjs            # Auto-slices 2x2 grids (gutter trim + pure #FFFFFF white-floor cleanup)
         │   ├── generate-vo.mjs               # ElevenLabs Mona /with-timestamps VO + 30fps word-level Transcript.ts
