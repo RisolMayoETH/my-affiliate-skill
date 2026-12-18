@@ -82,7 +82,7 @@ Rotate **Variant A → Variant B → Variant C** sequentially across every batch
 ### Variant A — `classic-dynamic-showcase` (Standard Kipas Angin / Kabel Data / Oldiac)
 - **Best for:** All-around hero launches (shoes, sandals, bags, gadgets).
 - **Scene 1 (Hook):** 4-angle flash → Pain headline + crimson pill + animated diagonal strikethrough slash (`rotate(-2.6deg)`) → Mid-hook angle swap (`popTilt`) + sweeping highlight marker bar (`hlBar`).
-- **Scene 2 (Feature Deep-Dive):** `detailZoom` (Feature 1) → `slideRight` (Feature 2) + full-width dark navy bottom HUD (`top: 992`).
+- **Scene 2 (Feature Deep-Dive):** 4 snappy product cuts (`detailZoom` / `slideLeft` / `slideRight`) under 2 calm top headlines — **clean unobstructed bottom stage** (NO mid-video bottom HUD bar!).
 - **Scene 3 (Multi-Angle Proof):** 3 snappy beats (`popTilt` → `slideLeft` → `slideRight`) with top `MaskedLine` + dark `PopPill`.
 - **Scene 4 (Color & CTA):** Hero → Full color lineup (`popUp`) + pulsing color swatch pills + single-line orange CTA.
 
@@ -115,7 +115,7 @@ Rotate **Variant A → Variant B → Variant C** sequentially across every batch
   - Beat 1 (`01`): Full HD angle with `detailZoom` + top `MaskedLine` (`01 • [ALASAN PERTAMA]`) + `PopPill`.
   - Beat 2 (`02`): Fresh angle (`slideRight`) + giant watermark `02` + top `MaskedLine` (`02 • [ALASAN KEDUA]`) + `PopPill`.
 - **Scene 3 (Reason `03` + Alternate Colorways):**
-  - Giant watermark `03` behind `AntiBleedShield` + 2 quick alternate colorway/usage angles (`popTilt` → `slideLeft`) + bottom confirmation HUD (`top: 992`).
+  - Giant watermark `03` behind `AntiBleedShield` + 2 quick alternate colorway/usage angles (`popTilt` → `slideLeft`) with clean top headline — **clean unobstructed bottom stage** (NO mid-video bottom HUD bar!).
 - **Scene 4 (3-Check Summary Strip & CTA):**
   - Compact 3-check summary strip (`✓ [Poin 1]  •  ✓ [Poin 2]  •  ✓ [Poin 3]`, clean white pill with dark border at `top: 315`) directly above the full colorway lineup (`mode="popUp"`) + mandatory single-line orange CTA **`CEK DETAILNYA DI KERANJANG BAWAH ↓`**.
 

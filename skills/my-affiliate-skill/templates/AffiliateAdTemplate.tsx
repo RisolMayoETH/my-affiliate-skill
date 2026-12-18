@@ -330,10 +330,9 @@ const Scene1Hook: React.FC = () => {
   );
 };
 
-// Scene 2: Decoupled Cadence — 4 Snappy Product Cuts (2.0-2.3s) + ONLY 2 Calm Readable Headlines (4.0s+)
+// Scene 2: Decoupled Cadence — 4 Snappy Product Cuts (2.0-2.3s) + ONLY 2 Calm Readable Headlines (4.0s+) + Clean Bottom Stage
 const Scene2Feature: React.FC = () => {
   const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
   const productBeats = [
     { from: 0, img: "07-front-hd.png", mode: "detailZoom" as MotionMode, origin: "50% 60%" },
     { from: 64, img: "05-alt1.png", mode: "slideLeft" as MotionMode, origin: "50% 50%" },
@@ -350,18 +349,17 @@ const Scene2Feature: React.FC = () => {
   const nextFrom = pIdx + 1 < productBeats.length ? productBeats[pIdx + 1].from : 250;
   const hIdx = f < headers[1].from ? 0 : 1;
   const h = headers[hIdx];
-  const hudIn = spring({ frame: Math.max(0, f - 16), fps, config: { damping: 14, stiffness: 215 } });
 
   return (
     <StageCanvas>
       <KineticMarquee text="BAHAN PREMIUM" top={475} speed={2.4} />
       <KineticMarquee text="NYAMAN DIPAKAI" top={730} speed={-1.9} />
-      <AntiBleedShield cy={720} r={355} />
-      <StudioHalo cx={SAFE_CX} cy={720} r={300} />
+      <AntiBleedShield cy={730} r={355} />
+      <StudioHalo cx={SAFE_CX} cy={730} r={305} />
 
-      <DynamicProduct key={`s2-${pIdx}`} src={`${SLUG}/studio/${b.img}`} top={410} width={755} height={575} startFrame={b.from} duration={nextFrom - b.from} mode={b.mode} origin={b.origin} />
+      <DynamicProduct key={`s2-${pIdx}`} src={`${SLUG}/studio/${b.img}`} top={425} width={760} height={630} startFrame={b.from} duration={nextFrom - b.from} mode={b.mode} origin={b.origin} />
 
-      {/* Decoupled Calm Headline: max 2 headers so viewer reads effortlessly */}
+      {/* Decoupled Calm Headline: max 2 headers so viewer reads effortlessly; ZERO bottom caption/HUD bar */}
       <div key={`s2-hdr-${hIdx}`} style={{ position: "absolute", left: SAFE_L, width: SAFE_W, top: 228, textAlign: "center" }}>
         <MaskedLine delay={h.from + 2}>
           <div style={{ fontFamily: FONTS.headline, fontSize: h.fontSize, lineHeight: 0.98, color: C.ink, whiteSpace: "nowrap" }}>{h.title}</div>
@@ -369,18 +367,6 @@ const Scene2Feature: React.FC = () => {
         <div style={{ marginTop: 10 }}>
           <PopPill delay={h.from + 10} bg={C.accent}>{h.pill}</PopPill>
         </div>
-      </div>
-
-      <div
-        style={{
-          position: "absolute", left: SAFE_L + 16, width: SAFE_W - 32, top: 992, padding: "16px 26px", borderRadius: 26,
-          background: "rgba(11,30,56,0.95)", border: `3px solid ${C.blue}`, display: "flex", justifyContent: "space-between", alignItems: "center",
-          boxShadow: "0 18px 36px rgba(11,30,56,0.22)",
-          transform: `translateY(${interpolate(hudIn, [0, 1], [58, 0])}px)`, opacity: interpolate(hudIn, [0, 0.3], [0, 1], clamp),
-        }}
-      >
-        <span style={{ fontFamily: FONTS.body, fontSize: 21, fontWeight: 900, color: "#FFF" }}>RINGKASAN FITUR UTAMA</span>
-        <span style={{ fontFamily: FONTS.body, fontSize: 20, fontWeight: 900, color: "#86EFAC" }}>TERBUKTI NYAMAN ✓</span>
       </div>
       <SlashWipe colorA={C.blue} colorB={C.ink} />
     </StageCanvas>

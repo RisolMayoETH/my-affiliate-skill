@@ -10,14 +10,14 @@ Never ship a video or RenderKit ZIP blind! Always run:
 1. **TypeScript Check:** `npx tsc --noEmit` → MUST exit `0`.
 2. **Extract 6–8 Verification Keyframes** using `remotion still` across all 4 scenes:
    - Scene 1: Pain + slash frame (e.g., `f=104`) AND Solution hero reveal frame (e.g., `f=180`).
-   - Scene 2: `detailZoom` frame + HUD AND Beat 2 slide frame.
+   - Scene 2: `detailZoom` frame (confirm clean empty space beneath product — zero mid-video bottom bar) AND Beat 3 slide frame.
    - Scene 3: Multi-angle showcase frame(s).
    - Scene 4: Color swatches + lineup + closing CTA frame (`TOTAL_FRAMES - 35`).
 3. **Inspect Every Single Image** with your vision tool and verify:
    - [ ] Pure white `#FFFFFF` center stage blends seamlessly — ZERO faint gray box border around any product.
    - [ ] `AntiBleedShield` prevents `KineticMarquee` text from bleeding through light/white products.
    - [ ] ZERO product parts are cropped awkwardly at image edges.
-   - [ ] All headlines, pills, HUD, swatches, and CTA fit cleanly inside `x=135..915`, `y=228..1118` with zero clipping or overlap.
+   - [ ] All headlines, pills, swatches, and Scene 4 CTA fit cleanly inside `x=135..915`, `y=228..1118` with zero clipping or overlap, and **ZERO mid-video bottom caption/HUD bars** appear under the product in Scenes 1–3.
    - [ ] ZERO tiny clutter codes (`NO. 01`, SKU codes) and ZERO promo spam (`Diskon`, `Mall ORI`, `Garansi`, `Flash Sale`).
    - [ ] Closing CTA reads cleanly in 1 line: `CEK DETAILNYA DI KERANJANG BAWAH ↓`.
 

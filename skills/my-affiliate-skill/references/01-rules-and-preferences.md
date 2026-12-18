@@ -14,6 +14,7 @@ Every agent using `my-affiliate-skill` MUST treat these rules as hard acceptance
 | **Opening Hook** | Dynamic 3-stage hook: **4-angle rapid beat-flash (`0.0–0.8s`)** → **pain headline + animated diagonal strikethrough slash** → **mid-hook angle swap (`popTilt`) + highlight bar**. | Never hold 1 static product image through the opening hook. |
 | **Pacing & Readability** | **Decoupled Cadence:** Switch **product photo/camera angle every 1.8–2.6s** (12–13 beats via `detailZoom`, `panAcross`, `pullOut`) while holding **top headlines calmly for 3.5–5.0s** (max 1–2 headlines per scene). | Never leave 1 product angle static for >4s, AND **never swap top headlines every 2s** on every photo cut (causes reading fatigue/dizziness). |
 | **On-Screen Copy** | Bold, punchy, scannable `Anton` headlines + short `Plus Jakarta Sans` benefit pills (max 2–5 words). | Never add tiny clutter (`NO. 01`, SKU/model codes like `iMFG-SCC` / `YLE-01`, `10RB+ TERJUAL`) or promo spam (`Diskon 60%`, `Mall ORI`, `Garansi`, `Flash Sale`, `Star+ Seller`). |
+| **Bottom Space** | Keep the area underneath the product **100% clean & empty in Scenes 1–3**; only show the single-line closing CTA in Scene 4. | Never render mid-video bottom caption bars, dark HUD strips, or spec bars below the product in Scenes 1–3. |
 | **Closing CTA** | Single-line clean orange gradient pill: **`CEK DETAILNYA DI KERANJANG BAWAH ↓`**. | Never add multi-line store badges, fake price slash tags, or `"Klik keranjang oranye sekarang juga..."` clutter. |
 | **Voice Over** | Natural, lively conversational Bahasa Indonesia creator tone via ElevenLabs **Mona** (`stability: 0.28`, `style: 0.70`, `speed: 1.14`). | Never write stiff spec-sheet sentences or use flat/robotic high-stability TTS settings. |
 | **Format & Color** | **9:16 Native Vertical ONLY (`1080×1920`, `30fps`)**, Shopee `20:9` Safe Zone, **Broadcast BT.709 `yuv420p` color lock**. | Never export 16:9 letterboxed affiliate videos or raw uncalibrated full-range Rec.601 MP4s (they look washed out on Shopee Video). |
@@ -39,7 +40,7 @@ export const SAFE_BOTTOM = 1118;    // Bottom-most HUD / CTA bottom edge: y <= 1
 ### Vertical Band Map (Inside Safe Zone)
 - `y = 228..395`: Top Headlines (`MaskedLine`), Pain/Solution Swap, `PopPill` badges, or Color Swatch row.
 - `y = 410..985`: Central Pure-White Hero Product Stage (`AntiBleedShield` at `cy = 695..735`, `r = 345`; `StudioHalo` at `r = 300..308`; `DynamicProduct` `width: 740..780`, `height: 560..635`).
-- `y = 992..1105`: Bottom Feature HUD (`top: 992`) or Closing CTA Button (`top: 996`, height `~90px` → ends cleanly around `y = 1086`, well above `1118`).
+- `y = 996..1105`: **Scene 4 ONLY** — Closing CTA Button (`top: 996`, height `~90px` → ends cleanly around `y = 1086`, well above `1118`). Keep this band **100% empty** in Scenes 1–3 (NO mid-video bottom caption/HUD bars!).
 - `y = 1118..1920`: Intentionally kept clear of critical text/CTA (only smooth gradient bleed into Bright Blue so Shopee's bottom product card, caption, and buttons never cover any text!).
 
 ---

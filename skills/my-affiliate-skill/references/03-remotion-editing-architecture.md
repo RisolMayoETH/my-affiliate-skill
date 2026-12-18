@@ -49,10 +49,11 @@ Every scene MUST follow this exact layering order:
    - **CRITICAL CSS RULE:** Always place `mixBlendMode: "multiply"` directly on the **outer transformed wrapper `div`** (NOT only on the inner `<Img>`), because CSS `transform` creates an isolated stacking context!
    - Use `objectFit: "contain"` inside a generous safe-zone box (`width: 740..780`, `height: 560..635`, centered at `left: SAFE_CX - width / 2`).
 
-6. **Editorial Typography, Pills, HUD & CTA (Layer 6 — Strictly Inside Safe Zone `x=135..915`, `y=228..1118`):**
+6. **Editorial Typography, Pills & Scene 4 CTA (Layer 6 — Strictly Inside Safe Zone `x=135..915`, `y=228..1118`):**
    - Headline font: `'Anton', Impact, sans-serif` (bold, punchy, `whiteSpace: "nowrap"`, `fontSize: 60..80`, sized cleanly so it never exceeds `780px` width).
-   - Body/pill/HUD font: `'Plus Jakarta Sans', 'Segoe UI', sans-serif` (`fontWeight: 800..900`).
+   - Body/pill font: `'Plus Jakarta Sans', 'Segoe UI', sans-serif` (`fontWeight: 800..900`).
    - Animated via `MaskedLine` (spring slide-up from hidden overflow mask) and `PopPill` (spring scale pop `0.55 -> 1`).
+   - **NO Mid-Video Bottom Bar:** Keep the space beneath the product 100% clear during Scenes 1–3 — NEVER place caption strips or dark HUD bars under the product mid-video. Only the closing orange CTA appears at `top: 996` in Scene 4.
 
 7. **`SlashWipe` (Layer 7 — Diagonal Curtain Scene Transition):**
    - Dual skewed ribbons (`skewX(-12deg)`) sweeping cleanly left-to-right across the first `13 frames` (`0.43s`) of Scenes 2, 3, and 4 using `Easing.bezier(0.22, 1, 0.36, 1)`.
@@ -96,10 +97,10 @@ Calculate scene boundaries directly from `SCENES` inside `<slug>Transcript.ts` s
 
 ### Scene 2 — Feature Deep-Dive (`~9.0s .. ~17.5s`)
 - Opens with `SlashWipe` (`colorA={C.blue}`, `colorB={C.ink}`) + `sfx-whoosh-clean.mp3`.
-- **2 Distinct Photo Beats** (switching smoothly every `~3.5–4.2s`, synced to the 2 features mentioned in VO):
-  - **Beat 1:** `mode="detailZoom"` on a full HD shot oriented toward Feature 1 (custom `origin`, e.g., `"50% 60%"` for front mesh/sole/zipper) + `MaskedLine` title + `PopPill` (`bg={C.accent}`).
-  - **Beat 2:** `mode="slideRight"` switching to Feature 2 studio angle + refreshed title & `PopPill` + `sfx-pop-ui.mp3`.
-- **Bottom Contrast HUD (`top: 992`, `width: SAFE_W - 32`):** Sleek dark navy pill (`rgba(11,30,56,0.95)`, `border: 3px solid C.blue`) displaying 1 concise benefit summary on the left + 1 crisp green confirmation (`#86EFAC`) on the right (e.g. `REDAM BENTURAN ✓`).
+- **4 Snappy Product Cuts (`1.8–2.4s`) + ONLY 2 Calm Readable Top Headlines (`4.0–4.5s` each):**
+  - Headline 1 holds steady while Product Beat 1 (`detailZoom` on Feature 1) transitions smoothly into Product Beat 2 (`slideLeft` alternate angle).
+  - Headline 2 holds steady while Product Beat 3 (`slideRight` Feature 2) transitions smoothly into Product Beat 4 (`detailZoom` secondary detail).
+- **Clean Bottom Stage:** Leave the area beneath the product **100% clean and empty** (NO dark HUD bar or bottom caption strip under the product!).
 
 ### Scene 3 — Multi-Angle Benefit Showcase (`~17.5s .. ~25.0s`)
 - Opens with `SlashWipe` (`colorA={C.ink}`, `colorB={C.blue}`) + `sfx-whoosh-clean.mp3`.

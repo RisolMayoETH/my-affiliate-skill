@@ -30,7 +30,8 @@ Follow these non-negotiable rules strictly on EVERY Shopee Video / TikTok Affili
 - **Zero Clutter & Zero Promo Spam:**
   - **FORBIDDEN tiny clutter text:** Never add micro-labels (`NO. 01`), SKU/model codes (`iMFG-SCC`, `YOUNGPRO YLE-01`), sales counters (`10RB+ TERJUAL`), or tiny secondary captions.
   - **FORBIDDEN promo/store spam:** Never add `Diskon 60%`, `Mall ORI`, `Garansi 12 bulan`, `Flash Sale`, `Star+ Seller`, `Gratis Ongkir`, or trust sub-lines.
-- **Mandatory Single-Line Closing CTA:** Always use **`CEK DETAILNYA DI KERANJANG BAWAH ↓`** (synced with the closing VO line).
+- **No Mid-Video Bottom Caption / HUD Bar:** NEVER render any caption strip, benefit bar, or dark HUD pill underneath the product during Scenes 1–3. Keep the space below the product 100% clean until the closing CTA appears in Scene 4.
+- **Mandatory Single-Line Closing CTA:** Always use **`CEK DETAILNYA DI KERANJANG BAWAH ↓`** (synced with the closing VO line) as the ONLY bottom element in Scene 4.
 
 ## 3. Natural, Expressive Indonesian Voice Over (NOT Flat Reading)
 - Write lively, conversational Bahasa Indonesia creator copywriting with rising questions, warm human reactions, and natural spoken pauses (`...`, `?`, `!`) — never stiff textbook spec reading.
