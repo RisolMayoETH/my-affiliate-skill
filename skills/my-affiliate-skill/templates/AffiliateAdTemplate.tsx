@@ -256,31 +256,35 @@ const SlashWipe: React.FC<{ colorA?: string; colorB?: string }> = ({ colorA = C.
   );
 };
 
-// Scene 1: Rapid 4-Angle Flash (0..24) -> Pain + Slash -> Mid-Hook Hero Reveal
+// Scene 1: Rapid 4-Angle Flash (0..24) + 4 Snappy Product Cuts (1.6-2.6s) + ONLY 2 Calm Headlines (Pain -> Solution)
 const Scene1Hook: React.FC = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const flashes = ["02-side.png", "03-feature.png", "05-alt1.png", "06-alt2.png"];
   const isFlash = f < 24;
   const flashIdx = Math.min(3, Math.floor(f / 6));
-  const slash = interpolate(f, [90, 104], [0, 1], clamp);
-  const swapOut = interpolate(f, [122, 132], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
-  const solIn = spring({ frame: Math.max(0, f - 130), fps, config: { damping: 13, stiffness: 225 } });
-  const hlBar = interpolate(f, [152, 172], [0, 100], clamp);
+  const slash = interpolate(f, [132, 148], [0, 1], clamp);
+  const swapOut = interpolate(f, [170, 182], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const solIn = spring({ frame: Math.max(0, f - 180), fps, config: { damping: 13, stiffness: 230 } });
+  const hlBar = interpolate(f, [196, 218], [0, 100], clamp);
 
   return (
     <StageCanvas>
       <KineticMarquee text="TAGLINE PRODUK" top={475} speed={2.6} />
       <KineticMarquee text="NYAMAN & PRAKTIS" top={735} speed={-2.0} />
-      <AntiBleedShield cy={735} r={345} />
+      <AntiBleedShield cy={735} r={355} />
       <StudioHalo cx={SAFE_CX} cy={735} r={308} />
 
       {isFlash ? (
         <DynamicProduct key={`fl-${flashIdx}`} src={`${SLUG}/studio/${flashes[flashIdx]}`} top={430} width={740} height={620} startFrame={flashIdx * 6} duration={6} mode="flash" />
-      ) : f < 130 ? (
-        <DynamicProduct key="pain-prod" src={`${SLUG}/studio/08-rear.png`} top={430} width={750} height={630} startFrame={24} duration={106} mode="slideLeft" />
+      ) : f < 102 ? (
+        <DynamicProduct key="s1-b1" src={`${SLUG}/studio/08-rear.png`} top={430} width={750} height={630} startFrame={24} duration={78} mode="slideLeft" />
+      ) : f < 180 ? (
+        <DynamicProduct key="s1-b2" src={`${SLUG}/studio/02-side.png`} top={430} width={755} height={625} startFrame={102} duration={78} mode="detailZoom" origin="52% 68%" />
+      ) : f < 236 ? (
+        <DynamicProduct key="s1-b3a" src={`${SLUG}/studio/01-hero.png`} top={425} width={760} height={635} startFrame={180} duration={56} mode="popTilt" />
       ) : (
-        <DynamicProduct key="sol-prod" src={`${SLUG}/studio/01-hero.png`} top={425} width={760} height={635} startFrame={130} duration={140} mode="popTilt" />
+        <DynamicProduct key="s1-b3b" src={`${SLUG}/studio/06-alt2.png`} top={425} width={760} height={635} startFrame={236} duration={50} mode="slideRight" />
       )}
 
       <div style={{ position: "absolute", left: SAFE_L, width: SAFE_W, top: 228, textAlign: "center" }}>
@@ -383,33 +387,40 @@ const Scene2Feature: React.FC = () => {
   );
 };
 
-// Scene 3: Multi-Angle Benefit Showcase (3 snappy photo transitions)
+// Scene 3: Decoupled Cadence — 3 Snappy Product Cuts (2.2-2.6s) + ONLY 2 Calm Readable Headlines (3.5-3.8s each)
 const Scene3MultiAngle: React.FC = () => {
   const f = useCurrentFrame();
-  const beats = [
-    { from: 0, img: "03-feature.png", mode: "popTilt" as MotionMode, title: "DETAIL FUNGSIONAL MANTAP", pill: "TAHAN LAMA & PRAKTIS", fontSize: 60 },
-    { from: 76, img: "05-alt1.png", mode: "slideLeft" as MotionMode, title: "COCOK UNTUK HARIAN", pill: "RINGAN & MUDAH DIBAWA", fontSize: 64 },
-    { from: 150, img: "06-alt2.png", mode: "slideRight" as MotionMode, title: "DESAIN BIKIN MAKIN PEDE", pill: "PAS UNTUK SEMUA GAYA", fontSize: 62 },
+  const productBeats = [
+    { from: 0, img: "03-feature.png", mode: "popTilt" as MotionMode },
+    { from: 76, img: "06-alt2.png", mode: "slideLeft" as MotionMode },
+    { from: 146, img: "05-alt1.png", mode: "slideRight" as MotionMode },
   ];
-  let idx = 0;
-  for (let i = 0; i < beats.length; i++) if (f >= beats[i].from) idx = i;
-  const b = beats[idx];
+  const headers = [
+    { from: 0, title: "DETAIL FUNGSIONAL MANTAP", pill: "TAHAN LAMA & PRAKTIS", fontSize: 60 },
+    { from: 98, title: "NYAMAN BUAT HARIAN", pill: "RINGAN & PAS UNTUK SEMUA GAYA", fontSize: 64 },
+  ];
+  let pIdx = 0;
+  for (let i = 0; i < productBeats.length; i++) if (f >= productBeats[i].from) pIdx = i;
+  const b = productBeats[pIdx];
+  const nextFrom = pIdx + 1 < productBeats.length ? productBeats[pIdx + 1].from : 220;
+  const hIdx = f < headers[1].from ? 0 : 1;
+  const h = headers[hIdx];
 
   return (
     <StageCanvas>
       <KineticMarquee text="PRAKTIS HARIAN" top={480} speed={2.5} />
       <KineticMarquee text="DESAIN MODERN" top={735} speed={-2.0} />
-      <AntiBleedShield cy={735} r={345} />
+      <AntiBleedShield cy={735} r={355} />
       <StudioHalo cx={SAFE_CX} cy={735} r={305} />
 
-      <DynamicProduct key={`s3-${idx}`} src={`${SLUG}/studio/${b.img}`} top={425} width={760} height={630} startFrame={b.from} duration={80} mode={b.mode} />
+      <DynamicProduct key={`s3-${pIdx}`} src={`${SLUG}/studio/${b.img}`} top={425} width={760} height={630} startFrame={b.from} duration={nextFrom - b.from} mode={b.mode} />
 
-      <div key={`s3-hdr-${idx}`} style={{ position: "absolute", left: SAFE_L, width: SAFE_W, top: 228, textAlign: "center" }}>
-        <MaskedLine delay={b.from + 2}>
-          <div style={{ fontFamily: FONTS.headline, fontSize: b.fontSize, lineHeight: 0.98, color: C.ink, whiteSpace: "nowrap" }}>{b.title}</div>
+      <div key={`s3-hdr-${hIdx}`} style={{ position: "absolute", left: SAFE_L, width: SAFE_W, top: 228, textAlign: "center" }}>
+        <MaskedLine delay={h.from + 2}>
+          <div style={{ fontFamily: FONTS.headline, fontSize: h.fontSize, lineHeight: 0.98, color: C.ink, whiteSpace: "nowrap" }}>{h.title}</div>
         </MaskedLine>
         <div style={{ marginTop: 10 }}>
-          <PopPill delay={b.from + 10} bg={C.ink}>{b.pill}</PopPill>
+          <PopPill delay={h.from + 10} bg={C.ink}>{h.pill}</PopPill>
         </div>
       </div>
       <SlashWipe colorA={C.ink} colorB={C.blue} />
@@ -417,19 +428,22 @@ const Scene3MultiAngle: React.FC = () => {
   );
 };
 
-// Scene 4: Color Swatches + Lineup + Clean Single-Line Closing CTA
+// Scene 4: panAcross Lineup Sweep -> Hero Pop -> pullOut Wide + Clean Single-Line Closing CTA
 const Scene4ColorsCTA: React.FC = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const beats = [
-    { from: 0, img: "01-hero.png", mode: "slideLeft" as MotionMode },
-    { from: 48, img: "04-lineup.png", mode: "popUp" as MotionMode },
+    { from: 0, img: "04-lineup.png", mode: "panAcross" as MotionMode },
+    { from: 76, img: "01-hero.png", mode: "popTilt" as MotionMode },
+    { from: 142, img: "04-lineup.png", mode: "pullOut" as MotionMode },
   ];
-  const idx = f >= beats[1].from ? 1 : 0;
+  let idx = 0;
+  for (let i = 0; i < beats.length; i++) if (f >= beats[i].from) idx = i;
   const b = beats[idx];
-  const ctaIn = spring({ frame: Math.max(0, f - 105), fps, config: { damping: 13, stiffness: 220 } });
-  const ctaBeat = f > 120 ? 1 + 0.03 * Math.sin((f - 120) * 0.24) : 1;
-  const shineX = interpolate((f - 112) % 52, [0, 26], [-220, 820], clamp);
+  const nextFrom = idx + 1 < beats.length ? beats[idx + 1].from : 250;
+  const ctaIn = spring({ frame: Math.max(0, f - 140), fps, config: { damping: 13, stiffness: 225 } });
+  const ctaBeat = f > 158 ? 1 + 0.03 * Math.sin((f - 158) * 0.24) : 1;
+  const shineX = interpolate((f - 148) % 52, [0, 26], [-220, 820], clamp);
   const arrowY = Math.sin(f * 0.32) * 5;
   const swatches = [
     { lbl: "HITAM", hex: "#18181B" },
@@ -441,10 +455,10 @@ const Scene4ColorsCTA: React.FC = () => {
     <StageCanvas>
       <KineticMarquee text="PILIHAN WARNA KEREN" top={470} speed={2.3} />
       <KineticMarquee text="LANGSUNG CHECKOUT" top={715} speed={-1.8} />
-      <AntiBleedShield cy={695} r={345} />
+      <AntiBleedShield cy={695} r={355} />
       <StudioHalo cx={SAFE_CX} cy={695} r={305} />
 
-      <DynamicProduct key={`s4-${idx}`} src={`${SLUG}/studio/${b.img}`} top={410} width={780} height={560} startFrame={b.from} duration={180} mode={b.mode} />
+      <DynamicProduct key={`s4-${idx}`} src={`${SLUG}/studio/${b.img}`} top={410} width={780} height={560} startFrame={b.from} duration={nextFrom - b.from} mode={b.mode} />
 
       <div style={{ position: "absolute", left: SAFE_L, width: SAFE_W, top: 230, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
         <MaskedLine delay={3}>
