@@ -1,0 +1,9 @@
+node_modules/
+.tmp/
+out/
+.env
+.env.*
+*.mp4
+*.zip
+.DS_Store
+Thumbs.db

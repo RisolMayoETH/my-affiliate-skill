@@ -1,0 +1,130 @@
+---
+name: my-affiliate-skill
+description: >-
+  Complete end-to-end Shopee Video & TikTok Affiliate 9:16 vertical video production skill in Remotion:
+  analyzes raw product screenshots, engineers full-uncropped 2x2 pure-white (#FFFFFF) studio grid photo prompts,
+  slices and cleans studio PNGs, writes natural expressive Bahasa Indonesia creator copywriting + ElevenLabs Mona VO
+  with word-level timestamps, builds seamless no-box dynamic Remotion compositions (Kipas Angin / Kabel Data standard
+  with multiply blend + anti-bleed radial shield + 10-blue palette + Shopee 20:9 safe zone + BT.709 color lock),
+  verifies keyframes visually, and packages portable RenderKit ZIPs for local/cloud rendering and Google Drive upload.
+  Use whenever the user uploads product screenshots, asks for product photo prompts, asks to create or revise
+  Shopee/TikTok affiliate product videos, or wants portable Remotion RenderKit ZIPs.
+---
+
+# My Affiliate Skill (`my-affiliate-skill`)
+
+End-to-end production system for high-converting **9:16 vertical Shopee Video & TikTok Affiliate ads (`1080×1920 @ 30fps`)** built with pure-white studio photography, expressive Indonesian voice-over, seamless no-box Remotion motion graphics, and broadcast BT.709 color-locked delivery.
+
+---
+
+## Mandatory Reference Reading Map
+
+Before executing each phase, read the corresponding reference manual inside this skill directory:
+
+| Phase | Trigger | Required Reference File |
+|---|---|---|
+| **Always** | Every affiliate task | [references/01-rules-and-preferences.md](./references/01-rules-and-preferences.md) |
+| **Phase 1–2** | User sends raw product screenshots / asks for image prompts or uploads generated 2×2 grids | [references/02-photo-prompt-guide.md](./references/02-photo-prompt-guide.md) |
+| **Phase 3** | Copywriting, ElevenLabs VO generation, word timestamps, BGM & SFX | [references/04-copywriting-voiceover-audio.md](./references/04-copywriting-voiceover-audio.md) |
+| **Phase 4** | Writing/editing Remotion TSX, safe zones, blue palette, motion pacing | [references/03-remotion-editing-architecture.md](./references/03-remotion-editing-architecture.md) |
+| **Phase 5** | Visual QC, BT.709 rendering, RenderKit ZIP packaging & Google Drive upload | [references/05-rendering-bt709-and-delivery.md](./references/05-rendering-bt709-and-delivery.md) |
+
+---
+
+## 5-Phase Production Workflow
+
+### Phase 1 — Product Screenshot Intake & 2×2 Studio Grid Prompt Engineering
+
+Activate whenever the user uploads product screenshots (SS) or points to a folder of product screenshots.
+
+1. **Inspect EVERY screenshot firsthand** (read every image). Extract ONLY factual, visible product details:
+   - Exact product category, silhouette, material/texture, visible colorways/variants, key functional parts (straps, zippers, sole pattern, ports, buttons, lids, attachments), and honest selling points.
+   - Never hallucinate specs, wattages, capacities, or colors that are not visible in the screenshots.
+2. **Assign the next color** from the **10 Bright Blue Palette** (`references/01-rules-and-preferences.md`).
+3. **Deliver 1 to 2 Ready-to-Paste Studio Grid Prompts** following [references/02-photo-prompt-guide.md](./references/02-photo-prompt-guide.md):
+   - Each prompt generates **1 image containing a 2×2 grid = 4 distinct studio panels** (aspect ratio **`3:4`**).
+   - **1 prompt = 4 angles** (for simpler products) or **2 prompts = 8 angles** (recommended standard for rich, anti-boring video transitions).
+   - **NON-NEGOTIABLE GUARDRAILS IN EVERY PROMPT:**
+     - **100% pure solid white `#FFFFFF` seamless studio background** (zero tint, zero props/desks/rooms, zero text/labels/watermarks, soft natural contact shadow directly beneath the product only).
+     - **100% full, complete, uncropped product** in every single panel with generous `#FFFFFF` white margin on all 4 sides.
+     - **ZERO macro/cropped shots** — never prompt `"macro close-up"`, `"extreme close-up"`, or partial detail shots that clip the product edge. To highlight details later, capture the full product in crisp HD and zoom in digitally inside Remotion (`mode="detailZoom"`).
+4. **Stop and wait** for the user to generate and send the 2×2 grid image(s) (or generate them yourself if explicitly asked and image generation is available).
+
+---
+
+### Phase 2 — 2×2 Grid Slicing & Pure-White Studio QC
+
+Activate once the user sends back the generated 2×2 grid image(s).
+
+1. **Inspect every generated grid image** before slicing to confirm:
+   - Clean 2×2 quadrants, no cropped product parts, no weird text/watermarks, and bright pure-white background.
+2. **Slice each 2×2 grid into 4 clean HD PNGs** (`01-*.png`..`04-*.png` for Grid A, `05-*.png`..`08-*.png` for Grid B) using the bundled script:
+   ```bash
+   node scripts/slice-2x2-grid.mjs "<gridA.jpg>" "<project>/public/<slug>/studio" 1
+   node scripts/slice-2x2-grid.mjs "<gridB.jpg>" "<project>/public/<slug>/studio" 5
+   ```
+   - The script automatically trims inner grid divider lines (`2.2%` safe gutter inset), normalizes near-white background pixels cleanly to pure `#FFFFFF` so `mixBlendMode: "multiply"` leaves **zero faint gray box borders**, and upscales/preserves crisp HD resolution (`>= 1000px` wide).
+3. **Rename files descriptively** (`01-hero-pair.png`, `02-side-profile.png`, `03-outsole-grip.png`, `04-color-lineup.png`, etc.) and visually verify the sliced PNGs.
+
+---
+
+### Phase 3 — Conversational Indonesian Copywriting & Expressive Mona VO
+
+Follow [references/04-copywriting-voiceover-audio.md](./references/04-copywriting-voiceover-audio.md):
+
+1. **Write a 4-Scene Natural Creator Script (~24–34 seconds total):**
+   - **Scene 1 (`s1_hook`, ~7–9s):** Relatable pain question with rising intonation + warm product reveal (*"Lagi cari ... yang ... tapi nggak bikin ...? Kenalin nih, ...!"*).
+   - **Scene 2 (`s2_feature`, ~7–8s):** Top 2 standout material/functional benefits (natural spoken Indonesian, zero stiff textbook specs).
+   - **Scene 3 (`s3_angles`, ~6–7s):** Practical daily use cases, comfort/durability, or multi-angle advantages.
+   - **Scene 4 (`s4_cta`, ~5–7s):** Color/variant appeal + mandatory closing line: **`"Yuk, cek detailnya di keranjang bawah!"`**.
+2. **Enforce Zero-Spam Copy Hygiene:**
+   - NO model codes (`iMFG-SCC`, `YLE-01`), NO `NO. 01`, NO `10RB+ Terjual`, NO `Diskon 60%`, NO `Mall ORI`, NO `Garansi`, NO `Flash Sale`, NO `Star+ Seller`.
+3. **Generate Expressive Voice Over + Word-Level Timestamps** using `scripts/generate-vo.mjs`:
+   - ElevenLabs Voice **Mona** (`zjmMdjff4JG35O3EQJBV`), model **`eleven_multilingual_v2`**, endpoint `/with-timestamps`.
+   - Settings: `stability: 0.28`, `similarity_boost: 0.78`, `style: 0.70`, `speed: 1.14`, `use_speaker_boost: true`.
+   - Outputs normalized `<slug>-vo.mp3` + `<slug>Transcript.ts` with exact `SCENES` `startFrame`/`endFrame`, word timestamps, and `TOTAL_FRAMES` (`30fps`).
+4. **Stage Audio Assets** in `public/<slug>/audio/`: `bgm.mp3`, `<slug>-vo.mp3`, `sfx-beat-snap.mp3`, `sfx-pop-ui.mp3`, `sfx-whoosh-clean.mp3`.
+
+---
+
+### Phase 4 — Seamless Dynamic Remotion Composition (9:16 Vertical)
+
+Follow [references/03-remotion-editing-architecture.md](./references/03-remotion-editing-architecture.md) and start from [templates/AffiliateAdTemplate.tsx](./templates/AffiliateAdTemplate.tsx):
+
+1. **Canvas & Shopee `20:9` Safe Zone Lock:**
+   - Canvas: `1080×1920`, `30 fps`, `durationInFrames = TOTAL_FRAMES`.
+   - Safe Zone: **`SAFE_L = 135`**, **`SAFE_W = 780`** (`x = 135..915`, `SAFE_CX = 525`), **`y = 228..1118`**. Every headline, pill, product center, HUD, swatch, and CTA MUST live cleanly inside this rectangle so Shopee Video never crops UI edges.
+2. **Seamless No-Box Studio Stage (Exact Layer Stack):**
+   - `StageCanvas`: 6-stop vertical gradient from chosen Bright Blue (`0%`) → `blueMid` (`15%`) → pure `#FFFFFF` (`28%..72%`) → `blueMid` (`85%`) → Bright Blue (`100%`).
+   - Dual opposing `KineticMarquee` watermarks (`Anton`, `146px`, low alpha `0.07–0.09`).
+   - `AntiBleedShield`: circular pure-white radial shield (`borderRadius: "50%"`, `radial-gradient(circle closest-side, #FFFFFF 58%, rgba(255,255,255,0.9) 74%, rgba(255,255,255,0) 100%)`) placed **ABOVE** marquees and **DIRECTLY BEHIND** the product.
+   - `StudioHalo`: subtly rotating thin dual-ring SVG vector halo.
+   - `DynamicProduct`: pure-white studio PNG with **`mixBlendMode: "multiply"` on the outer transformed wrapper `div`**. ZERO boxes, ZERO borders, ZERO rectangular cards.
+3. **Mandatory Dynamic Hook & Anti-Boring Pacing:**
+   - **Scene 1 Hook:** `f=0..24` rapid 4-angle beat-flash (`6 frames` per angle) → `f=24..mid` pain product (`slideLeft`) + pain headline + animated diagonal strikethrough slash → `mid..end` mid-hook photo switch (`popTilt` hero product) + upward text swap + sweeping highlight marker bar (`hlBar`).
+   - **Scene 2–4 Frequent Angle Switches:** Transition to a new studio photo or animated `detailZoom` every **2.0–3.2 seconds**, utilizing **ALL 6–8 sliced studio photos** across the video with varied motion modes (`flash`, `slideLeft`, `slideRight`, `popTilt`, `detailZoom`, `popUp`) and diagonal `SlashWipe` scene cuts.
+   - **Scene 4 CTA:** Clean single-line orange gradient button (`top: 996`) with specular sheen sweep & bouncing arrow: **`CEK DETAILNYA DI KERANJANG BAWAH ↓`**.
+4. **Beat-Locked Audio Mix:**
+   - BGM at `0.16` (fade-in `0..14`, fade-out last `24` frames), VO at `1.0` (`from={8}`), SFX synced to flash hook, solution reveal, scene wipes, angle switches, and CTA pop.
+
+---
+
+### Phase 5 — Visual Keyframe QC, BT.709 RenderKit ZIP & Delivery
+
+Follow [references/05-rendering-bt709-and-delivery.md](./references/05-rendering-bt709-and-delivery.md):
+
+1. **Typecheck & Visual Inspection (MANDATORY):**
+   - Run `npx tsc --noEmit` (must exit `0`).
+   - Render 6–8 verification keyframes covering: Scene 1 flash/pain slash, Scene 1 solution reveal, Scene 2 `detailZoom` + HUD, Scene 3 multi-angle beats, Scene 4 swatches + closing CTA.
+   - Visually inspect EVERY keyframe to confirm:
+     - Zero marquee text bleeding through white/light products.
+     - Zero faint gray square border around any `multiply` product.
+     - Zero clipped headlines or elements outside `x=135..915`, `y=228..1118`.
+     - Zero clutter codes, zero promo spam, crisp single-line CTA.
+2. **BT.709 Broadcast Color-Lock Render (`scripts/render-bt709.mjs`) OR Slim RenderKit ZIP (`scripts/package-renderkit.mjs`):**
+   - If the user wants **ZIP-only delivery** (default for fast batch production): run `package-renderkit.mjs` to verify `0` missing `staticFile()` references, include only active assets in `public/`, attach `README_RENDER.txt` + BT.709 `scripts/render.mjs`, and create `out/<Product-Slug>-9x16-HD-RenderKit.zip`.
+   - If the user wants **rendered MP4**: run `scripts/render-bt709.mjs` (`png` + `bt709` + FFmpeg `yuv420p` `tv` + `bt709` + `h264_metadata` VUI) and verify streams with `ffprobe` + `volumedetect`.
+3. **Google Drive Upload (when requested / active workflow):**
+   - Upload/update the ZIP into the user's Google Drive folder **`Affiliate Not Render`** (replace existing file if revising the same product).
+4. **Report Back Concisely:**
+   - Product name, assigned Blue Palette color, exact duration & frame count, list of studio angles used, ZIP/MP4 path (and Drive link if uploaded), plus optional short Shopee caption + hashtags (<= 150 chars when asked).
