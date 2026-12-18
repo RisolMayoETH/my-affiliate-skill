@@ -59,18 +59,24 @@ Every scene MUST follow this exact layering order:
 
 ---
 
-## 2. The 6 Product Motion Modes (`DynamicProduct`)
+## 2. The 8 Product Motion Modes (`DynamicProduct`)
 
-Never rely on one static motion! Rotate across all 6 modes so every 2–3 second beat feels crisp and energetic:
+Never rely on one static motion! Rotate across all 8 modes so every 1.8–2.6s product cut feels crisp and energetic (using just 8 uncropped HD studio photos to create 12–13 distinct visual moments in 30 seconds):
 
 | Mode | Visual Behavior | Best Used For |
 |---|---|---|
 | `flash` | Rapid punch-down `scale 1.08 -> 0.96` over 6 frames (no float) | Scene 1 opening 4-angle beat-flash (`f=0..24`) |
-| `slideLeft` | Enters from left (`tx: -150 -> 0`, `rot: -5deg -> 0`) + gentle zoom `0.97 -> 1.07` + float | Pain angle, mid-scene fresh colorways |
-| `slideRight` | Enters from right (`tx: +150 -> 0`, `rot: +5deg -> 0`) + gentle zoom `0.97 -> 1.07` + float | Second feature beat, lifestyle angles |
-| `popTilt` | Dynamic spring pop from below (`ty: +70 -> 0`, `rot: -7deg -> 0`, `scale: 0.78 -> 1`) + zoom `0.98 -> 1.10` | Mid-hook solution reveal, bold outsole/hero angles |
-| `detailZoom` | Smooth HD digital zoom-in (`zoom: 0.95 -> 1.24`) anchored to custom `transformOrigin` (e.g. `"50% 60%"` for front mesh or `"50% 35%"` for top handle) | Highlighting specific product details from an uncropped full HD photo! |
-| `popUp` | Clean vertical spring rise (`ty: +65 -> 0`, `scale: 0.85 -> 1`) + subtle zoom `0.96 -> 1.06` | Final full colorway lineup in Scene 4 |
+| `slideLeft` | Enters from left (`tx: -170 -> 0`, `rot: -6deg -> 0`) + gentle zoom `0.97 -> 1.07` + float | Pain angle, mid-scene fresh colorways |
+| `slideRight` | Enters from right (`tx: +170 -> 0`, `rot: +6deg -> 0`) + gentle zoom `0.97 -> 1.07` + float | Second feature beat, lifestyle angles |
+| `popTilt` | Dynamic spring pop from below (`ty: +76 -> 0`, `rot: -8deg -> 0`, `scale: 0.76 -> 1`) + zoom `0.98 -> 1.10` | Mid-hook solution reveal, bold outsole/hero angles |
+| `detailZoom` | Smooth HD virtual-macro zoom-in (`zoom: 1.04 -> 1.32`) anchored to custom `transformOrigin` (e.g. `"50% 62%"` for front mesh or `"60% 66%"` for heel cushion) | Highlighting specific product details from an uncropped full HD photo! |
+| `panAcross` | Horizontal camera sweep (`tx: +105 -> -105`, `scale: 1.24`) gliding smoothly left-to-right across multi-variant lineup | Scene 4 opening sweep across 3–5 colorways |
+| `pullOut` | Smooth wide studio pull-back (`zoom: 1.14 -> 0.99`) revealing the complete product/lineup cleanly | Scene 4 closing reveal right as CTA button springs up |
+| `popUp` | Clean vertical spring rise (`ty: +65 -> 0`, `scale: 0.85 -> 1`) + subtle zoom `0.96 -> 1.06` | Clean centered product showcases |
+
+### MANDATORY Decoupled Visual-vs-Headline Cadence Rule (Zero Reading Fatigue!)
+- **Product Layer (`productBeats`):** Switch angles / camera moves every **`1.8–2.6 seconds`** (`54–78 frames`) so the video stays visually exciting with zero 4–7s static holds.
+- **Top Headline Layer (`headers`):** **ALWAYS DECOUPLE top headlines from `productBeats`!** Keep `headers` in a separate array with **at most 1–2 calm headlines per scene (`3.5–5.0 seconds` each)** synced to full VO clauses. When the product switches angle mid-sentence (e.g. Beat 1 → Beat 2 inside Scene 2), **ONLY `DynamicProduct` animates/switches — the top headline stays steady and easy to read!**
 
 ---
 

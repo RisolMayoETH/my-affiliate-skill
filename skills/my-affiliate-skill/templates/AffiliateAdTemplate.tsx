@@ -124,7 +124,7 @@ const StudioHalo: React.FC<{ cx: number; cy: number; r: number }> = ({ cx, cy, r
   );
 };
 
-type MotionMode = "popUp" | "popTilt" | "slideLeft" | "slideRight" | "detailZoom" | "flash";
+type MotionMode = "popUp" | "popTilt" | "slideLeft" | "slideRight" | "detailZoom" | "panAcross" | "pullOut" | "flash";
 
 const DynamicProduct: React.FC<{
   src: string;
@@ -136,41 +136,47 @@ const DynamicProduct: React.FC<{
   mode?: MotionMode;
   origin?: string;
 }> = ({
-  src, top = 420, width = 760, height = 615, startFrame = 0, duration = 120, mode = "popUp", origin = "50% 50%",
+  src, top = 420, width = 760, height = 615, startFrame = 0, duration = 72, mode = "popUp", origin = "50% 50%",
 }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const lf = Math.max(0, f - startFrame);
-  const enter = spring({ frame: lf, fps, config: { damping: 13, stiffness: 220 } });
+  const enter = spring({ frame: lf, fps, config: { damping: 13, stiffness: 235 } });
 
   let tx = 0;
   let ty = 0;
   let rot = 0;
   let baseScale = 1;
   let zoom = 1;
-  const floatY = mode === "flash" ? 0 : Math.sin(lf * 0.1) * 5;
+  const floatY = mode === "flash" || mode === "panAcross" ? 0 : Math.sin(lf * 0.12) * 5;
 
   if (mode === "flash") {
     baseScale = interpolate(lf, [0, 6], [1.08, 0.96], clamp);
   } else if (mode === "slideRight") {
-    tx = interpolate(enter, [0, 1], [150, 0]);
-    rot = interpolate(enter, [0, 1], [5, 0]);
-    baseScale = interpolate(enter, [0, 1], [0.9, 1]);
+    tx = interpolate(enter, [0, 1], [170, 0]);
+    rot = interpolate(enter, [0, 1], [6, 0]);
+    baseScale = interpolate(enter, [0, 1], [0.88, 1]);
     zoom = interpolate(lf, [0, duration], [0.97, 1.07], { ...clamp, easing: Easing.out(Easing.cubic) });
   } else if (mode === "slideLeft") {
-    tx = interpolate(enter, [0, 1], [-150, 0]);
-    rot = interpolate(enter, [0, 1], [-5, 0]);
-    baseScale = interpolate(enter, [0, 1], [0.9, 1]);
+    tx = interpolate(enter, [0, 1], [-170, 0]);
+    rot = interpolate(enter, [0, 1], [-6, 0]);
+    baseScale = interpolate(enter, [0, 1], [0.88, 1]);
     zoom = interpolate(lf, [0, duration], [0.97, 1.07], { ...clamp, easing: Easing.out(Easing.cubic) });
   } else if (mode === "popTilt") {
-    ty = interpolate(enter, [0, 1], [70, 0]);
-    rot = interpolate(enter, [0, 1], [-7, 0]);
-    baseScale = interpolate(enter, [0, 1], [0.78, 1]);
+    ty = interpolate(enter, [0, 1], [76, 0]);
+    rot = interpolate(enter, [0, 1], [-8, 0]);
+    baseScale = interpolate(enter, [0, 1], [0.76, 1]);
     zoom = interpolate(lf, [0, duration], [0.98, 1.1], { ...clamp, easing: Easing.out(Easing.cubic) });
   } else if (mode === "detailZoom") {
-    ty = interpolate(enter, [0, 1], [48, 0]);
-    baseScale = interpolate(enter, [0, 1], [0.9, 1]);
-    zoom = interpolate(lf, [0, duration], [0.95, 1.24], { ...clamp, easing: Easing.out(Easing.cubic) });
+    ty = interpolate(enter, [0, 1], [34, 0]);
+    baseScale = interpolate(enter, [0, 1], [0.94, 1]);
+    zoom = interpolate(lf, [0, duration], [1.04, 1.32], { ...clamp, easing: Easing.out(Easing.cubic) });
+  } else if (mode === "panAcross") {
+    tx = interpolate(lf, [0, duration], [105, -105], { ...clamp, easing: Easing.inOut(Easing.sin) });
+    baseScale = interpolate(enter, [0, 1], [1.12, 1.24]);
+  } else if (mode === "pullOut") {
+    ty = interpolate(enter, [0, 1], [36, 0]);
+    zoom = interpolate(lf, [0, duration], [1.14, 0.99], { ...clamp, easing: Easing.out(Easing.cubic) });
   } else {
     ty = interpolate(enter, [0, 1], [65, 0]);
     baseScale = interpolate(enter, [0, 1], [0.85, 1]);
@@ -320,33 +326,44 @@ const Scene1Hook: React.FC = () => {
   );
 };
 
-// Scene 2: Feature Deep-Dive (detailZoom + slideRight + Dark Contrast Bottom HUD)
+// Scene 2: Decoupled Cadence — 4 Snappy Product Cuts (2.0-2.3s) + ONLY 2 Calm Readable Headlines (4.0s+)
 const Scene2Feature: React.FC = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const beats = [
-    { from: 0, img: "07-front-hd.png", mode: "detailZoom" as MotionMode, origin: "50% 60%", title: "FITUR UNGGULAN PERTAMA", pill: "DESKRIPSI SINGKAT JELAS", fontSize: 64 },
-    { from: 120, img: "02-side.png", mode: "slideRight" as MotionMode, origin: "50% 50%", title: "FITUR UNGGULAN KEDUA", pill: "MANFAAT NYATA DIPAKAI HARIAN", fontSize: 62 },
+  const productBeats = [
+    { from: 0, img: "07-front-hd.png", mode: "detailZoom" as MotionMode, origin: "50% 60%" },
+    { from: 64, img: "05-alt1.png", mode: "slideLeft" as MotionMode, origin: "50% 50%" },
+    { from: 124, img: "02-side.png", mode: "slideRight" as MotionMode, origin: "50% 50%" },
+    { from: 188, img: "08-rear.png", mode: "detailZoom" as MotionMode, origin: "55% 65%" },
   ];
-  const idx = f < beats[1].from ? 0 : 1;
-  const b = beats[idx];
+  const headers = [
+    { from: 0, title: "FITUR UNGGULAN PERTAMA", pill: "DESKRIPSI SINGKAT JELAS", fontSize: 64 },
+    { from: 124, title: "FITUR UNGGULAN KEDUA", pill: "MANFAAT NYATA DIPAKAI HARIAN", fontSize: 62 },
+  ];
+  let pIdx = 0;
+  for (let i = 0; i < productBeats.length; i++) if (f >= productBeats[i].from) pIdx = i;
+  const b = productBeats[pIdx];
+  const nextFrom = pIdx + 1 < productBeats.length ? productBeats[pIdx + 1].from : 250;
+  const hIdx = f < headers[1].from ? 0 : 1;
+  const h = headers[hIdx];
   const hudIn = spring({ frame: Math.max(0, f - 16), fps, config: { damping: 14, stiffness: 215 } });
 
   return (
     <StageCanvas>
       <KineticMarquee text="BAHAN PREMIUM" top={475} speed={2.4} />
       <KineticMarquee text="NYAMAN DIPAKAI" top={730} speed={-1.9} />
-      <AntiBleedShield cy={720} r={345} />
+      <AntiBleedShield cy={720} r={355} />
       <StudioHalo cx={SAFE_CX} cy={720} r={300} />
 
-      <DynamicProduct key={`s2-${idx}`} src={`${SLUG}/studio/${b.img}`} top={410} width={755} height={575} startFrame={b.from} duration={125} mode={b.mode} origin={b.origin} />
+      <DynamicProduct key={`s2-${pIdx}`} src={`${SLUG}/studio/${b.img}`} top={410} width={755} height={575} startFrame={b.from} duration={nextFrom - b.from} mode={b.mode} origin={b.origin} />
 
-      <div key={`s2-hdr-${idx}`} style={{ position: "absolute", left: SAFE_L, width: SAFE_W, top: 228, textAlign: "center" }}>
-        <MaskedLine delay={b.from + 2}>
-          <div style={{ fontFamily: FONTS.headline, fontSize: b.fontSize, lineHeight: 0.98, color: C.ink, whiteSpace: "nowrap" }}>{b.title}</div>
+      {/* Decoupled Calm Headline: max 2 headers so viewer reads effortlessly */}
+      <div key={`s2-hdr-${hIdx}`} style={{ position: "absolute", left: SAFE_L, width: SAFE_W, top: 228, textAlign: "center" }}>
+        <MaskedLine delay={h.from + 2}>
+          <div style={{ fontFamily: FONTS.headline, fontSize: h.fontSize, lineHeight: 0.98, color: C.ink, whiteSpace: "nowrap" }}>{h.title}</div>
         </MaskedLine>
         <div style={{ marginTop: 10 }}>
-          <PopPill delay={b.from + 10} bg={C.accent}>{b.pill}</PopPill>
+          <PopPill delay={h.from + 10} bg={C.accent}>{h.pill}</PopPill>
         </div>
       </div>
 

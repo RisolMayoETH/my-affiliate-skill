@@ -24,8 +24,9 @@ Follow these non-negotiable rules strictly on EVERY Shopee Video / TikTok Affili
 - **Dynamic Animated Opening Hook (NEVER Static):**
   - Never hold 1 static product photo across the opening hook.
   - Open with a **rapid 4-angle beat-flash (`0.0–0.8s`, 6 frames each)** → **pain headline + animated diagonal strikethrough slash** over a sliding product angle → **mid-hook angle swap (`popTilt`)** + sweeping highlighter marker bar (`hlBar`) when the product solution reveals.
-- **Snappy Anti-Boring Pacing:**
-  - Switch to a fresh studio angle or animated `detailZoom` beat every **2.0–3.2 seconds**, showcasing **all 6–8 generated studio photos** across 4 scenes with varied motion directions (`flash`, `slideLeft`, `slideRight`, `popTilt`, `detailZoom`, `popUp`) and diagonal `SlashWipe` transitions.
+- **Snappy Product Pacing + Calm Readable Headlines (Decoupled Cadence Rule):**
+  - **Product Layer (Fast — every 1.8–2.6s):** Switch the product photo angle or virtual camera move (`flash`, `slideLeft`, `slideRight`, `popTilt`, `detailZoom`, `panAcross`, `pullOut`, `popUp`) every **1.8–2.6 seconds** (~12–13 visual beats in a 30s video) utilizing all 6–8 generated studio photos.
+  - **Top Headline / Caption Layer (Calm — 3.5–5.0s hold):** **ALWAYS DECOUPLE top headlines from rapid product photo switches!** Never change the top headline/pill every 2 seconds (it makes viewers dizzy). Hold each top headline cleanly for **3.5–5.0 seconds** (max **1–2 headlines per scene**, aligned to full VO clauses) while only the product transitions smoothly beneath it.
 - **Zero Clutter & Zero Promo Spam:**
   - **FORBIDDEN tiny clutter text:** Never add micro-labels (`NO. 01`), SKU/model codes (`iMFG-SCC`, `YOUNGPRO YLE-01`), sales counters (`10RB+ TERJUAL`), or tiny secondary captions.
   - **FORBIDDEN promo/store spam:** Never add `Diskon 60%`, `Mall ORI`, `Garansi 12 bulan`, `Flash Sale`, `Star+ Seller`, `Gratis Ongkir`, or trust sub-lines.
