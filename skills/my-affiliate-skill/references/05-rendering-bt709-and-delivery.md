@@ -18,8 +18,8 @@ Never ship a video or RenderKit ZIP blind! Always run:
    - [ ] `AntiBleedShield` prevents `KineticMarquee` text from bleeding through light/white products.
    - [ ] ZERO product parts are cropped awkwardly at image edges.
    - [ ] All headlines, pills, swatches, and Scene 4 CTA fit cleanly inside `x=135..915`, `y=228..1118` with zero clipping or overlap, and **ZERO mid-video bottom caption/HUD bars** appear under the product in Scenes 1–3.
-   - [ ] ZERO tiny clutter codes (`NO. 01`, SKU codes) and ZERO promo spam (`Diskon`, `Mall ORI`, `Garansi`, `Flash Sale`).
-   - [ ] Closing CTA reads cleanly in 1 line using a zero-pressure Click-Curiosity trigger (e.g. `NGGAK HARUS BELI, INTIP AJA ↓` / `TEBAK HARGANYA? CEK DI BAWAH ↓` / `INTIP FOTO ASLI PEMBELI DI BAWAH ↓`) with zero wrapping, zero clipping, and zero hard-sell/promo spam.
+   - [ ] ZERO tiny clutter codes (`NO. 01`, SKU codes), ZERO hard-sell marquees (`LANGSUNG CHECKOUT`), and ZERO promo spam (`Diskon`, `Mall ORI`, `Garansi`, `Flash Sale`).
+   - [ ] Closing CTA appears early enough in Scene 4 (~4.5–5.0s hold), reads cleanly in 1 line with an animated **bottom-left diagonal arrow (`↙`)** pointing toward Shopee's real bottom-left basket, matches Scene 4's trigger visual (`Rp ??.???` / `+ WARNA LAIN` / spy/check header), and has zero wrapping, clipping, or hard-sell spam.
 
 ---
 

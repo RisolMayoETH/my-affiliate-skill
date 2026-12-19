@@ -13,10 +13,10 @@
  *
  * scenes.json format:
  * [
- *   { "id": "s1_hook", "text": "Lagi cari ...? Kenalin nih, ...!" },
- *   { "id": "s2_feature", "text": "Bagian atasnya ...!" },
- *   { "id": "s3_angles", "text": "Dipakai harian ..." },
- *   { "id": "s4_cta", "text": "Pilihan warnanya keren semua! Yuk, cek detailnya di keranjang bawah!" }
+ *   { "id": "s1_hook", "text": "Kira-kira ... sebagus ini harganya berapa? Tunggu deh, lihat dulu detailnya sebentar..." },
+ *   { "id": "s2_feature", "text": "Bahannya ..., belum selesai, bagian ini juga ...!" },
+ *   { "id": "s3_angles", "text": "Pas banget buat kerja, kuliah, sampai jalan santai seharian!" },
+ *   { "id": "s4_cta", "text": "Nggak harus beli kok — coba tebak harganya lalu cek di keranjang bawah, dijamin kaget!" }
  * ]
  */
 

@@ -17,10 +17,10 @@ my-affiliate-skill/
         ├── references/
         │   ├── 01-rules-and-preferences.md   # Hard MUST/NEVER rules, Shopee 20:9 safe zone, 10 Bright Blue Palette
         │   ├── 02-photo-prompt-guide.md      # Detailed 2x2 studio grid prompting (100% full uncropped, #FFFFFF)
-        │   ├── 03-remotion-editing-architecture.md  # Seamless multiply stage, AntiBleedShield, 6 motion modes, 4-scene pacing
-        │   ├── 04-copywriting-voiceover-audio.md    # Expressive Indonesian copywriting, Mona ElevenLabs tuning, SFX/BGM mix
+        │   ├── 03-remotion-editing-architecture.md  # Seamless multiply stage, AntiBleedShield, 8 motion modes, 18-24s high-retention pacing
+        │   ├── 04-copywriting-voiceover-audio.md    # Watch-to-end human psychology copywriting, Mona ElevenLabs tuning, SFX/BGM mix
         │   ├── 05-rendering-bt709-and-delivery.md   # Visual QC gates, BT.709 color lock, RenderKit ZIP & Google Drive upload
-        │   └── 06-hook-library-and-layout-variants.md  # 28 High-CTR hooks + 3 seamless layouts (A/B/C) + 6-Trigger Click-Curiosity CTA Engine
+        │   └── 06-hook-library-and-layout-variants.md  # 34 High-CTR/Open-Loop hooks + 3 seamless layouts + 6-Trigger Click-Curiosity CTA Engine
         ├── scripts/
         │   ├── slice-2x2-grid.mjs            # Auto-slices 2x2 grids (gutter trim + pure #FFFFFF white-floor cleanup)
         │   ├── generate-vo.mjs               # ElevenLabs Mona /with-timestamps VO + 30fps word-level Transcript.ts
@@ -75,10 +75,10 @@ cp /tmp/my-affiliate-skill/rules/affiliate-video-preferences.md .cursor/rules/af
 2. **Seamless No-Box Remotion Architecture ("Kipas Angin / Kabel Data Standard"):**
    - Bright Blue Palette (10 cycling shades) fading smoothly into pure `#FFFFFF` center stage (`28%..72%`).
    - `mixBlendMode: "multiply"` on the outer transformed product wrapper + circular `AntiBleedShield` directly behind the product above `KineticMarquee` watermarks.
-   - Dynamic opening hook (**4-angle rapid beat-flash `0.0–0.8s`** → **pain + diagonal strikethrough slash** → **mid-hook angle swap + highlight bar**) + snappy photo transitions every `2.0–3.2s`.
-   - Zero tiny clutter codes, zero promo/discount/warranty spam, zero mid-video bottom bars, and **100% Click-Curiosity Psychology Single-Line CTAs** rotating 6 behavioral triggers (*`NGGAK HARUS BELI, INTIP AJA ↓`*, *`TEBAK HARGANYA? CEK DI BAWAH ↓`*, *`INTIP FOTO ASLI PEMBELI DI BAWAH ↓`*, *`SIMPAN DULU BIAR NGGAK HILANG ↓`*) engineered to maximize orange-basket taps without hard-sell friction.
-3. **Expressive Indonesian VO (ElevenLabs Mona):**
-   - Conversational Bahasa Indonesia creator script + `eleven_multilingual_v2` (`stability: 0.28`, `similarity_boost: 0.78`, `style: 0.70`, `speed: 1.14`) with word-level `30fps` alignment.
+   - Tight **18–24s high-retention arc** with dynamic opening hooks (**4-angle rapid beat-flash `0.0–0.8s`** → rotating **Curiosity Open-Loop Hook** OR **Pain + diagonal slash** → **mid-hook angle swap + highlight bar**) + decoupled cadence (fast `1.8–2.4s` product cuts under calm `3.5–5.0s` headlines).
+   - Zero tiny clutter codes, zero hard-sell marquees, zero promo/discount/warranty spam, zero mid-video bottom bars, and **100% Click-Curiosity Psychology Scene 4** with trigger-matched visuals (`Rp ??.???` mystery badge, `+ WARNA LAIN` Zeigarnik pill) + single-line orange CTA with a **bottom-left diagonal arrow (`↙`)** pointing straight at Shopee's bottom-left basket (held **4.5–5.0s**).
+3. **Watch-to-End Human Psychology Copywriting & Expressive Indonesian VO (ElevenLabs Mona):**
+   - High-retention 4-beat psychological script (*Open-Loop Hook → Sensory Micro-Proof + Forward Bridge → Identity Mirror + 1 Controlled Mystery → Zero-Pressure Click Payoff*, ~46–62 words) + `eleven_multilingual_v2` (`stability: 0.28`, `similarity_boost: 0.78`, `style: 0.70`, `speed: 1.14`) with word-level `30fps` alignment.
 4. **Shopee Video Safe Zone & Broadcast BT.709 Color Lock:**
    - Strictly `1080×1920 @ 30fps`, all critical UI inside `x=135..915`, `y=228..1118`.
    - `remotion.config.ts` (`png` + `bt709`) + FFmpeg `yuv420p` (`tv` + `bt709` + `h264_metadata` VUI) so bright blues never fade after Shopee Video upload.

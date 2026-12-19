@@ -81,39 +81,49 @@ Never rely on one static motion! Rotate across all 8 modes so every 1.8–2.6s p
 
 ---
 
-## 3. Exact 4-Scene Choreography & Pacing Blueprint (~26–34s)
+## 3. Exact 4-Scene High-Retention Choreography & Pacing Blueprint (`18–24s` Target)
 
+> **Why `18–24s` Beats `33s` for Click-Curiosity:** Tighter videos drive dramatically higher Shopee Video completion rates and hit Scene 4 while curiosity is STILL unresolved (instead of over-explaining every detail until viewers feel no need to tap the basket).
 > **Batch Layout Rotation:** Rotate between **Variant A (`classic-dynamic-showcase`, detailed below)**, **Variant B (`before-after-upgrade`)**, and **Variant C (`three-reasons-editorial`)** defined in [06-hook-library-and-layout-variants.md](./06-hook-library-and-layout-variants.md) so consecutive videos stay fresh and varied while remaining 100% seamless and box-free.
 
 Calculate scene boundaries directly from `SCENES` inside `<slug>Transcript.ts` so every visual cut lands cleanly on the natural pause between VO sentences.
 
-### Scene 1 — Dynamic Opening Hook (`0.0s .. ~9.0s`, NEVER Static!)
+### Scene 1 — Dynamic Opening Hook (`0.0s .. ~5.5–6.0s`, NEVER Static!)
 - **`0.0–0.8s` (`f = 0..24`):** **Rapid 4-Angle Beat-Flash** — 4 distinct studio photos flash at `6 frames` (`0.2s`) each (`mode="flash"`), paired with `sfx-beat-snap.mp3` at `f=0` and `f=12`. Instantly stops the scroll!
-- **`0.8s .. mid-hook` (`f = 24..mid`):** **Relatable Pain Beat** — slides in angle #5 (`mode="slideLeft"`). Top headline (`top: 228`) shows the relatable pain point in 2 lines:
-  - Line 1 (`C.ink`, `Anton 70px`): e.g. `SEPATU LARI BERAT`
-  - Line 2 (`C.crimson` inside clean white rounded pill): e.g. `BIKIN KAKI CEPAT SAKIT?`
-  - Right before the solution beat (`mid - 40 .. mid - 26`), a bold dark **diagonal strikethrough slash** (`height: 9`, `rotate(-2.6deg)`) slices smoothly across Line 2!
-- **`mid-hook .. end` (`f = mid..S1_end`):** **Solution Hero Reveal** — Pain text slides up & fades out; Solution text springs up (`C.ink` product name + `C.accent` main promise with a sweeping `C.hlBg` highlight marker bar behind it!). Simultaneously, the product swaps cleanly to the Hero angle (`mode="popTilt"`) synced with `sfx-pop-ui.mp3`.
+- **Rotate 2 Hook Visual Modes (`HOOK_STYLE`):**
+  1. **`curiosity-open-loop` (Watch-to-End Retention Mode):**
+     - `0.8s .. mid`: Intriguing open-loop question headline (`TEBAK HARGANYA?` / `RAHASIANYA DI SINI...`) + pulsing dark-accent curiosity pill (`LIHAT DETAILNYA SEBENTAR`) over a fresh `slideLeft` angle.
+     - `mid .. end`: Smooth text swap to crisp product reveal + sweeping highlight marker bar (`hlBar`) while product snaps to the Hero angle (`mode="popTilt"`) synced with `sfx-pop-ui.mp3`.
+  2. **`pain-slash` (Relatable Problem Mode):**
+     - `0.8s .. mid`: Relatable pain headline (`C.ink`, `Anton 70px`) + `C.crimson` rounded pill with an animated dark **diagonal strikethrough slash** (`height: 9`, `rotate(-2.6deg)`).
+     - `mid .. end`: Pain slides up & fades out; Solution springs up with sweeping `hlBar` while product swaps cleanly to Hero (`mode="popTilt"`).
 
-### Scene 2 — Feature Deep-Dive (`~9.0s .. ~17.5s`)
+### Scene 2 — Sensory Micro-Proof & Forward Bridge (`~5.5s .. ~11.5s`)
 - Opens with `SlashWipe` (`colorA={C.blue}`, `colorB={C.ink}`) + `sfx-whoosh-clean.mp3`.
-- **4 Snappy Product Cuts (`1.8–2.4s`) + ONLY 2 Calm Readable Top Headlines (`4.0–4.5s` each):**
-  - Headline 1 holds steady while Product Beat 1 (`detailZoom` on Feature 1) transitions smoothly into Product Beat 2 (`slideLeft` alternate angle).
-  - Headline 2 holds steady while Product Beat 3 (`slideRight` Feature 2) transitions smoothly into Product Beat 4 (`detailZoom` secondary detail).
+- **3 Snappy Product Cuts (`~1.8–2.1s` each: `detailZoom` → `slideLeft` → `detailZoom`) + ONLY 1–2 Calm Readable Top Headlines (`3.0–5.5s`):**
+  - Product angles cut smoothly underneath while the top headline holds steady so viewers never feel dizzy reading.
 - **Clean Bottom Stage:** Leave the area beneath the product **100% clean and empty** (NO dark HUD bar or bottom caption strip under the product!).
 
-### Scene 3 — Multi-Angle Benefit Showcase (`~17.5s .. ~25.0s`)
+### Scene 3 — Identity Mirror & Controlled Mystery (`~11.5s .. ~16.5s`)
 - Opens with `SlashWipe` (`colorA={C.ink}`, `colorB={C.blue}`) + `sfx-whoosh-clean.mp3`.
-- **3 Snappy Photo Transitions** every **`2.2–2.6 seconds`** (`popTilt` → `slideLeft` → `slideRight`), utilizing the remaining unused studio angles (outsole/grip, alternate colorways, open interior, back straps, etc.) so **every single generated studio photo** shines in the video!
-- Each beat updates its top `MaskedLine` headline + `PopPill` (`bg={C.ink}`).
+- **2–3 Snappy Photo Transitions** every **`1.9–2.4 seconds`** (`popTilt` → `slideRight`) using remaining unused studio angles so **every single generated studio photo** shines in the video!
+- **1 Calm Top Headline (`4.0–5.0s`)** (`MaskedLine` + `PopPill` `bg={C.ink}`), keeping the bottom stage 100% unobstructed.
 
-### Scene 4 — Color/Variant Swatches & Clean Closing CTA (`~25.0s .. end`)
+### Scene 4 — Trigger-Matched Curiosity Reveal & Bottom-Left CTA (`~16.5s .. ~22.0s`)
 - Opens with `SlashWipe` (`colorA={C.orange}`, `colorB={C.blue}`) + `sfx-whoosh-clean.mp3`.
-- **2 Photo Beats:** Quick hero/alternate angle (`slideLeft`) → switches cleanly into the **Full Colorway / Variant Lineup** (`mode="popUp"`) right as the VO mentions color choices!
-- **Animated Color Swatch Pills (`marginTop: 14` below headline):** Small crisp white pills with real color dots (`13px` circle) that gently pulse sequentially (`scale 1.0 -> 1.12 -> 1.0` wave) as the VO praises the color options.
-- **100% Click-Curiosity Single-Line Closing CTA (`top: 996`, synced to Mona's closing VO):**
-  - Orange Shopee-native gradient (`linear-gradient(135deg, #EE4D2D, #FF6633)`), gentle heartbeat pulse (`ctaBeat`), sweeping diagonal specular light shine (`shineX`), animated bouncing downward SVG arrow (`arrowY`), and crisp zero-pressure curiosity copy rotated from the **6 Behavioral Triggers** in [06-hook-library-and-layout-variants.md](./06-hook-library-and-layout-variants.md) (e.g. **`NGGAK HARUS BELI, INTIP AJA ↓`**, **`TEBAK HARGANYA? CEK DI BAWAH ↓`**, **`INTIP WARNA LAINNYA DI BAWAH ↓`**, **`INTIP FOTO ASLI PEMBELI DI BAWAH ↓`**, **`CEK UKURANMU MASIH ADA? ↓`**, **`SIMPAN DULU BIAR NGGAK HILANG ↓`**).
-  - Size `fontSize: 36..40` (`whiteSpace: "nowrap"`) so it fits comfortably inside `SAFE_W = 780px`. ZERO hard-sell, ZERO extra sub-lines, ZERO warranty/discount/store spam!
+- **Zero Hard-Sell Marquees:** NEVER put `"LANGSUNG CHECKOUT"` in background marquees — use curiosity-safe ambient text like `"INTIP DI BAWAH"` and `"CEK DI KERANJANG"`.
+- **2 Snappy Lineup Beats (`panAcross` → `pullOut`):** Smooth horizontal sweep across multi-variant lineup (`panAcross`) transitioning into a crisp `pullOut` full reveal right as the CTA springs up!
+- **Trigger-Matched Scene 4 Visual Accents (Synced to Active Psychology Trigger):**
+  - *Trigger 1 (Zero-Pressure Permission):* Headline `PENASARAN HARGANYA?` + clean color swatch pills.
+  - *Trigger 2 (Price-Shock Open Loop):* Headline `TEBAK HARGANYA BERAPA?` + pulsing **Mystery Price Badge `Rp ??.???`** (clean curiosity gap — zero fake discount spam!).
+  - *Trigger 3 (Unseen-Variant Curiosity):* Headline `PILIHAN WARNA CAKEP` + color swatch pills + highlighted **`+ WARNA LAIN`** Zeigarnik pill!
+  - *Trigger 4 (Real-Buyer Spy):* Headline `LIHAT FOTO ASLI PEMBELI?` + clean pill `FOTO & REVIEW ASLI DI KERANJANG`.
+  - *Trigger 5 (Personal Status Check):* Headline `UKURANMU MASIH READY?` (or `WARNA INCARANMU READY?`) + color swatch pills.
+  - *Trigger 6 (Micro-Commitment Save):* Headline `BIAR NGGAK LUPA NANTI` + clean pill `SIMPAN DULU DI KERANJANG`.
+- **Early-Entry Click-Curiosity Single-Line CTA (`top: 996`, `~4.5–5.0s` On-Screen Hold, Bottom-Left `↙` Arrow):**
+  - Springs in **early in Scene 4** (`~f = 34`, ~`1.1s` after Scene 4 starts) right as Mona begins her curiosity closing line — giving viewers a comfortable **4.5–5.0 seconds** of reaction time to tap before the video loops!
+  - Orange Shopee-native gradient (`linear-gradient(135deg, #EE4D2D, #FF6633)`), gentle heartbeat pulse (`ctaBeat`), sweeping diagonal specular light shine (`shineX`), and an animated **diagonal bottom-left SVG arrow (`↙`)** positioned on the **left** side of the button (`translate3d(-arrowShift, arrowShift, 0)`) guiding the eye & thumb straight down-left onto Shopee Video's real bottom-left orange basket!
+  - Size `fontSize: 36..38` (`whiteSpace: "nowrap"`) inside `SAFE_W = 780px`. ZERO hard-sell, ZERO extra sub-lines, ZERO warranty/discount/store spam!
 
 ---
 
