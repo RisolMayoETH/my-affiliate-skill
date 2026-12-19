@@ -1,6 +1,6 @@
-# 05 — Visual QC, BT.709 Broadcast Color Lock, RenderKit ZIP & Drive Delivery
+# 05 — Visual QC, Windows-Safe BT.709 + Loudness Render, RenderKit ZIP & Drive Delivery
 
-Shopee Video re-encodes uploaded MP4s aggressively. Without strict visual verification and BT.709 VUI metadata, bright studio sky-blue gradients look washed out and faded on mobile feeds. Follow every gate below.
+Shopee Video re-encodes uploaded MP4s aggressively. Without strict visual verification, BT.709 VUI metadata, and clean broadcast loudness, bright studio colors look faded and voice-overs sound too quiet on mobile feeds.
 
 ---
 
@@ -8,22 +8,18 @@ Shopee Video re-encodes uploaded MP4s aggressively. Without strict visual verifi
 
 Never ship a video or RenderKit ZIP blind! Always run:
 1. **TypeScript Check:** `npx tsc --noEmit` → MUST exit `0`.
-2. **Extract 6–8 Verification Keyframes** using `remotion still` across all 4 scenes:
-   - Scene 1: Pain + slash frame (e.g., `f=104`) AND Solution hero reveal frame (e.g., `f=180`).
-   - Scene 2: `detailZoom` frame (confirm clean empty space beneath product — zero mid-video bottom bar) AND Beat 3 slide frame.
-   - Scene 3: Multi-angle showcase frame(s).
-   - Scene 4: Color swatches + lineup + closing CTA frame (`TOTAL_FRAMES - 35`).
-3. **Inspect Every Single Image** with your vision tool and verify:
-   - [ ] Pure white `#FFFFFF` center stage blends seamlessly — ZERO faint gray box border around any product.
-   - [ ] `AntiBleedShield` prevents `KineticMarquee` text from bleeding through light/white products.
-   - [ ] ZERO product parts are cropped awkwardly at image edges.
-   - [ ] All headlines, pills, swatches, and Scene 4 CTA fit cleanly inside `x=135..915`, `y=228..1118` with zero clipping or overlap, and **ZERO mid-video bottom caption/HUD bars** appear under the product in Scenes 1–3.
-   - [ ] ZERO tiny clutter codes (`NO. 01`, SKU codes), ZERO hard-sell marquees (`LANGSUNG CHECKOUT`), and ZERO promo spam (`Diskon`, `Mall ORI`, `Garansi`, `Flash Sale`).
-   - [ ] Closing CTA appears early enough in Scene 4 (~4.5–5.0s hold), reads cleanly in 1 line with an animated **bottom-left diagonal arrow (`↙`)** pointing toward Shopee's real bottom-left basket, matches Scene 4's trigger visual (`Rp ??.???` / `+ WARNA LAIN` / spy/check header), and has zero wrapping, clipping, or hard-sell spam.
+2. **Extract 6–8 Verification Keyframes** using `npx remotion still` across all 4 scenes + every beat swap.
+3. **Inspect EVERY Single Keyframe** visually and verify:
+   - [ ] Pure white `#FFFFFF` center stage blends seamlessly — ZERO faint gray box border around any product and ZERO disconnected fake shadow strip below the product.
+   - [ ] `AntiBleedShield` prevents background elements from bleeding through light/white products.
+   - [ ] Product fills the center stage cleanly (portrait `3:4` container sized generously at `920–960 × 920–940` for strong mobile impact) with ZERO clipped edges.
+   - [ ] **Anti-AI-Pill Taste Audit:** ZERO generic Tailwind/SaaS rounded white pill chips with `✓` circles, ZERO top story progress bars (Style 3), ZERO green benchmark bars or `✕`/red slash overlays (Style 5), ZERO `"Stop scroll"` text (Style 4), and clean proportional display fonts (`Bricolage Grotesque`, `Plus Jakarta Sans`, `Instrument Serif`, `Outfit + Caveat`, `Space Grotesk`, `Anton`).
+   - [ ] All headlines, callouts, pointers (landing dead-center on actual product features!), and Scene 4 CTA fit strictly inside **`x=135..915`, `y=218..1118`**, with **ZERO mid-video bottom bars in Scenes 1–3**.
+   - [ ] Closing CTA enters early in Scene 4 (`~4.5–5.8s` hold), reads in 1 clean line with animated **bottom-left arrow (`↙`)**, and has ZERO hard-sell or promo/warranty/SKU spam.
 
 ---
 
-## Gate 2 — Broadcast BT.709 Color Lock (Anti-Washed-Out Shopee Video Fix)
+## Gate 2 — Broadcast BT.709 Color Lock + Loudness Polish (`scripts/render-bt709.mjs`)
 
 Every Remotion affiliate project MUST have BOTH layers:
 
@@ -38,48 +34,38 @@ Config.setOverwriteOutput(true);
 Config.setDefaultPremountInSeconds(2);
 ```
 
-### Layer B — Two-Step Render + FFmpeg BT.709 VUI Post-Pass (`scripts/render.mjs`)
-1. Render crisp raw H.264 (`--codec=h264 --crf=17 --image-format=png --color-space=bt709`).
-2. Run FFmpeg broadcast BT.709 color-lock & gentle vibrancy compensation:
-   ```bash
-   ffmpeg -y -i _raw_bt709.mp4 \
-     -vf "scale=out_range=tv:out_color_matrix=bt709,eq=saturation=1.08:contrast=1.02:gamma=0.99,format=yuv420p" \
-     -c:v libx264 -profile:v high -level 4.2 -crf 17 -preset slow \
-     -pix_fmt yuv420p -color_range tv \
-     -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
-     -bsf:v "h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0" \
-     -c:a aac -b:a 192k -movflags +faststart \
-     out/<Product-Slug>-9x16-HD.mp4
-   ```
-   - `scale=out_range=tv:out_color_matrix=bt709` + `h264_metadata` VUI guarantees Shopee's transcoder reads exact BT.709 TV-range colors without shifting gamma/contrast.
-   - `eq=saturation=1.08:contrast=1.02:gamma=0.99` preserves crisp bright blue tones after Shopee's mobile compression.
+### Layer B — Windows-Safe Relative Render + FFmpeg BT.709 VUI + Loudness Post-Pass
+- **Windows Path-Space Guardrail:** Always pass relative **`"out/_raw_bt709.mp4"`** (NOT an absolute path containing spaces like `Affiliate Video\...`) when spawning `npx.cmd remotion render ...` with `shell: true` so Windows cmd never splits the output path!
+- **Concurrency Rule:** Run at default **`Concurrency 1x`** on Windows laptops/desktops (do NOT pass `--concurrency=2`, which can double memory thrash and slow renders 2.5×). Render one video per command.
+- **FFmpeg Post-Pass (BT.709 VUI + Broadcast Loudness):**
+  ```bash
+  ffmpeg -y -i out/_raw_bt709.mp4 \
+    -vf "scale=out_range=tv:out_color_matrix=bt709,eq=saturation=1.08:contrast=1.02:gamma=0.99,format=yuv420p" \
+    -c:v libx264 -profile:v high -level 4.2 -crf 17 -preset slow \
+    -pix_fmt yuv420p -color_range tv \
+    -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
+    -bsf:v "h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0" \
+    -af "volume=3.0dB,alimiter=limit=0.92" \
+    -c:a aac -b:a 192k -ar 44100 -ac 2 -movflags +faststart \
+    out/<Product-Slug>-StyleX-9x16-HD.mp4
+  ```
+  - `-af "volume=3.0dB,alimiter=limit=0.92"` lifts mobile playback loudness smoothly into the crisp broadcast sweet spot (`-14.9 dB` to `-14.0 dB` mean) with zero digital clipping (`max_volume <= -0.1 dB`).
 
 ### Post-Render Technical QC (When Rendering MP4 Locally)
-- Confirm via `ffprobe`: `1080x1920`, `30/1 fps`, `h264`, `yuv420p`, `color_space=bt709`, `aac 44100Hz stereo`.
-- Confirm via `ffmpeg -i out.mp4 -af volumedetect -f null -`: `mean_volume` between `-16.0 dB` and `-12.0 dB`, `max_volume <= -0.1 dB`.
+- Confirm via `ffprobe`: `1080x1920`, `30/1 fps`, `h264`, `yuv420p`, `color_range=tv`, `color_space=bt709`, `aac 44100Hz stereo`.
+- Confirm via `ffmpeg -i out.mp4 -af volumedetect -f null -`: `mean_volume` between `-15.5 dB` and `-12.5 dB`, `max_volume <= 0.0 dB`.
 
 ---
 
 ## Gate 3 — Slim Portable RenderKit ZIP (`scripts/package-renderkit.mjs`)
 
-When the user renders on another machine / cloud GPU (or requests ZIP-only delivery):
-
-1. Include ONLY the slim active project files inside `<Product-Slug>-9x16-HD-RenderKit/`:
-   - `package.json`, `tsconfig.json`, `remotion.config.ts`
-   - `src/` (only active composition, transcript, `Root.tsx`, `index.ts`)
-   - `public/<slug>/studio/` (ONLY the active sliced PNGs referenced by `staticFile()`)
-   - `public/<slug>/audio/` (ONLY active `bgm.mp3`, `<slug>-vo.mp3`, and referenced SFX)
-   - `scripts/render.mjs` (configured with the composition ID & output MP4 filename)
-   - `README_RENDER.txt` (4-step `npm install` → `npm run render` guide)
-2. **NEVER include** `node_modules/`, `.tmp/`, raw screenshots, unused grid sheets, or `.env` secrets inside the ZIP!
-3. **Asset Reference Audit:** The packager script parses every `staticFile("...")` call in the composition and **aborts immediately** if any referenced asset is missing (`missing > 0`).
+When delivering a ZIP for remote/cloud rendering:
+1. Include ONLY active project files (`package.json`, `tsconfig.json`, `remotion.config.ts`, `src/`, active referenced assets in `public/<slug>/`, `scripts/render.mjs`, `README_RENDER.txt`).
+2. **NEVER include** `node_modules/`, `.tmp/`, raw screenshots, unused grid sheets, or `.env` secrets!
+3. Run `staticFile()` audit — abort if any referenced file is missing.
 
 ---
 
 ## Gate 4 — Google Drive Delivery Convention
-
-When the user asks to upload RenderKit ZIPs to Google Drive:
-- Target folder name: **`Affiliate Not Render`** (configured in user's connected Google Drive CLI / plugin).
-- Naming convention: **`<Product-Name-Slug>-9x16-HD-RenderKit.zip`** (e.g., `Sepatu-Running-Oldiac-Sport-Ringan-9x16-HD-RenderKit.zip`).
-- **Revision Hygiene:** If revising an existing product, **update/replace the existing Drive file in place** (do not leave duplicate versions with the same name).
-- After successful upload, report the clickable file link and exact ZIP file size clearly.
+- Target folder: **`Affiliate Not Render`**.
+- Replace existing file in place when revising the same product; report clickable file link and exact MB size.

@@ -1,115 +1,117 @@
-# 02 — Screenshot-to-Prompt Photo Engineering Manual
+# 02 — Muse Single-Shot HD Photo Prompt Engineering Manual (PRIMARY)
 
-This guide defines the **exact methodology** for turning messy Shopee/marketplace product screenshots into **4 to 8 razor-sharp, uncropped, pure-white `#FFFFFF` studio photographs** using 1–2 prompts (2×2 grids) that blend seamlessly into Remotion via `mixBlendMode: "multiply"`.
+This guide defines the **exact primary methodology** for turning messy Shopee/marketplace product screenshots into **6 to 8 razor-sharp, 100% faithful, uncropped, pure-white `#FFFFFF` studio HD photographs** — **1 single image per prompt (`3:4`)** inside **Muse** (or Gemini/Nano Banana) so every frame has **4× higher native HD resolution** and **exact 1:1 fidelity** to the real product.
+
+> **Why Muse Single-Shot HD (`1 image = 1 angle`) Beats 2×2 Grids:**
+> Squeezing 4 panels into one image splits the generator's pixels and attention by 4×, causing soft textures, drifted handles/logos, or accidental edge cropping. Generating **1 full uncropped HD angle per prompt** in Muse produces ultra-crisp commercial sharpness, rock-solid 1:1 fidelity to the real Shopee item, and zero grid-slicing artifacts!
 
 ---
 
 ## Step 1: Forensic Product Analysis (Before Writing Any Prompt)
 
-Open and read EVERY screenshot the user provides. Extract an exact inventory:
-1. **Exact Product Identity:** Exact shape, proportions, lid/cap/strap/buckle/sole/port/logo placement.
-2. **Exact Material & Texture:** Matte EVA foam, ribbed corduroy fabric, breathable woven mesh, brushed stainless steel, braided nylon cable, smooth PU waterproof leather, printed microtex cotton, etc.
-3. **Exact Colorways & Accents:** List every color shown in the screenshots accurately (e.g., *Matte Black with silver chevron logo*, *Cream/Beige with tan footbed*, *Sage Green botanical leaf print*).
-4. **Key Functional Features to Showcase Across Angles:**
-   - What makes a buyer click? (e.g., outsole anti-slip tread, open laptop compartment, detachable lid/straw, 4-color lineup, thick ergonomic midsole, rear padded straps).
-5. **What to STRIP Out:** Remove all marketplace banners, Shopee frames, Indonesian price tags, watermark logos, `"COD"`, `"Gratis Ongkir"`, messy bedroom/table backgrounds, and hands/models unless required.
+Inspect EVERY screenshot the user provides and extract an exact factual inventory:
+1. **Exact Product Identity:** Exact silhouette, proportions, handles/rivets/straps/buckles/sole/ports/logo placement.
+2. **Exact Material & Texture:** Hammered stainless steel + laser-etched honeycomb interior, matte EVA foam, ribbed corduroy fabric, breathable woven mesh, smooth PU leather, printed microtex cotton, etc.
+3. **Exact Colorways & Variants:** List ONLY colors/sizes actually visible in the screenshots.
+4. **Key Functional Proofs:** What visual angle proves the benefit? (e.g., fried egg sliding on honeycomb pan, anti-slip outsole tread, open bag interior, flat induction heat base, full size/color lineup).
+5. **What to STRIP Out:** Remove all Shopee banners, orange promo frames, price badges, `"COD"`, `"Gratis Ongkir"`, seller watermarks, hands, tables, and busy rooms.
 
 ---
 
-## Step 2: The 4 Non-Negotiable Rules of Studio Grid Prompts
+## Step 2: The 4 Non-Negotiable Rules of Muse Single-Shot HD Prompts
 
-### Rule A — 2×2 Grid Format (`3:4` Vertical Aspect Ratio)
-- Always generate **1 image = 2×2 grid = 4 cleanly separated panels** (thin clean white gutter between quadrants, ZERO black borders, ZERO thick gray grid frames).
-- Provide **2 prompts (Grid A = Panels 1–4, Grid B = Panels 5–8)** for 8 total HD angles. (Use 1 prompt / 4 angles only if the user asks for a quick single-grid run.)
-- Always specify **`aspect ratio 3:4`** so each individual panel has generous vertical studio space when sliced.
+### Rule A — 1 Image = 1 Full Uncropped HD Angle (`3:4` Vertical)
+- Deliver **6 to 8 separate copy-paste prompts (`Shot 1..Shot 8`)**, each generating **1 single high-resolution commercial studio photo** (`aspect ratio 3:4`, **NEVER** a collage or multi-panel grid).
+- **The 99% Fidelity Anchor Trick (CRITICAL FOR MUSE):**
+  1. First upload **1–2 cleanest Shopee product photos** from `ref-photos/` into Muse and run **Shot 1 — Clean Hero Anchor (`studio/01-hero.png`)**. This strips away all Shopee stickers, promo banners, and cluttered backgrounds while preserving 100% of the real product!
+  2. Then attach the clean **Shot 1** result (alongside 1 clean detail ref photo if needed) as your **primary reference in Muse** when generating **Shots 2–8**! Because Muse no longer sees noisy Shopee text/banners, every angle stays **99% identical** in shape, color, handle/logo, and material!
 
 ### Rule B — 100% Seamless Pure Solid White `#FFFFFF` Background
-Every prompt MUST explicitly enforce:
-- `"100% seamless pure solid white #FFFFFF studio cyclorama background"`
-- `"Zero gray tint, zero off-white, zero beige/blue cast, zero gradients, zero tables, zero desks, zero walls, zero room props, zero hands"`
-- `"Only a very soft, subtle, natural studio contact shadow directly underneath the base of the product"`
-- `"Zero text, zero typography, zero numbers, zero arrows, zero labels, zero watermarks, zero borders"`
-
-Why? Because in Remotion we render the product with `mixBlendMode: "multiply"` over a pure `#FFFFFF` center stage. Pure `#FFFFFF` (`RGB 255,255,255`) becomes **100% invisible** in `multiply` mode, while the product and its soft natural contact shadow sit seamlessly on the canvas without ugly hard cutout edges or rectangular boxes!
+Every single prompt MUST explicitly enforce:
+- `"100% seamless pure solid white (#FFFFFF) studio cyclorama background"`
+- `"ZERO Shopee banners, ZERO text, ZERO stickers, ZERO numbers, ZERO watermarks, ZERO tables, ZERO walls, ZERO room props, ZERO hands"`
+- `"Bright even commercial softbox lighting with ONLY a subtle soft natural studio contact shadow directly underneath the base"`
 
 ### Rule C — ALWAYS 100% Full Uncropped Product (ZERO Macro / Cropped Prompts!)
-This is one of the user's strictest preferences:
-- **NEVER write:** `"macro close-up"`, `"extreme close-up"`, `"close-up detail shot"`, `"tight crop"`, `"cropped front view"`, `"partial texture shot"`.
-- **WHY:** AI image generators obey "close-up" by slicing off the back/top/sides of the product at the panel edge. When placed on a seamless white stage without a box frame, a cropped product floats awkwardly with a hard cut edge!
-- **ALWAYS write:**
-  - `"100% COMPLETE, FULL, UNCROPPED product visible from edge to edge inside every panel"`
-  - `"Generous pure-white #FFFFFF breathing room / margin (at least 15–20% empty white space) on ALL FOUR SIDES of the product in every panel"`
-- **HOW TO SHOW DETAILS:** Prompt a crisp **full-product HD angle** oriented so that detail faces the camera (e.g., *full uncropped shoe shown from a front-top 3/4 angle clearly displaying the breathable mesh upper*, or *full uncropped shoe tilted to clearly show the entire anti-slip outsole*), then **zoom in smoothly inside Remotion** (`mode="detailZoom"`, `origin="50% 60%"`).
+- **NEVER write:** `"macro close-up"`, `"extreme close-up"`, `"close-up detail shot"`, `"tight crop"`, `"cropped front view"`.
+- **ALWAYS write:** `"Show 100% COMPLETE, FULL, UNCROPPED product centered in frame with generous 20% empty pure-white (#FFFFFF) margin on ALL 4 SIDES. Never clip or cut off any edge, handle, strap, or tip."`
+- **How to show close-up details:** Shoot the **entire full product** in razor-sharp HD angled so the detail faces the lens, then zoom in smoothly inside Remotion (`mode="detailZoom"`).
 
-### Rule D — Strict Visual Consistency With Reference Screenshots
-- Tell the image generator explicitly: `"Strictly preserve the exact design, proportions, material texture, stitching, logo placement, and colors of the uploaded reference product screenshots—do not invent extra logos, buckles, or altered shapes."`
+### Rule D — Strict 1:1 Product Fidelity Lock
+- Every prompt MUST lock: `"STRICT 1:1 FIDELITY to the reference image: keep exact shape, proportions, material texture, motif/print, hardware/handles, logo placement, and colorway — ZERO redesign, ZERO added parts."`
 
 ---
 
-## Step 3: Ready-to-Use 2×2 Studio Grid Prompt Templates
+## Step 3: Ready-to-Paste 8 Single-Shot Muse HD Prompts (PRIMARY TEMPLATE)
 
-Whenever delivering prompts to the user, output them cleanly in fenced code blocks labeled **`Prompt 1 (Grid A — 4 Angle Utama)`** and **`Prompt 2 (Grid B — 4 Angle Variasi & Detail Full HD)`** so the user can copy-paste directly into Gemini / Nano Banana / Imagen / Midjourney with their reference screenshots attached.
+When responding to user screenshots, fill in the exact visual traits and output **6–8 clean fenced blocks** ready for instant copy-paste into Muse:
 
-### Master Template — Prompt 1 (Grid A: Panels 1–4)
-```text
-Create a clean 2x2 studio product photography grid (4 equal panels separated only by a razor-thin pure white hairline, aspect ratio 3:4) based strictly on the uploaded reference screenshots of [EXACT PRODUCT NAME & KEY VISUAL DETAILS].
-
-CRITICAL STUDIO RULES FOR ALL 4 PANELS:
-- 100% seamless pure solid white (#FFFFFF) studio background in every panel — NO gray cast, NO beige/blue tint, NO gradients, NO wooden tables, NO room interiors, NO hands, NO props.
-- EVERY panel MUST show the 100% COMPLETE, FULL, UNCROPPED product in ultra-sharp commercial HD with generous pure-white #FFFFFF margin (at least 18% empty white space) on ALL 4 sides. NEVER crop or cut off any part of the product at any panel edge.
-- Clean softbox e-commerce lighting with crisp micro-textures and only a soft subtle natural contact shadow directly beneath the product.
-- STRICTLY NO text, NO labels, NO numbers, NO watermarks, NO badges, NO frames.
-
-PANEL LAYOUT:
-- Top-Left (Panel 1 — Hero 3/4): Full uncropped [HERO COLORWAY PRODUCT] photographed from an appealing commercial 3/4 front hero angle, centered with generous white margin.
-- Top-Right (Panel 2 — Clean Side Profile): Full uncropped [HERO COLORWAY PRODUCT] photographed in a crisp straight side profile showing the complete silhouette, thickness, and proportions from end to end.
-- Bottom-Left (Panel 3 — Key Functional Angle, Full Uncropped): Full uncropped [PRODUCT] positioned to clearly showcase [KEY FEATURE, e.g., entire anti-slip outsole / open main compartment / detached lid beside bottle / folded strap & buckle] while keeping 100% of the product completely inside the frame.
-- Bottom-Right (Panel 4 — Full Colorway / Variant Lineup): Full uncropped [ALL AVAILABLE COLORWAYS FROM SCREENSHOTS] neatly arranged side-by-side in a balanced horizontal studio row, every unit 100% visible with generous white margins.
-```
-
-### Master Template — Prompt 2 (Grid B: Panels 5–8)
-```text
-Create a second clean 2x2 studio product photography grid (4 equal panels separated only by a razor-thin pure white hairline, aspect ratio 3:4) strictly matching the EXACT same [EXACT PRODUCT NAME] design, materials, and proportions from the uploaded reference screenshots.
-
-CRITICAL STUDIO RULES FOR ALL 4 PANELS:
-- 100% seamless pure solid white (#FFFFFF) studio background — NO gray tint, NO desks, NO walls, NO props, NO hands, NO text, NO watermarks, NO borders.
-- EVERY panel MUST show the 100% COMPLETE, FULL, UNCROPPED product in sharp HD with generous pure-white #FFFFFF margin on ALL 4 sides. NO macro crops, NO cut-off edges.
-- Identical bright commercial softbox lighting and subtle contact shadow directly under the product.
-
-PANEL LAYOUT:
-- Top-Left (Panel 5 — Alternate Colorway 1): Full uncropped [SECOND COLORWAY] in a dynamic 3/4 commercial hero angle.
-- Top-Right (Panel 6 — Alternate Colorway 2 or Active State): Full uncropped [THIRD COLORWAY or ACTIVE/OPEN STATE, e.g. backpack unzipped with neat laptop peeking out / tumbler with condensation droplets] completely inside the frame.
-- Bottom-Left (Panel 7 — Front-Top High Angle for HD Detail Zoom): Full uncropped [HERO COLORWAY] photographed from an elevated front-top studio angle so [FRONT DETAIL, e.g., breathable mesh upper / weave texture / top controls / pattern print] is tack-sharp in HD while the entire product remains 100% uncropped.
-- Bottom-Right (Panel 8 — Rear / Back Ergonomic View): Full uncropped [HERO COLORWAY] photographed from a clean rear 3/4 angle showing [BACK DETAIL, e.g., heel pull-tab & contoured sole / padded shoulder straps / rear ports / folded stack], completely centered with pure-white margin.
-```
+1. **Shot 1 — Clean Hero Anchor (`studio/01-hero-34.png`) *(Generate FIRST & reuse as Muse Reference!)***
+   ```text
+   Single ultra-sharp HD commercial e-commerce studio photograph (vertical 3:4, NOT a grid/collage) of the EXACT product in the reference image ([EXACT PRODUCT NAME & KEY VISUAL DETAILS]). Remove all Shopee banners, text, stickers, badges, and colored backgrounds. STRICT 1:1 FIDELITY: preserve 100% identical shape, proportions, material texture, hardware/details, and colors — zero redesign. Photographed at an appealing commercial 3/4 front hero angle, showing 100% COMPLETE FULL UNCROPPED product centered on a pure solid white (#FFFFFF) seamless background with 20% empty white margin on all 4 sides. Bright softbox studio lighting, subtle natural contact shadow directly underneath only, zero text, zero watermarks, zero props, zero hands.
+   ```
+2. **Shot 2 — Straight Side Profile (`studio/02-side-profile.png`)**
+   ```text
+   Single ultra-sharp HD commercial studio photograph (vertical 3:4, NOT a grid) matching the EXACT product from Shot 1 ([EXACT PRODUCT NAME]). STRICT 1:1 FIDELITY — identical shape, material finish, hardware, and colorway, zero redesign. Straight clean side profile view clearly showing complete silhouette, depth/thickness, and proportions from end to end. 100% COMPLETE FULL UNCROPPED product centered on a pure solid white (#FFFFFF) seamless background with 20% empty white margin on all 4 sides, softbox lighting, subtle contact shadow directly underneath only, zero text, zero props, zero hands.
+   ```
+3. **Shot 3 — Elevated HD Key-Detail View (`studio/03-key-detail.png`)**
+   ```text
+   Single ultra-sharp HD commercial studio photograph (vertical 3:4, NOT a grid) of the EXACT same product ([EXACT PRODUCT NAME]). STRICT 1:1 FIDELITY — zero redesign. Elevated front-top 3/4 studio view angled so [KEY FUNCTIONAL SURFACE/TEXTURE, e.g., honeycomb interior / breathable mesh upper / open compartment] is razor-sharp in HD (for later digital zoom) while keeping 100% COMPLETE FULL UNCROPPED product inside the frame. Pure solid white (#FFFFFF) seamless background with 20% white margin on all 4 sides, subtle contact shadow directly underneath only, zero text, zero props, zero hands.
+   ```
+4. **Shot 4 — Full Variant / Size Lineup (`studio/04-lineup.png`)**
+   ```text
+   Single ultra-sharp HD commercial studio photograph (vertical 3:4, NOT a grid) of the EXACT same product ([EXACT PRODUCT NAME]) showing [ALL REAL VARIANTS / SIZES / COLORWAYS FROM SCREENSHOTS] neatly arranged side-by-side or cleanly nested in a balanced studio lineup. STRICT 1:1 FIDELITY on every unit — identical design, textures, and proportions. Every single item 100% COMPLETE FULL UNCROPPED with 18–20% empty pure solid white (#FFFFFF) margin on all 4 sides, bright softbox lighting, subtle contact shadows directly underneath only, zero text, zero props, zero hands.
+   ```
+5. **Shot 5 — Dynamic Floating Studio Tilt (`studio/05-floating-tilt.png`)**
+   ```text
+   Single ultra-sharp HD commercial studio photograph (vertical 3:4, NOT a grid) of the EXACT same product ([EXACT PRODUCT NAME]). STRICT 1:1 FIDELITY — zero redesign. Dynamic angled 3/4 floating studio hero pose tilted gracefully to show dimensional form and craftsmanship cleanly, 100% COMPLETE FULL UNCROPPED product centered on pure solid white (#FFFFFF) seamless background with 20% empty white margin on all 4 sides, subtle soft drop shadow below, bright softbox lighting, zero text, zero props, zero hands.
+   ```
+6. **Shot 6 — Clean Action / Functional Proof (`studio/06-usage-proof.png`)**
+   ```text
+   Single ultra-sharp HD commercial studio photograph (vertical 3:4, NOT a grid) of the EXACT same product ([EXACT PRODUCT NAME]). STRICT 1:1 FIDELITY — zero redesign. Show [CLEAN FUNCTIONAL PROOF OR SECOND COLORWAY, e.g., single neat sunny-side-up egg gliding cleanly inside the pan / bottle open with cap placed neatly beside it / alternate colorway hero] while keeping the 100% COMPLETE FULL UNCROPPED product inside the frame on pure solid white (#FFFFFF) seamless background with 20% white margin on all 4 sides, subtle contact shadow directly underneath only, zero text, zero extra cluttered props, zero hands.
+   ```
+7. **Shot 7 — Underside / Rear Ergonomic View (`studio/07-rear-base.png`)**
+   ```text
+   Single ultra-sharp HD commercial studio photograph (vertical 3:4, NOT a grid) of the EXACT same product ([EXACT PRODUCT NAME]). STRICT 1:1 FIDELITY — zero redesign. Clean rear or underside 3/4 view clearly showcasing [REAR/BASE FEATURE, e.g., flat multi-stove induction heat base / anti-slip outsole tread / ergonomic back straps] while keeping the 100% COMPLETE FULL UNCROPPED product centered on pure solid white (#FFFFFF) seamless background with 20% empty white margin on all 4 sides, bright softbox lighting, subtle contact shadow directly underneath only, zero text, zero props, zero hands.
+   ```
+8. **Shot 8 — Opposite 3/4 Texture Showcase (`studio/08-alt-34.png`)**
+   ```text
+   Single ultra-sharp HD commercial studio photograph (vertical 3:4, NOT a grid) of the EXACT same product ([EXACT PRODUCT NAME]). STRICT 1:1 FIDELITY — zero redesign. Opposite-side 3/4 studio hero angle with crisp softbox highlights emphasizing [EXTERIOR MATERIAL FINISH / THIRD COLORWAY, e.g., hammered stainless sheen & rivets / corduroy weave / matte waterproof shell]. 100% COMPLETE FULL UNCROPPED product centered on pure solid white (#FFFFFF) seamless background with 20% empty white margin on all 4 sides, subtle contact shadow directly underneath only, zero text, zero props, zero hands.
+   ```
 
 ---
 
-## Step 4: Category-Specific 8-Angle Playbooks
+## Step 4: Category-Specific 8-Shot Playbooks
 
-Use these proven full-uncropped angle combinations by category:
-
-| Category | Grid A (Panels 1–4) | Grid B (Panels 5–8) |
+| Category | Shots 1–4 (Core) | Shots 5–8 (Dynamic & Proof) |
 |---|---|---|
-| **Shoes / Sandals / Clogs** | 1. Hero pair 3/4 · 2. Straight side profile (shows sole height) · 3. Pair tilted showing full anti-slip outsole · 4. Full 3–4 colorway lineup | 5. Colorway B full pair · 6. Colorway C full pair · 7. High front-top full pair (for HD mesh/strap zoom) · 8. Rear 3/4 heel/strap view |
-| **Backpacks / Clutches / Bags** | 1. Hero straight front · 2. Dynamic 3/4 side depth · 3. Unzipped/open full bag showing tidy interior capacity · 4. Full colorway lineup | 5. Back view showing ergonomic straps/wrist-strap · 6. Colorway B + C pair · 7. High front-3/4 crisp fabric/texture view (full bag!) · 8. Angled floating studio hero |
-| **Tumblers / Bottles** | 1. Hero matte colorway upright · 2. Two-tone/pair colorways · 3. Slight dynamic tilt with subtle cool condensation droplets (full bottle!) · 4. Size comparison or 4–5 color lineup | 5. Brushed steel / alternate finish upright · 6. Open bottle with cap placed cleanly beside it · 7. High 3/4 angle showing handle & lid seal (full bottle) · 8. Full color family row |
-| **Tech / Cables / Gadgets** | 1. Hero 3/4 complete unit · 2. Coiled/extended full layout showing connectors/ports · 3. Active lit LED/display state (full unit) · 4. Complete kit + included accessories neatly laid out | 5. Side thickness profile · 6. Rear vents/mount/ports view · 7. Elevated 3/4 angle for HD zoom on buttons/connectors · 8. Floating dynamic studio tilt |
-| **Bedding / Sprei / Home** | 1. Floating fitted mattress sheet 3/4 view (shows corner elastic bands) · 2. Full set with 2 pillowcases + 2 bolster covers arranged neatly · 3. Top-down flat-lay complete bed set · 4. 3–4 motif folded lineup | 5. Motif B complete floating bed set · 6. Motif C complete floating bed set · 7. Neat folded hotel-style stack showing fabric print · 8. Crisp 3/4 view highlighting corner elastic & weave (full item) |
+| **Cookware / Homeware** | 1. Hero 3/4 anchor · 2. Straight side depth profile · 3. Elevated high-angle interior texture · 4. Full size/piece lineup | 5. Dynamic floating tilt · 6. Clean usage proof (e.g., gliding egg inside pan) · 7. Underside flat heat base · 8. Opposite 3/4 exterior finish |
+| **Shoes / Sandals / Clogs** | 1. Hero pair 3/4 anchor · 2. Straight side sole profile · 3. Elevated front-top mesh/strap view · 4. Full 3–4 colorway row | 5. Dynamic floating stride tilt · 6. Alternate colorway B pair · 7. Tilted pair showing full anti-slip outsole · 8. Rear 3/4 heel & collar view |
+| **Backpacks / Clutches / Bags** | 1. Hero straight front anchor · 2. 3/4 side depth profile · 3. Unzipped/open full bag showing tidy interior · 4. Full colorway lineup | 5. Dynamic floating tilt · 6. Alternate colorway B hero · 7. Rear ergonomic straps/pocket view · 8. Opposite 3/4 fabric weave highlight |
+| **Tumblers / Bottles** | 1. Hero upright anchor · 2. Two-tone/pair side-by-side · 3. Elevated 3/4 handle & lid detail · 4. Full 4–5 color family row | 5. Dynamic tilted bottle with cool droplets · 6. Open bottle with cap placed cleanly beside it · 7. Underside/base & slim silhouette · 8. Brushed/alternate colorway hero |
+| **Tech / Cables / Gadgets** | 1. Hero 3/4 complete unit anchor · 2. Side thickness profile · 3. Elevated 3/4 buttons/ports/connectors · 4. Complete kit + accessories neatly laid out | 5. Dynamic floating tilt · 6. Active lit LED/display state (full unit) · 7. Rear vents/mount/ports view · 8. Opposite 3/4 finish highlight |
 
 ---
 
-## Step 5: Slicing & White-Floor Cleanup (`scripts/slice-2x2-grid.mjs`)
+## Step 5: White-Floor Cleanup for Muse Single-Shot HD (`scripts/prep-single-shots.mjs`)
 
-Never slice 2×2 grids carelessly with raw 50/50 crops, because:
-1. Thin divider lines along the middle horizontal/vertical seam will appear as an ugly thin line on one edge of the sliced PNG.
-2. AI generators sometimes output `#F8F8F8` or `#FAFAFA` near-white studio corners instead of pure `#FFFFFF`, causing a faint square rectangle when composited with `mixBlendMode: "multiply"`.
+Muse sometimes outputs `#F9F9F9` or `#FAFAFA` near-white studio corners instead of pure `#FFFFFF`, which creates a faint gray rectangle when composited with `mixBlendMode: "multiply"`.
 
-Always run the bundled slicer script:
+Run the primary single-shot processor (does **NOT** slice and never downscales crisp Muse HD renders):
 ```bash
-node scripts/slice-2x2-grid.mjs "<input-grid.jpg>" "<output-studio-dir>" <startIndex>
+node scripts/prep-single-shots.mjs "<input-muse-shots-dir>" "<project>/public/<slug>/studio" 1
 ```
-What the script does automatically:
-- Splits the 2×2 image into 4 quadrants with a **`2.2%` inner gutter trim** on every side so divider hairlines are completely eliminated.
-- Applies a gentle **pure-white edge & near-white levels cleanup** (mapping subtle off-white studio backgrounds `>= 244` cleanly to `#FFFFFF` while preserving crisp product details and natural contact shadows).
-- Exports crisp PNGs (`01.png..04.png` or `05.png..08.png`) ready for immediate inspection and descriptive renaming.
+What `prep-single-shots.mjs` does automatically:
+- Maps subtle near-white studio corners (`>= 96.5%` luminance) cleanly to pure `#FFFFFF` while preserving crisp product textures and soft contact shadows.
+- Keeps native Muse HD resolution (only gently upscales with Lanczos if `< 1080px` wide).
+- Outputs cleanly numbered PNGs (`01-*.png..08-*.png`) ready for all 5 Remotion style templates.
+
+---
+
+## Optional Secondary Fallback: 2×2 Studio Grid Mode (Only When Explicitly Requested)
+
+If the user explicitly asks for fast 2-image batch generation (4 panels per image), provide 2 prompts of a `2x2` grid (`3:4`, razor-thin white divider, 18% white margin per panel, 100% uncropped) and slice them with:
+```bash
+node scripts/slice-2x2-grid.mjs "<gridA.jpg>" "<project>/public/<slug>/studio" 1
+node scripts/slice-2x2-grid.mjs "<gridB.jpg>" "<project>/public/<slug>/studio" 5
+```
