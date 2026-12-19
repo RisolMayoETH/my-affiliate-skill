@@ -44,6 +44,12 @@ const C = {
 };
 
 const SLUG = "product_slug"; // Replace with your product asset folder slug
+// Choose CTA Mode: "click-curiosity" (maximize orange-basket clicks) OR "buy-conversion" (push immediate checkout)
+const CTA_MODE: "click-curiosity" | "buy-conversion" = "click-curiosity";
+const CTA_LABEL =
+  CTA_MODE === "click-curiosity"
+    ? "INTIP HARGA & WARNANYA DI BAWAH"
+    : "AMANKAN WARNA FAVORITMU DI BAWAH";
 const FONTS = {
   headline: "'Anton', Impact, sans-serif",
   body: "'Plus Jakarta Sans', 'Segoe UI', sans-serif",
@@ -471,19 +477,19 @@ const Scene4ColorsCTA: React.FC = () => {
         </div>
       </div>
 
-      {/* Mandatory Clean Single-Line CTA — ZERO promo/discount/warranty clutter */}
+      {/* High-CTR Clean Single-Line CTA (Dual Mode: click-curiosity vs buy-conversion) — ZERO promo/discount/warranty clutter */}
       <div style={{ position: "absolute", left: SAFE_L + 8, width: SAFE_W - 16, top: 996 }}>
         <div
           style={{
-            position: "relative", padding: "24px 28px", borderRadius: 28,
+            position: "relative", padding: "24px 26px", borderRadius: 28,
             background: `linear-gradient(135deg, ${C.orange}, ${C.orangeBright})`,
             boxShadow: "0 18px 42px rgba(238,77,45,0.42)", display: "flex", alignItems: "center", justifyContent: "center", gap: 14,
             overflow: "hidden", transform: `translateY(${interpolate(ctaIn, [0, 1], [60, 0])}px) scale(${ctaBeat})`, opacity: interpolate(ctaIn, [0, 0.25], [0, 1], clamp),
           }}
         >
           <div style={{ position: "absolute", top: -40, left: shineX, width: 90, height: 180, background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent)", transform: "skewX(-22deg)" }} />
-          <span style={{ fontFamily: FONTS.headline, fontSize: 40, color: "#FFF", lineHeight: 1.0, letterSpacing: "0.02em", whiteSpace: "nowrap" }}>
-            CEK DETAILNYA DI KERANJANG BAWAH
+          <span style={{ fontFamily: FONTS.headline, fontSize: 38, color: "#FFF", lineHeight: 1.0, letterSpacing: "0.02em", whiteSpace: "nowrap" }}>
+            {CTA_LABEL}
           </span>
           <svg width={34} height={34} viewBox="0 0 24 24" fill="none" style={{ transform: `translateY(${arrowY}px)`, flexShrink: 0 }}>
             <path d="M12 4v14m0 0l-6-6m6 6l6-6" stroke="#FFF" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />

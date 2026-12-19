@@ -31,7 +31,9 @@ Follow these non-negotiable rules strictly on EVERY Shopee Video / TikTok Affili
   - **FORBIDDEN tiny clutter text:** Never add micro-labels (`NO. 01`), SKU/model codes (`iMFG-SCC`, `YOUNGPRO YLE-01`), sales counters (`10RB+ TERJUAL`), or tiny secondary captions.
   - **FORBIDDEN promo/store spam:** Never add `Diskon 60%`, `Mall ORI`, `Garansi 12 bulan`, `Flash Sale`, `Star+ Seller`, `Gratis Ongkir`, or trust sub-lines.
 - **No Mid-Video Bottom Caption / HUD Bar:** NEVER render any caption strip, benefit bar, or dark HUD pill underneath the product during Scenes 1–3. Keep the space below the product 100% clean until the closing CTA appears in Scene 4.
-- **Mandatory Single-Line Closing CTA:** Always use **`CEK DETAILNYA DI KERANJANG BAWAH ↓`** (synced with the closing VO line) as the ONLY bottom element in Scene 4.
+- **High-CTR Single-Line Closing CTA (Dual Mode — Click-Magnet vs Buy-Conversion):** Always use a clean **1-line** closing CTA button as the ONLY bottom element in Scene 4 (ZERO promo/discount/warranty spam), rotating or matching the user's goal:
+  - **`click-curiosity` (Click-Magnet — dorong klik keranjang tanpa tekanan beli):** `INTIP HARGA & WARNANYA DI BAWAH ↓`, `CEK HARGA ASLINYA DI KERANJANG ↓`, `PENASARAN HARGANYA? CEK DI BAWAH ↓`, `INTIP SEMUA WARNANYA DI BAWAH ↓`, `CEK UKURAN & REVIEW DI BAWAH ↓`.
+  - **`buy-conversion` (Fokus Beli — dorong checkout langsung):** `AMANKAN WARNA FAVORITMU DI BAWAH ↓`, `AMBIL SEBELUM WARNANYA HABIS ↓`, `LANGSUNG CHECKOUT DI KERANJANG ↓`, `MASUKIN KERANJANG SEKARANG ↓`.
 
 ## 3. Natural, Expressive Indonesian Voice Over (NOT Flat Reading)
 - Write lively, conversational Bahasa Indonesia creator copywriting with rising questions, warm human reactions, and natural spoken pauses (`...`, `?`, `!`) — never stiff textbook spec reading.
@@ -41,7 +43,7 @@ Follow these non-negotiable rules strictly on EVERY Shopee Video / TikTok Affili
   - `style: 0.70`
   - `speed: 1.14`
   - `use_speaker_boost: true`
-- End every VO script naturally with: *"Yuk, cek detailnya di keranjang bawah!"* (or *"Cek detailnya di keranjang bawah!"*).
+- End every VO script naturally matched to the selected CTA Mode (`click-curiosity` curiosity-gap prompt OR `buy-conversion` urgent-ownership checkout prompt).
 
 ## 4. Technical, Safe Zone & Delivery Standards
 - **Format:** **9:16 Native Vertical ONLY (`1080×1920`, `30 fps`)**.

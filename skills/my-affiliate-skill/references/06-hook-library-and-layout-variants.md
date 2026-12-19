@@ -131,3 +131,49 @@ Rotate **Variant A → Variant B → Variant C** sequentially across every batch
 | **4** | #4 Cornflower Blue `#6495ED` | Variant A (`classic-dynamic-showcase`) | Family 4 — Visual Detail Curiosity |
 | **5** | #5 Light Azure `#74C7F8` | Variant B (`before-after-upgrade`) | Family 5 — Before–After Upgrade |
 | **6** | #6 Pastel Blue `#A7C7E7` | Variant C (`three-reasons-editorial`) | Family 6 — Direct Honest Discovery |
+
+---
+
+## Part 3 — Dual High-CTR Closing CTA Engine (`click-curiosity` vs `buy-conversion`)
+
+Never repeat the same bland CTA (*"Cek detailnya di keranjang bawah"*) on every video! Choose one of **2 psychologically engineered CTA Modes** depending on the campaign objective (for a 10-video batch, a **60% Click-Magnet / 40% Buy-Conversion** split maximizes both Shopee affiliate cookie capture AND direct sales).
+
+> **Strict Hygiene Rule (Both Modes):** Always keep the on-screen CTA button a **clean single line** (`Anton 36–40px`, `whiteSpace: "nowrap"`, inside `SAFE_W = 780px`, orange gradient + specular sheen + bouncing `↓` arrow) with **ZERO** fake discount/warranty/store spam (`Diskon 60%`, `Flash Sale`, `Mall ORI`, `Garansi`).
+
+### Mode 1 — `click-curiosity` (Click-Magnet: Bikin Penonton Klik Keranjang Walau Belum Niat Beli!)
+- **Psychology:** **Zero-Pressure Curiosity Gap.** Viewers resist being pushed to buy, but they **cannot resist peeking** at the real price, hidden colorways, available sizes, or real buyer photos/reviews. Once they tap the orange basket, the Shopee Affiliate attribution cookie locks in AND high basket-CTR signals Shopee Video's algorithm to push the video further!
+- **Best For:** Broad-appeal viral items, impulse-curiosity products, multi-colorway fashion/bags/homeware, high-volume testing batches.
+
+| # | On-Screen Single-Line CTA (Scene 4 Button) | Paired Natural Mona VO Closing |
+| --- | --- | --- |
+| **C1** | `INTIP HARGA & WARNANYA DI BAWAH ↓` | *"Penasaran harga aslinya berapa? Intip aja dulu harga dan warnanya di keranjang bawah!"* |
+| **C2** | `CEK HARGA ASLINYA DI KERANJANG ↓` | *"Serius, coba cek harga aslinya di keranjang bawah deh — kamu bakal kaget sendiri!"* |
+| **C3** | `PENASARAN HARGANYA? CEK DI BAWAH ↓` | *"Nggak harus langsung beli kok — penasaran harganya? Intip aja dulu di keranjang bawah!"* |
+| **C4** | `INTIP SEMUA WARNANYA DI BAWAH ↓` | *"Coba deh intip semua pilihan warnanya di keranjang bawah, dijamin bikin bingung milih!"* |
+| **C5** | `CEK UKURAN & REVIEW DI BAWAH ↓` | *"Mau lihat foto asli dari pembeli lain? Cek ukuran dan review-nya dulu aja di keranjang bawah!"* |
+| **C6** | `CEK STOK WARNAMU DI BAWAH ↓` | *"Penasaran warna incaran kamu masih ready nggak? Cek sebentar di keranjang bawah ya!"* |
+| **C7** | `LIHAT DETAIL & HARGANYA DI SINI ↓` | *"Biar nggak penasaran, lihat detail dan harganya dulu aja di keranjang bawah — gratis kok!"* |
+
+---
+
+### Mode 2 — `buy-conversion` (Fokus Beli: Dorong Penonton yang Sudah Tertarik Langsung Checkout!)
+- **Psychology:** **Low-Friction Ownership + Honest Stock Scarcity.** Frames the product as already solving their daily frustration and gently nudges them to lock in their favorite color/size right now before it sells out — without using spammy fake promo text.
+- **Best For:** High-intent problem-solvers, proven winning products, seasonal essentials, gift/daily-upgrade items with strong visual proof.
+
+| # | On-Screen Single-Line CTA (Scene 4 Button) | Paired Natural Mona VO Closing |
+| --- | --- | --- |
+| **B1** | `AMANKAN WARNA FAVORITMU DI BAWAH ↓` | *"Mumpung warna favoritnya masih lengkap, langsung amankan punya kamu di keranjang bawah sekarang!"* |
+| **B2** | `AMBIL SEBELUM WARNANYA HABIS ↓` | *"Daripada nanti nyesel pas warna incaranmu kosong, mending langsung ambil di keranjang bawah!"* |
+| **B3** | `LANGSUNG CHECKOUT DI KERANJANG ↓` | *"Kalau udah pas sama kebutuhan kamu, nggak usah mikir lama — langsung checkout di keranjang bawah!"* |
+| **B4** | `MASUKIN KERANJANG SEKARANG ↓` | *"Biar nggak lupa dan kehabisan ukuran, langsung masukin keranjang bawah sekarang juga ya!"* |
+| **B5** | `PILIH WARNA & CHECKOUT DI BAWAH ↓` | *"Yuk upgrade harian kamu sekarang — tinggal pilih warnanya dan langsung checkout di keranjang bawah!"* |
+| **B6** | `AMANKAN SEBELUM STOK KOSONG ↓` | *"Jangan tunggu habis baru dicari — langsung amankan sekarang di keranjang bawah!"* |
+
+---
+
+### Quick CTA Selection Cheat Sheet
+- **Default when user does not specify:** Alternate `click-curiosity` and `buy-conversion` across batches (start Product #1 with **`click-curiosity`** for maximum basket CTR).
+- **If user asks for "fokus klik / penasaran / clickbait halus":** Use **Mode 1 (`click-curiosity`)** (`C1`–`C7`).
+- **If user asks for "fokus closing / beli / checkout":** Use **Mode 2 (`buy-conversion`)** (`B1`–`B6`).
+- **Match Button Font Size to Text Length:** Keep `fontSize: 36..40` with `whiteSpace: "nowrap"` so every single CTA string stays crisp and never clips `SAFE_W = 780px`!
+
