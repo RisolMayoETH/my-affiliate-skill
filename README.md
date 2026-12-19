@@ -20,7 +20,7 @@ my-affiliate-skill/
         │   ├── 03-remotion-editing-architecture.md  # Seamless multiply stage, AntiBleedShield, 6 motion modes, 4-scene pacing
         │   ├── 04-copywriting-voiceover-audio.md    # Expressive Indonesian copywriting, Mona ElevenLabs tuning, SFX/BGM mix
         │   ├── 05-rendering-bt709-and-delivery.md   # Visual QC gates, BT.709 color lock, RenderKit ZIP & Google Drive upload
-        │   └── 06-hook-library-and-layout-variants.md  # 28 High-CTR hooks + 3 seamless layouts (A/B/C) + Dual CTA Engine (Click-Magnet vs Buy)
+        │   └── 06-hook-library-and-layout-variants.md  # 28 High-CTR hooks + 3 seamless layouts (A/B/C) + 6-Trigger Click-Curiosity CTA Engine
         ├── scripts/
         │   ├── slice-2x2-grid.mjs            # Auto-slices 2x2 grids (gutter trim + pure #FFFFFF white-floor cleanup)
         │   ├── generate-vo.mjs               # ElevenLabs Mona /with-timestamps VO + 30fps word-level Transcript.ts
@@ -76,7 +76,7 @@ cp /tmp/my-affiliate-skill/rules/affiliate-video-preferences.md .cursor/rules/af
    - Bright Blue Palette (10 cycling shades) fading smoothly into pure `#FFFFFF` center stage (`28%..72%`).
    - `mixBlendMode: "multiply"` on the outer transformed product wrapper + circular `AntiBleedShield` directly behind the product above `KineticMarquee` watermarks.
    - Dynamic opening hook (**4-angle rapid beat-flash `0.0–0.8s`** → **pain + diagonal strikethrough slash** → **mid-hook angle swap + highlight bar**) + snappy photo transitions every `2.0–3.2s`.
-   - Zero tiny clutter codes, zero promo/discount/warranty spam, zero mid-video bottom bars, and **Dual High-CTR Single-Line CTA Modes** (`click-curiosity` e.g. **`INTIP HARGA & WARNANYA DI BAWAH ↓`** to maximize orange-basket clicks vs `buy-conversion` e.g. **`AMANKAN WARNA FAVORITMU DI BAWAH ↓`** to drive direct checkout).
+   - Zero tiny clutter codes, zero promo/discount/warranty spam, zero mid-video bottom bars, and **100% Click-Curiosity Psychology Single-Line CTAs** rotating 6 behavioral triggers (*`NGGAK HARUS BELI, INTIP AJA ↓`*, *`TEBAK HARGANYA? CEK DI BAWAH ↓`*, *`INTIP FOTO ASLI PEMBELI DI BAWAH ↓`*, *`SIMPAN DULU BIAR NGGAK HILANG ↓`*) engineered to maximize orange-basket taps without hard-sell friction.
 3. **Expressive Indonesian VO (ElevenLabs Mona):**
    - Conversational Bahasa Indonesia creator script + `eleven_multilingual_v2` (`stability: 0.28`, `similarity_boost: 0.78`, `style: 0.70`, `speed: 1.14`) with word-level `30fps` alignment.
 4. **Shopee Video Safe Zone & Broadcast BT.709 Color Lock:**

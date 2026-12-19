@@ -31,9 +31,15 @@ Follow these non-negotiable rules strictly on EVERY Shopee Video / TikTok Affili
   - **FORBIDDEN tiny clutter text:** Never add micro-labels (`NO. 01`), SKU/model codes (`iMFG-SCC`, `YOUNGPRO YLE-01`), sales counters (`10RB+ TERJUAL`), or tiny secondary captions.
   - **FORBIDDEN promo/store spam:** Never add `Diskon 60%`, `Mall ORI`, `Garansi 12 bulan`, `Flash Sale`, `Star+ Seller`, `Gratis Ongkir`, or trust sub-lines.
 - **No Mid-Video Bottom Caption / HUD Bar:** NEVER render any caption strip, benefit bar, or dark HUD pill underneath the product during Scenes 1–3. Keep the space below the product 100% clean until the closing CTA appears in Scene 4.
-- **High-CTR Single-Line Closing CTA (Dual Mode — Click-Magnet vs Buy-Conversion):** Always use a clean **1-line** closing CTA button as the ONLY bottom element in Scene 4 (ZERO promo/discount/warranty spam), rotating or matching the user's goal:
-  - **`click-curiosity` (Click-Magnet — dorong klik keranjang tanpa tekanan beli):** `INTIP HARGA & WARNANYA DI BAWAH ↓`, `CEK HARGA ASLINYA DI KERANJANG ↓`, `PENASARAN HARGANYA? CEK DI BAWAH ↓`, `INTIP SEMUA WARNANYA DI BAWAH ↓`, `CEK UKURAN & REVIEW DI BAWAH ↓`.
-  - **`buy-conversion` (Fokus Beli — dorong checkout langsung):** `AMANKAN WARNA FAVORITMU DI BAWAH ↓`, `AMBIL SEBELUM WARNANYA HABIS ↓`, `LANGSUNG CHECKOUT DI KERANJANG ↓`, `MASUKIN KERANJANG SEKARANG ↓`.
+- **100% Click-Curiosity Closing CTA (6 Human Click-Psychology Triggers — NO Hard-Sell):**
+  - Focus **100%** on making viewers tap the orange basket out of natural human curiosity (even if they don't intend to buy right now). **NEVER** push `"Beli sekarang"` / `"Checkout sekarang"` or promo/discount/warranty spam.
+  - Rotate crisp **1-line** Scene 4 buttons synced to Mona's zero-pressure VO across 6 behavioral triggers:
+    1. *Zero-Pressure Permission:* `NGGAK HARUS BELI, INTIP AJA ↓` / `CUMA INTIP HARGANYA DI BAWAH ↓`
+    2. *Price-Shock Open Loop:* `TEBAK HARGANYA? CEK DI BAWAH ↓` / `KAGET LIHAT HARGANYA DI BAWAH ↓`
+    3. *Hidden-Variant Curiosity:* `INTIP WARNA LAINNYA DI BAWAH ↓` / `CEK MOTIF & WARNA DI BAWAH ↓`
+    4. *Real-Buyer Spy:* `INTIP FOTO ASLI PEMBELI DI BAWAH ↓` / `CEK REVIEW ASLINYA DI BAWAH ↓`
+    5. *Personal Status Check:* `CEK UKURANMU MASIH ADA? ↓` / `CEK WARNA INCARANMU DI BAWAH ↓`
+    6. *Micro-Commitment Save:* `SIMPAN DULU BIAR NGGAK HILANG ↓` / `INTIP & SIMPAN DI KERANJANG ↓`
 
 ## 3. Natural, Expressive Indonesian Voice Over (NOT Flat Reading)
 - Write lively, conversational Bahasa Indonesia creator copywriting with rising questions, warm human reactions, and natural spoken pauses (`...`, `?`, `!`) — never stiff textbook spec reading.
@@ -43,7 +49,7 @@ Follow these non-negotiable rules strictly on EVERY Shopee Video / TikTok Affili
   - `style: 0.70`
   - `speed: 1.14`
   - `use_speaker_boost: true`
-- End every VO script naturally matched to the selected CTA Mode (`click-curiosity` curiosity-gap prompt OR `buy-conversion` urgent-ownership checkout prompt).
+- End every VO script with a warm, **zero-pressure Click-Curiosity prompt** (from the 6 psychological triggers) that invites viewers to peek, guess the price, check real buyer photos, or save for later — NEVER pushy sales language.
 
 ## 4. Technical, Safe Zone & Delivery Standards
 - **Format:** **9:16 Native Vertical ONLY (`1080×1920`, `30 fps`)**.

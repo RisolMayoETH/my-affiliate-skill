@@ -44,12 +44,16 @@ const C = {
 };
 
 const SLUG = "product_slug"; // Replace with your product asset folder slug
-// Choose CTA Mode: "click-curiosity" (maximize orange-basket clicks) OR "buy-conversion" (push immediate checkout)
-const CTA_MODE: "click-curiosity" | "buy-conversion" = "click-curiosity";
-const CTA_LABEL =
-  CTA_MODE === "click-curiosity"
-    ? "INTIP HARGA & WARNANYA DI BAWAH"
-    : "AMANKAN WARNA FAVORITMU DI BAWAH";
+// Rotate across 6 Behavioral Click-Curiosity Triggers (references/06-hook-library-and-layout-variants.md)
+const CURIOSITY_CTAS = [
+  "NGGAK HARUS BELI, INTIP AJA",      // 1. Zero-Pressure Permission
+  "TEBAK HARGANYA? CEK DI BAWAH",     // 2. Price-Shock Open Loop
+  "INTIP WARNA LAINNYA DI BAWAH",     // 3. Unseen-Variant Curiosity
+  "INTIP FOTO ASLI PEMBELI DI BAWAH", // 4. Real-Buyer Spy
+  "CEK UKURANMU MASIH ADA?",          // 5. Personal Status Check
+  "SIMPAN DULU BIAR NGGAK HILANG",    // 6. Micro-Commitment Save
+] as const;
+const CTA_LABEL = CURIOSITY_CTAS[0];
 const FONTS = {
   headline: "'Anton', Impact, sans-serif",
   body: "'Plus Jakarta Sans', 'Segoe UI', sans-serif",
@@ -477,7 +481,7 @@ const Scene4ColorsCTA: React.FC = () => {
         </div>
       </div>
 
-      {/* High-CTR Clean Single-Line CTA (Dual Mode: click-curiosity vs buy-conversion) — ZERO promo/discount/warranty clutter */}
+      {/* 100% Click-Curiosity Psychology Single-Line CTA — ZERO hard-sell, ZERO promo/discount/warranty clutter */}
       <div style={{ position: "absolute", left: SAFE_L + 8, width: SAFE_W - 16, top: 996 }}>
         <div
           style={{

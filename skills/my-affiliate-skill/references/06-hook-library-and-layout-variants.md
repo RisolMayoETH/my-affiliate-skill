@@ -134,46 +134,80 @@ Rotate **Variant A → Variant B → Variant C** sequentially across every batch
 
 ---
 
-## Part 3 — Dual High-CTR Closing CTA Engine (`click-curiosity` vs `buy-conversion`)
+## Part 3 — 100% Click-Curiosity CTA Engine (6 Human Behavioral Psychology Triggers)
 
-Never repeat the same bland CTA (*"Cek detailnya di keranjang bawah"*) on every video! Choose one of **2 psychologically engineered CTA Modes** depending on the campaign objective (for a 10-video batch, a **60% Click-Magnet / 40% Buy-Conversion** split maximizes both Shopee affiliate cookie capture AND direct sales).
+**Goal:** Maximize **orange-basket taps (CTR)** — even if the viewer has zero intention to buy right now! Pushing *"Beli sekarang / Checkout!"* triggers immediate **psychological reactance** (people feel sold to and swipe away). Removing purchase pressure and opening an irresistible human curiosity loop makes the thumb tap almost reflexively — locking the Shopee Affiliate attribution cookie AND boosting Shopee Video algorithm reach.
 
-> **Strict Hygiene Rule (Both Modes):** Always keep the on-screen CTA button a **clean single line** (`Anton 36–40px`, `whiteSpace: "nowrap"`, inside `SAFE_W = 780px`, orange gradient + specular sheen + bouncing `↓` arrow) with **ZERO** fake discount/warranty/store spam (`Diskon 60%`, `Flash Sale`, `Mall ORI`, `Garansi`).
-
-### Mode 1 — `click-curiosity` (Click-Magnet: Bikin Penonton Klik Keranjang Walau Belum Niat Beli!)
-- **Psychology:** **Zero-Pressure Curiosity Gap.** Viewers resist being pushed to buy, but they **cannot resist peeking** at the real price, hidden colorways, available sizes, or real buyer photos/reviews. Once they tap the orange basket, the Shopee Affiliate attribution cookie locks in AND high basket-CTR signals Shopee Video's algorithm to push the video further!
-- **Best For:** Broad-appeal viral items, impulse-curiosity products, multi-colorway fashion/bags/homeware, high-volume testing batches.
-
-| # | On-Screen Single-Line CTA (Scene 4 Button) | Paired Natural Mona VO Closing |
-| --- | --- | --- |
-| **C1** | `INTIP HARGA & WARNANYA DI BAWAH ↓` | *"Penasaran harga aslinya berapa? Intip aja dulu harga dan warnanya di keranjang bawah!"* |
-| **C2** | `CEK HARGA ASLINYA DI KERANJANG ↓` | *"Serius, coba cek harga aslinya di keranjang bawah deh — kamu bakal kaget sendiri!"* |
-| **C3** | `PENASARAN HARGANYA? CEK DI BAWAH ↓` | *"Nggak harus langsung beli kok — penasaran harganya? Intip aja dulu di keranjang bawah!"* |
-| **C4** | `INTIP SEMUA WARNANYA DI BAWAH ↓` | *"Coba deh intip semua pilihan warnanya di keranjang bawah, dijamin bikin bingung milih!"* |
-| **C5** | `CEK UKURAN & REVIEW DI BAWAH ↓` | *"Mau lihat foto asli dari pembeli lain? Cek ukuran dan review-nya dulu aja di keranjang bawah!"* |
-| **C6** | `CEK STOK WARNAMU DI BAWAH ↓` | *"Penasaran warna incaran kamu masih ready nggak? Cek sebentar di keranjang bawah ya!"* |
-| **C7** | `LIHAT DETAIL & HARGANYA DI SINI ↓` | *"Biar nggak penasaran, lihat detail dan harganya dulu aja di keranjang bawah — gratis kok!"* |
+> **Strict Hygiene Rules:**
+> - **100% Click-Curiosity ONLY:** Do **NOT** use hard-sell phrases (`Beli sekarang`, `Langsung checkout`, `Ambil sekarang`) or fake promo/warranty spam (`Diskon 60%`, `Flash Sale`, `Mall ORI`, `Garansi`).
+> - **Clean Single-Line Button:** Always keep the Scene 4 orange CTA button to **1 crisp line** (`Anton 36–40px`, `whiteSpace: "nowrap"`, inside `SAFE_W = 780px`, specular sheen + bouncing `↓` arrow).
+> - **Rotate Triggers Across Batches:** Never repeat the same trigger family on two consecutive videos!
 
 ---
 
-### Mode 2 — `buy-conversion` (Fokus Beli: Dorong Penonton yang Sudah Tertarik Langsung Checkout!)
-- **Psychology:** **Low-Friction Ownership + Honest Stock Scarcity.** Frames the product as already solving their daily frustration and gently nudges them to lock in their favorite color/size right now before it sells out — without using spammy fake promo text.
-- **Best For:** High-intent problem-solvers, proven winning products, seasonal essentials, gift/daily-upgrade items with strong visual proof.
+### Trigger 1 — Zero-Pressure Permission *(Psychological Reactance Removal)*
+**Why human brains click:** Explicitly telling someone *"you don't have to buy"* disarms sales defenses instantly. Once the threat of spending money disappears, curiosity takes over.
 
-| # | On-Screen Single-Line CTA (Scene 4 Button) | Paired Natural Mona VO Closing |
+| # | On-Screen Single-Line CTA (Scene 4) | Paired Natural Mona VO Closing |
 | --- | --- | --- |
-| **B1** | `AMANKAN WARNA FAVORITMU DI BAWAH ↓` | *"Mumpung warna favoritnya masih lengkap, langsung amankan punya kamu di keranjang bawah sekarang!"* |
-| **B2** | `AMBIL SEBELUM WARNANYA HABIS ↓` | *"Daripada nanti nyesel pas warna incaranmu kosong, mending langsung ambil di keranjang bawah!"* |
-| **B3** | `LANGSUNG CHECKOUT DI KERANJANG ↓` | *"Kalau udah pas sama kebutuhan kamu, nggak usah mikir lama — langsung checkout di keranjang bawah!"* |
-| **B4** | `MASUKIN KERANJANG SEKARANG ↓` | *"Biar nggak lupa dan kehabisan ukuran, langsung masukin keranjang bawah sekarang juga ya!"* |
-| **B5** | `PILIH WARNA & CHECKOUT DI BAWAH ↓` | *"Yuk upgrade harian kamu sekarang — tinggal pilih warnanya dan langsung checkout di keranjang bawah!"* |
-| **B6** | `AMANKAN SEBELUM STOK KOSONG ↓` | *"Jangan tunggu habis baru dicari — langsung amankan sekarang di keranjang bawah!"* |
+| **P1** | `NGGAK HARUS BELI, INTIP AJA ↓` | *"Nggak harus beli kok — serius, intip aja dulu harga aslinya di keranjang bawah!"* |
+| **P2** | `CUMA INTIP HARGANYA DI BAWAH ↓` | *"Nggak usah langsung checkout, cuma intip harganya dulu aja di keranjang bawah, gratis kok!"* |
 
 ---
 
-### Quick CTA Selection Cheat Sheet
-- **Default when user does not specify:** Alternate `click-curiosity` and `buy-conversion` across batches (start Product #1 with **`click-curiosity`** for maximum basket CTR).
-- **If user asks for "fokus klik / penasaran / clickbait halus":** Use **Mode 1 (`click-curiosity`)** (`C1`–`C7`).
-- **If user asks for "fokus closing / beli / checkout":** Use **Mode 2 (`buy-conversion`)** (`B1`–`B6`).
-- **Match Button Font Size to Text Length:** Keep `fontSize: 36..40` with `whiteSpace: "nowrap"` so every single CTA string stays crisp and never clips `SAFE_W = 780px`!
+### Trigger 2 — Price-Shock Open Loop *(Loewenstein Information Gap Theory)*
+**Why human brains click:** Humans feel subtle mental itchiness when an open question (*"wait, how cheap/surprising is it?"*) is left unanswered. Tapping the basket is the fastest way to close that mental gap.
+
+| # | On-Screen Single-Line CTA (Scene 4) | Paired Natural Mona VO Closing |
+| --- | --- | --- |
+| **P3** | `TEBAK HARGANYA? CEK DI BAWAH ↓` | *"Kira-kira menurut kamu ini harganya berapa? Coba cek sendiri di keranjang bawah, dijamin kaget!"* |
+| **P4** | `KAGET LIHAT HARGANYA DI BAWAH ↓` | *"Serius, coba lihat harga aslinya di keranjang bawah deh — kamu bakal kaget sendiri!"* |
+
+---
+
+### Trigger 3 — Unseen Variant Curiosity *(Zeigarnik Incomplete-Set Effect)*
+**Why human brains click:** Hinting that there are *other* colors/motifs inside the basket that weren't all shown up close makes the brain want to complete the picture.
+
+| # | On-Screen Single-Line CTA (Scene 4) | Paired Natural Mona VO Closing |
+| --- | --- | --- |
+| **P5** | `INTIP WARNA LAINNYA DI BAWAH ↓` | *"Asli, di keranjang bawah masih ada pilihan warna lain yang nggak kalah cakep — coba intip deh!"* |
+| **P6** | `CEK MOTIF & WARNA DI BAWAH ↓` | *"Coba deh intip semua pilihan motif dan warnanya di keranjang bawah, dijamin bikin bingung milih!"* |
+
+---
+
+### Trigger 4 — Real-Buyer Spy *(Peer Social-Proof Curiosity)*
+**Why human brains click:** Indonesian shoppers trust real unedited buyer photos & reviews far more than ads. Inviting them to *"spy on real buyer photos"* feels like a helpful friend, not a seller.
+
+| # | On-Screen Single-Line CTA (Scene 4) | Paired Natural Mona VO Closing |
+| --- | --- | --- |
+| **P7** | `INTIP FOTO ASLI PEMBELI DI BAWAH ↓` | *"Biar makin yakin, coba intip foto asli dari pembeli lain langsung di keranjang bawah!"* |
+| **P8** | `CEK REVIEW ASLINYA DI BAWAH ↓` | *"Penasaran kata orang yang udah beli? Cek aja langsung review aslinya di keranjang bawah!"* |
+
+---
+
+### Trigger 5 — Personal Status Check *(Self-Relevance Effect)*
+**Why human brains click:** Asking a quick personal question (*"is YOUR size/color still there?"*) triggers self-relevance and an immediate urge to verify.
+
+| # | On-Screen Single-Line CTA (Scene 4) | Paired Natural Mona VO Closing |
+| --- | --- | --- |
+| **P9** | `CEK UKURANMU MASIH ADA? ↓` | *"Penasaran ukuran kamu masih ready atau nggak? Cek sebentar aja di keranjang bawah ya!"* |
+| **P10** | `CEK WARNA INCARANMU DI BAWAH ↓` | *"Coba cek deh warna incaran kamu masih lengkap nggak di keranjang bawah!"* |
+
+---
+
+### Trigger 6 — Micro-Commitment Save *(Foot-in-the-Door / Loss-of-Finding)*
+**Why human brains click:** *"Save it now so you don't lose this video later"* asks zero financial commitment, feels smart and practical, and still drives an immediate basket click!
+
+| # | On-Screen Single-Line CTA (Scene 4) | Paired Natural Mona VO Closing |
+| --- | --- | --- |
+| **P11** | `SIMPAN DULU BIAR NGGAK HILANG ↓` | *"Belum butuh sekarang? Simpan dulu aja di keranjang bawah biar nanti pas butuh nggak susah nyari!"* |
+| **P12** | `INTIP & SIMPAN DI KERANJANG ↓` | *"Biar videonya nggak kelewat, intip dan simpan dulu aja produknya di keranjang bawah!"* |
+
+---
+
+### Category Pairing Guide (Which Trigger Converts Clicks Fastest?)
+- **Shoes / Sandals / Apparel:** Trigger 5 (`CEK UKURANMU MASIH ADA? ↓`) + Trigger 4 (`INTIP FOTO ASLI PEMBELI DI BAWAH ↓`)
+- **Bags / Tumblers / Homeware / Bedding:** Trigger 3 (`INTIP WARNA LAINNYA DI BAWAH ↓`) + Trigger 6 (`SIMPAN DULU BIAR NGGAK HILANG ↓`)
+- **Gadgets / Everyday Tools / Impulse Items:** Trigger 2 (`TEBAK HARGANYA? CEK DI BAWAH ↓`) + Trigger 1 (`NGGAK HARUS BELI, INTIP AJA ↓`)
+
 

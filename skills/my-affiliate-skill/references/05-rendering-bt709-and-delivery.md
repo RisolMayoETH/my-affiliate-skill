@@ -19,7 +19,7 @@ Never ship a video or RenderKit ZIP blind! Always run:
    - [ ] ZERO product parts are cropped awkwardly at image edges.
    - [ ] All headlines, pills, swatches, and Scene 4 CTA fit cleanly inside `x=135..915`, `y=228..1118` with zero clipping or overlap, and **ZERO mid-video bottom caption/HUD bars** appear under the product in Scenes 1–3.
    - [ ] ZERO tiny clutter codes (`NO. 01`, SKU codes) and ZERO promo spam (`Diskon`, `Mall ORI`, `Garansi`, `Flash Sale`).
-   - [ ] Closing CTA reads cleanly in 1 line matching the selected CTA Mode (`click-curiosity` e.g. `INTIP HARGA & WARNANYA DI BAWAH ↓` OR `buy-conversion` e.g. `AMANKAN WARNA FAVORITMU DI BAWAH ↓`) with zero wrapping or clipping.
+   - [ ] Closing CTA reads cleanly in 1 line using a zero-pressure Click-Curiosity trigger (e.g. `NGGAK HARUS BELI, INTIP AJA ↓` / `TEBAK HARGANYA? CEK DI BAWAH ↓` / `INTIP FOTO ASLI PEMBELI DI BAWAH ↓`) with zero wrapping, zero clipping, and zero hard-sell/promo spam.
 
 ---
 

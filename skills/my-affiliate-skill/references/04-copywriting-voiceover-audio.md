@@ -19,7 +19,7 @@ Write like a friendly, genuinely excited Indonesian creator recommending a favor
    - **Scene 1 (`s1_hook`):** 18–26 words (~7–9s) — Pain question + warm reveal.
    - **Scene 2 (`s2_feature`):** 18–24 words (~7–8s) — 2 concrete material/functional benefits visible in the photos.
    - **Scene 3 (`s3_angles`):** 16–22 words (~6–7s) — Everyday comfort, versatility, grip/durability, or usage scenarios.
-   - **Scene 4 (`s4_cta`):** 15–22 words (~5–7s) — Color/variant hype + **High-CTR Closing Line** from [06-hook-library-and-layout-variants.md](./06-hook-library-and-layout-variants.md) (`click-curiosity` zero-pressure peek OR `buy-conversion` direct checkout push).
+   - **Scene 4 (`s4_cta`):** 15–22 words (~5–7s) — Color/variant hype + **Zero-Pressure Click-Curiosity Closing** from the 6 Behavioral Triggers in [06-hook-library-and-layout-variants.md](./06-hook-library-and-layout-variants.md) (NEVER pushy *"Beli sekarang"*!).
 
 ### Strictly Forbidden Copy (Both VO & On-Screen Text)
 - **NO technical SKU/model codes** (`iMFG-SCC`, `YLE-01`, `M10-TWS-V5.3`) unless it's a clean consumer brand name (`Oldiac`, `Eatkit`, `Valenita`).
@@ -30,8 +30,7 @@ Write like a friendly, genuinely excited Indonesian creator recommending a favor
 - `s1_hook`: *"Lagi cari sepatu jogging yang super ringan tapi solnya tetap empuk dan nggak bikin kaki sakit? Kenalin nih, sepatu sport running Oldiac ini!"*
 - `s2_feature`: *"Bagian atasnya pakai jaring breathable yang bikin kaki tetap adem, plus midsole tebal bergaya aerodinamis yang meredam benturan tiap langkah!"*
 - `s3_angles`: *"Bagian bawahnya punya pola grip anti-slip yang mantap, ringan banget dipakai lari, gym, sampai nongkrong santai harian!"*
-- `s4_cta` *(Mode `click-curiosity`)*: *"Pilihan warnanya sporty dan keren-keren semua! Nggak harus langsung beli kok — intip aja dulu harga dan warnanya di keranjang bawah!"*
-- `s4_cta` *(Mode `buy-conversion`)*: *"Pilihan warnanya sporty dan keren-keren semua! Mumpung warna favoritnya masih lengkap, langsung amankan punya kamu di keranjang bawah sekarang!"*
+- `s4_cta`: *"Pilihan warnanya sporty dan keren-keren semua! Nggak harus beli kok — coba deh tebak harganya lalu cek sendiri di keranjang bawah, dijamin kaget!"*
 
 ---
 

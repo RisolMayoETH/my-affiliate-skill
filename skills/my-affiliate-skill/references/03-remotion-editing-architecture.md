@@ -111,11 +111,9 @@ Calculate scene boundaries directly from `SCENES` inside `<slug>Transcript.ts` s
 - Opens with `SlashWipe` (`colorA={C.orange}`, `colorB={C.blue}`) + `sfx-whoosh-clean.mp3`.
 - **2 Photo Beats:** Quick hero/alternate angle (`slideLeft`) → switches cleanly into the **Full Colorway / Variant Lineup** (`mode="popUp"`) right as the VO mentions color choices!
 - **Animated Color Swatch Pills (`marginTop: 14` below headline):** Small crisp white pills with real color dots (`13px` circle) that gently pulse sequentially (`scale 1.0 -> 1.12 -> 1.0` wave) as the VO praises the color options.
-- **High-CTR Single-Line Closing CTA (`top: 996`, Dual Mode synced to closing VO phrase):**
-  - Orange Shopee-native gradient (`linear-gradient(135deg, #EE4D2D, #FF6633)`), gentle heartbeat pulse (`ctaBeat`), sweeping diagonal specular light shine (`shineX`), animated bouncing downward SVG arrow (`arrowY`), and crisp single-line copy from [06-hook-library-and-layout-variants.md](./06-hook-library-and-layout-variants.md):
-    - **Mode `click-curiosity` (Click-Magnet):** e.g. **`INTIP HARGA & WARNANYA DI BAWAH ↓`**, **`CEK HARGA ASLINYA DI KERANJANG ↓`**, **`PENASARAN HARGANYA? CEK DI BAWAH ↓`**.
-    - **Mode `buy-conversion` (Direct Buy):** e.g. **`AMANKAN WARNA FAVORITMU DI BAWAH ↓`**, **`AMBIL SEBELUM WARNANYA HABIS ↓`**, **`LANGSUNG CHECKOUT DI KERANJANG ↓`**.
-  - Size `fontSize: 36..40` (`whiteSpace: "nowrap"`) so it fits comfortably inside `SAFE_W = 780px`. ZERO extra sub-lines, ZERO warranty/discount/store spam!
+- **100% Click-Curiosity Single-Line Closing CTA (`top: 996`, synced to Mona's closing VO):**
+  - Orange Shopee-native gradient (`linear-gradient(135deg, #EE4D2D, #FF6633)`), gentle heartbeat pulse (`ctaBeat`), sweeping diagonal specular light shine (`shineX`), animated bouncing downward SVG arrow (`arrowY`), and crisp zero-pressure curiosity copy rotated from the **6 Behavioral Triggers** in [06-hook-library-and-layout-variants.md](./06-hook-library-and-layout-variants.md) (e.g. **`NGGAK HARUS BELI, INTIP AJA ↓`**, **`TEBAK HARGANYA? CEK DI BAWAH ↓`**, **`INTIP WARNA LAINNYA DI BAWAH ↓`**, **`INTIP FOTO ASLI PEMBELI DI BAWAH ↓`**, **`CEK UKURANMU MASIH ADA? ↓`**, **`SIMPAN DULU BIAR NGGAK HILANG ↓`**).
+  - Size `fontSize: 36..40` (`whiteSpace: "nowrap"`) so it fits comfortably inside `SAFE_W = 780px`. ZERO hard-sell, ZERO extra sub-lines, ZERO warranty/discount/store spam!
 
 ---
 
