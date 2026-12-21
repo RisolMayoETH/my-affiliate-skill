@@ -5,7 +5,7 @@
  * Permanent User-Approved Design Signature:
  *  - Breeze/Aqua Sky-Blue Gradient (#78C5EE -> #B3E2F7 -> #DCF3FC -> #9AD5F3) + Deep Teal + Warm Butter Marker
  *  - ZERO top story progress bar (clean airy top safe zone!)
- *  - ZERO boxed photo frames (mixBlendMode: "multiply" + feathered softbox AntiBleedShield)
+ *  - ZERO boxed frames, ZERO white spotlight circle (transparent RGBA cutout PNGs + soft studio drop-shadow)
  *  - ZERO generic SaaS/AI rounded pills or ✓ circle badges!
  *  - Signature Creator Mechanics:
  *      1. Flat authentic follower question reply sticker opener
@@ -83,22 +83,6 @@ const StoryCanvas: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   </AbsoluteFill>
 );
 
-const AntiBleedShield: React.FC<{ cy?: number; r?: number }> = ({ cy = 720, r = 400 }) => (
-  <div
-    style={{
-      position: "absolute",
-      left: SAFE_CX - r,
-      top: cy - r,
-      width: r * 2,
-      height: r * 2,
-      borderRadius: "50%",
-      background:
-        "radial-gradient(circle closest-side, rgba(255,255,255,0.98) 44%, rgba(255,255,255,0.84) 64%, rgba(255,255,255,0.34) 82%, rgba(255,255,255,0) 100%)",
-      pointerEvents: "none",
-    }}
-  />
-);
-
 type StoryMotion = "gentleZoom" | "swipeIn" | "detailZoom" | "panAcross" | "pullOut" | "softTurn";
 
 const SwipeProduct: React.FC<{
@@ -166,13 +150,21 @@ const SwipeProduct: React.FC<{
             top,
             width,
             height,
-            mixBlendMode: "multiply",
             transform: `translate3d(${interpolate(exitP, [0, 1], [0, -240])}px, 0, 0) scale(${interpolate(exitP, [0, 1], [1, 0.92])}) rotate(${interpolate(exitP, [0, 1], [0, -4])}deg)`,
             opacity: interpolate(exitP, [0, 0.85], [1, 0], clamp),
             pointerEvents: "none",
           }}
         >
-          <Img src={staticFile(prevSrc)} style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} />
+          <Img
+            src={staticFile(prevSrc)}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "contain",
+              display: "block",
+              filter: "drop-shadow(0 22px 24px rgba(15, 61, 62, 0.20))",
+            }}
+          />
         </div>
       )}
       <div
@@ -182,13 +174,21 @@ const SwipeProduct: React.FC<{
           top,
           width,
           height,
-          mixBlendMode: "multiply",
           transformOrigin: origin,
           transform: `translate3d(${tx}px, ${ty + floatY}px, 0) scale(${scale}) rotate(${rot}deg)`,
           opacity: interpolate(enter, [0, 0.24], [0, 1], clamp),
         }}
       >
-        <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} />
+        <Img
+          src={staticFile(src)}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "contain",
+            display: "block",
+            filter: "drop-shadow(0 22px 24px rgba(15, 61, 62, 0.20))",
+          }}
+        />
       </div>
     </>
   );
@@ -277,7 +277,6 @@ const Scene1OrganicHook: React.FC = () => {
 
   return (
     <StoryCanvas>
-      <AntiBleedShield cy={720} r={400} />
       {f < mid ? (
         <SwipeProduct key="s1-a" src={`${SLUG}/studio/06-angle.png`} startFrame={0} duration={mid} mode="gentleZoom" />
       ) : (
@@ -357,7 +356,6 @@ const Scene2DailyProof: React.FC = () => {
 
   return (
     <StoryCanvas>
-      <AntiBleedShield cy={720} r={400} />
       <SwipeProduct key={`s2-p-${pIdx}`} src={`${SLUG}/studio/${b.img}`} prevSrc={`${SLUG}/studio/${b.prev}`} startFrame={b.from} duration={nextFrom - b.from} mode={b.mode} origin={b.origin} />
       <MarkerCreatorNote text="detailnya rapi banget!" startFrame={10} endFrame={c1 - 4} left={154} top={388} tilt={-2.8} markerColor={C.markerYellow} arrowDir="down-right" />
       <MarkerCreatorNote text="super praktis dipakai" startFrame={c1 + 6} endFrame={c2 - 4} left={528} top={388} tilt={2.4} markerColor={C.markerSage} arrowDir="down-left" />
@@ -391,7 +389,6 @@ const Scene3FamilyMirror: React.FC = () => {
 
   return (
     <StoryCanvas>
-      <AntiBleedShield cy={720} r={400} />
       <SwipeProduct key={`s3-p-${pIdx}`} src={`${SLUG}/studio/${b.img}`} prevSrc={`${SLUG}/studio/${b.prev}`} startFrame={b.from} duration={nextFrom - b.from} mode={b.mode} origin={b.origin} />
       <MarkerCreatorNote text="finishingnya cakep!" startFrame={c1 + 4} endFrame={c2 - 4} left={535} top={388} tilt={2.5} markerColor={C.markerYellow} arrowDir="down-left" />
       <div key={`s3-hdr-${hIdx}`} style={{ position: "absolute", left: SAFE_L, width: SAFE_W, top: 224, textAlign: "center" }}>
@@ -424,7 +421,6 @@ const Scene4BuyerSpyCTA: React.FC = () => {
 
   return (
     <StoryCanvas>
-      <AntiBleedShield cy={695} r={400} />
       <SwipeProduct
         key={`s4-p-${idx}`}
         src={`${SLUG}/studio/${idx === 0 ? "01-angle.png" : "04-angle.png"}`}
@@ -437,7 +433,7 @@ const Scene4BuyerSpyCTA: React.FC = () => {
         mode={idx === 0 ? "swipeIn" : "pullOut"}
       />
       <div style={{ position: "absolute", left: SAFE_L, width: SAFE_W, top: 218, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
-        <StoryFade delay={2}><div style={{ fontFamily: FONTS.hand, fontWeight: 700, fontSize: 48, lineHeight: 0.96, color: C.sageAccent }}>Nggak usah percaya aku dulu...</div></StoryFade>
+        <StoryFade delay={2}><div style={{ fontFamily: FONTS.hand, fontWeight: 700, fontSize: 48, lineHeight: 0.96, color: C.sageAccent }}>Ga percaya?</div></StoryFade>
         <StoryFade delay={8}>
           <div style={{ position: "relative", display: "inline-block", marginTop: 4, padding: "0 12px" }}>
             <div style={{ position: "absolute", left: 0, bottom: 4, height: 20, width: `${hlSwipe}%`, background: C.markerYellow, transform: "skewX(-8deg)", borderRadius: 3 }} />

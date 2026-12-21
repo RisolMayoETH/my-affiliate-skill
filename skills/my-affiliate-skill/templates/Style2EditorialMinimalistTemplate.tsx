@@ -4,7 +4,7 @@
  *
  * Permanent User-Approved Design Signature:
  *  - Horizon/Powder/Ice Sky-Blue Gradient (#76BBE8 -> #B2DCF7 -> #DFF1FD -> #9CD0F2) + Champagne Gold (#C6932A)
- *  - ZERO boxed photo frames (mixBlendMode: "multiply" on outer wrapper + feathered softbox AntiBleedShield + natural studio shadow)
+ *  - ZERO boxed frames, ZERO white spotlight circle (transparent RGBA cutout PNGs + soft studio drop-shadow)
  *  - ZERO generic AI/SaaS rounded pills (uses Editorial Typography + Curved SVG Callouts + Jet-Black Ink Redacted Price)
  *  - Typography: Plus Jakarta Sans 700-900 + Instrument Serif Italic
  *  - Signature Transitions: Jet-Black + Metallic Gold EditorialShutter wipe
@@ -93,37 +93,6 @@ const EditorialCanvas: React.FC<{ children: React.ReactNode }> = ({ children }) 
   </AbsoluteFill>
 );
 
-const AntiBleedShield: React.FC<{ cy?: number; r?: number }> = ({ cy = 720, r = 400 }) => (
-  <div
-    style={{
-      position: "absolute",
-      left: SAFE_CX - r,
-      top: cy - r,
-      width: r * 2,
-      height: r * 2,
-      borderRadius: "50%",
-      background:
-        "radial-gradient(circle closest-side, rgba(255,255,255,0.98) 44%, rgba(255,255,255,0.84) 64%, rgba(255,255,255,0.34) 82%, rgba(255,255,255,0) 100%)",
-      pointerEvents: "none",
-    }}
-  />
-);
-
-const StudioGlow: React.FC<{ cy?: number; r?: number }> = ({ cy = 720, r = 340 }) => (
-  <div
-    style={{
-      position: "absolute",
-      left: SAFE_CX - r,
-      top: cy - r,
-      width: r * 2,
-      height: r * 2,
-      borderRadius: "50%",
-      background: "radial-gradient(circle, rgba(198,147,42,0.06) 0%, rgba(255,255,255,0) 68%)",
-      pointerEvents: "none",
-    }}
-  />
-);
-
 type EditorialMotion =
   | "apertureFlash"
   | "cinematicPull"
@@ -200,13 +169,21 @@ const EditorialProduct: React.FC<{
         top,
         width,
         height,
-        mixBlendMode: "multiply",
         transformOrigin: origin,
         transform: `translate3d(${tx}px, ${ty + floatY}px, 0) scale(${scale}) rotate(${rot}deg)`,
         opacity: mode === "apertureFlash" ? 1 : interpolate(enter, [0, 0.22], [0, 1], clamp),
       }}
     >
-      <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} />
+      <Img
+        src={staticFile(src)}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "contain",
+          display: "block",
+          filter: "drop-shadow(0 24px 26px rgba(15, 45, 75, 0.22))",
+        }}
+      />
     </div>
   );
 };
@@ -326,8 +303,6 @@ const Scene1Hook: React.FC = () => {
 
   return (
     <EditorialCanvas>
-      <AntiBleedShield cy={720} r={400} />
-      <StudioGlow cy={720} r={340} />
       {isFlash ? (
         <EditorialProduct key={`s1-fl-${flashIdx}`} src={`${SLUG}/studio/${flashes[flashIdx]}`} startFrame={flashIdx * 8} duration={8} mode="apertureFlash" />
       ) : f < mid ? (
@@ -428,8 +403,6 @@ const Scene2Feature: React.FC = () => {
 
   return (
     <EditorialCanvas>
-      <AntiBleedShield cy={720} r={400} />
-      <StudioGlow cy={720} r={340} />
       <EditorialProduct key={`s2-p-${pIdx}`} src={`${SLUG}/studio/${b.img}`} startFrame={b.from} duration={nextFrom - b.from} mode={b.mode} origin={b.origin} />
       <CurvedCallout label="DETAIL UTAMA" startFrame={16} endFrame={c1 - 4} labelX={150} labelY={426} pathD="M 310 468 Q 385 520 470 680" dotX={470} dotY={680} />
       <CurvedCallout label="TERBUKTI PRAKTIS" startFrame={c1 + 12} endFrame={c2 - 4} labelX={565} labelY={426} pathD="M 680 468 Q 640 595 550 755" dotX={550} dotY={755} />
@@ -465,8 +438,6 @@ const Scene3Craft: React.FC = () => {
 
   return (
     <EditorialCanvas>
-      <AntiBleedShield cy={720} r={400} />
-      <StudioGlow cy={720} r={340} />
       <EditorialProduct key={`s3-p-${pIdx}`} src={`${SLUG}/studio/${b.img}`} startFrame={b.from} duration={nextFrom - b.from} mode={b.mode} origin={b.origin} />
       <div style={{ position: "absolute", left: SAFE_L, width: SAFE_W, top: 228, textAlign: "center" }}>
         <EditorialLine delay={2}>
@@ -510,8 +481,6 @@ const Scene4PriceShockCTA: React.FC = () => {
 
   return (
     <EditorialCanvas>
-      <AntiBleedShield cy={695} r={400} />
-      <StudioGlow cy={695} r={340} />
       <EditorialProduct
         key={`s4-p-${idx}`}
         src={`${SLUG}/studio/04-angle.png`}

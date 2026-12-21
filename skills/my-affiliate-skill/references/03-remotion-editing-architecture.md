@@ -6,10 +6,10 @@ This manual documents the **5 permanent, user-approved Remotion studio styles (`
 
 ## 1. Universal Architectural Invariants (NEVER Break Across All 5 Styles!)
 
-1. **Full Sky-Blue Gradient Stage (NO Boxed Photo Frames):**
-   - Every style (`Style 1..5`) uses a **harmonious Full Sky-Blue Gradient (`0%..100%`)** — never a wide flat white center stripe — while keeping **Muse Single-Shot HD photos generated on pure `#FFFFFF`** (prevents box seams & blue color cast on products).
-2. **`mixBlendMode: "multiply"` on Outer Transformed Wrapper + Feathered Softbox Spotlight `AntiBleedShield`:**
-   - Always apply `mixBlendMode: "multiply"` directly on the **outer transformed `div`** (NOT only on `<Img>`), and place a circular **feathered softbox spotlight `AntiBleedShield`** (`borderRadius: "50%"`, `r = 380..400`, `radial-gradient(circle closest-side, rgba(255,255,255,0.98) 44%, rgba(255,255,255,0.84) 64%, rgba(255,255,255,0.34) 82%, rgba(255,255,255,0) 100%)`) behind the product above any ambient background graphics so white/light products never absorb blue bleed.
+1. **Full Sky-Blue Gradient Stage (NO Boxed Photo Frames, NO White Circle):**
+   - Every style (`Style 1..5`) uses a **harmonious Full Sky-Blue Gradient (`0%..100%`)** — never a wide flat white center stripe and **never a white circular `AntiBleedShield` spotlight** — while keeping **Muse Single-Shot HD photos generated on pure `#FFFFFF`**.
+2. **Transparent RGBA Cutout PNGs + Crisp Studio `drop-shadow` (NO `mixBlendMode: "multiply"`):**
+   - Convert pure-`#FFFFFF` Muse renders into **true transparent RGBA cutout PNGs** via `scripts/prep-single-shots.mjs`, render them directly over the Sky-Blue canvas without `mixBlendMode: "multiply"`, and apply a soft sky-matched CSS `drop-shadow` (`filter: "drop-shadow(0 24px 26px rgba(12, 74, 110, 0.22))"`). This keeps cream/white product edges 100% crisp and solid opaque with ZERO blue edge fade and ZERO white circle.
 3. **Generous Portrait `3:4` Studio Container Scale + Natural Studio Shadow Only:**
    - Portrait `3:4` Muse HD PNGs (`~1080×1446`) carry clean 20% white studio margin around the product. Size the product wrapper generously (`width: 920..960`, `height: 920..940`, `top: 224..268`, `objectFit: "contain"`) so the real product looks bold and commanding on mobile screens, relying on the photorealistic contact shadow already inside the studio PNG (**NEVER** draw a disconnected fake gray oval/strip underneath!).
 4. **Strict Anti-AI-Pill Taste Rule:**
@@ -49,11 +49,11 @@ This manual documents the **5 permanent, user-approved Remotion studio styles (`
   - **Authentic Flat Comment-Reply Sticker Opener:** Clean flat creator sticker (`borderRadius: "20px 20px 20px 6px"`, `"Balas pertanyaan"`, soft shadow) — feels native to Shopee Video / TikTok.
   - **Mobile Gallery Swipe (`SwipeProduct`):** Outgoing product glides left & fades while incoming springs in cleanly from the right.
   - **Brushed Highlighter Marker Tape + Hand-Drawn SVG Doodle Arrows (`MarkerCreatorNote`) & Squiggle Underlines (`HandUnderline`):** Skewed yellow (`#FDE68A`) or sage (`#CBE5D2`) marker brush sweeping directly behind `Caveat` text + animated hand-drawn curved SVG arrow pointing down at the product (ZERO AI pills, ZERO `✓` circles!).
-  - **Scene 4 Organic Peek:** `"Nggak usah percaya aku dulu..."` + brushed yellow highlight `"COBA INTIP PRODUKNYA"` + `↙ INTIP PRODUKNYA DI BAWAH`.
+  - **Scene 4 Organic Peek:** **`"Ga percaya?"`** + brushed yellow highlight `"COBA INTIP PRODUKNYA"` + `↙ INTIP PRODUKNYA DI BAWAH`. *(Short & punchy — NEVER use wordy `"Jangan percaya aku dulu"` / `"Nggak usah percaya aku dulu"`!)*
 - **Best For:** Honest creator spill videos, kitchen/daily essentials, apparel, peer-trust products.
 
-### Style 4 — Kinetic Pop Sky & Coral (`Style4KineticPopTemplate.tsx`)
-- **Backdrop:** Clear/Bright/Light Sky-Blue gradient (`#6EC3F4` → `#A8DCFA` → `#D7EFFD`) framed top & bottom by gently undulating dual-layer curved SVG organic waves in **Coral Apricot (`#FFB89E`)** and **Aqua Mint (`#A3F0D6`)** (`PopWaveCanvas`).
+### Style 4 — Kinetic Pop Pure Sky-Blue Waves (`Style4KineticPopTemplate.tsx`)
+- **Backdrop:** Pure monochromatic Sky-Blue gradient (`#7BC8F6` → `#A8DCFA` → `#CBEAFF`) framed top & bottom by gently undulating dual-layer curved SVG waves in **matching Sky-Blue shades (`#3EA3E8` / `#5BB8F0` / `#87CEFA`)** — **ZERO clashing mint or peach waves!** (`PopWaveCanvas`).
 - **Typography:** **`'Bricolage Grotesque' 800`** (attractive, modern, proportional display face — NEVER stretched `Syne`!) + `'Plus Jakarta Sans' 700–900`.
 - **Signature Elements:**
   - **Direct Listicle Hook (ZERO `"Stop scroll"` filler!):** Lightning 3-angle `whipFlash` (`0.0–0.6s`) opening directly into **`3 ALASAN [PRODUK] INI`** + tilted Coral `KineticTape` (`BIKIN LUPA YANG LAMA!`).

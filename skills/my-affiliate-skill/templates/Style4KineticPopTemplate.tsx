@@ -3,10 +3,10 @@
  * STYLE 4 — KINETIC POP FLASH (v2 — Direct "3 ALASAN" Hook + Bricolage Grotesque 800!)
  *
  * Permanent User-Approved Design Signature:
- *  - Full Sky-Blue Gradient (#6EC3F4 -> #A8DCFA -> #D7EFFD) framed by Coral Apricot (#FFB89E) & Aqua Mint (#A3F0D6) SVG waves
+ *  - Pure Monochromatic Sky-Blue Gradient (#7BC8F6 -> #A8DCFA -> #CBEAFF) + Sky-Blue animated SVG waves (#3EA3E8 / #5BB8F0)
  *  - ZERO "stop scroll" filler — opens straight into "3 ALASAN [PRODUK] INI / BIKIN LUPA YANG LAMA!"
  *  - Attractive proportional display typography: Bricolage Grotesque 800 + Plus Jakarta Sans 700-900
- *  - ZERO boxed photo frames (mixBlendMode: "multiply" + feathered softbox AntiBleedShield)
+ *  - ZERO boxed frames, ZERO white spotlight circle (transparent RGBA cutout PNGs + soft studio drop-shadow)
  *  - ZERO AI-template SaaS pills (sharp tilted KineticTape blocks + animated hopping variant underline)
  *  - Whip-Pan high-energy cuts synced to VO
  *  - 100% Shopee Video 20:9 Safe Zone (x=135..915, y=228..1118), ZERO mid-video bottom bars in Scenes 1-3
@@ -38,16 +38,17 @@ const S4_START = 554;
 const S4_DUR = Math.max(180, TOTAL_FRAMES - S4_START);
 
 const C = {
-  skyTop: "#6EC3F4",
+  skyTop: "#7BC8F6",
   skyMid: "#A8DCFA",
-  skyCenter: "#D7EFFD",
+  skyCenter: "#CBEAFF",
+  waveDeep: "#3EA3E8",
+  waveMid: "#5BB8F0",
+  waveLight: "#87CEFA",
   white: "#FFFFFF",
   ink: "#0F172A",
   muted: "#334155",
-  coral: "#F95738",
-  coralSoft: "#FFB89E",
-  mint: "#0F766E",
-  mintSoft: "#A3F0D6",
+  accent: "#0284C7",
+  accentDeep: "#1D4ED8",
   orange: "#EE4D2D",
   orangeBright: "#FF6633",
 };
@@ -70,8 +71,8 @@ const FontLoader: React.FC = () => (
 );
 
 const PopWaveCanvas: React.FC<{ topColor?: string; bottomColor?: string; children: React.ReactNode }> = ({
-  topColor = C.coralSoft,
-  bottomColor = C.mintSoft,
+  topColor = C.waveDeep,
+  bottomColor = C.waveMid,
   children,
 }) => {
   const f = useCurrentFrame();
@@ -85,33 +86,17 @@ const PopWaveCanvas: React.FC<{ topColor?: string; bottomColor?: string; childre
       }}
     >
       <svg width={1080} height={360} viewBox="0 0 1080 360" style={{ position: "absolute", top: 0, left: 0, pointerEvents: "none" }}>
-        <path d={`M 0 0 L 1080 0 L 1080 ${210 + w1} Q 760 ${290 - w2} 520 ${225 + w1} T 0 ${245 - w1} Z`} fill={topColor} opacity={0.68} />
-        <path d={`M 0 0 L 1080 0 L 1080 ${155 - w2} Q 680 ${215 + w1} 360 ${165 - w2} T 0 ${190 + w2} Z`} fill={topColor} opacity={0.48} />
+        <path d={`M 0 0 L 1080 0 L 1080 ${210 + w1} Q 760 ${290 - w2} 520 ${225 + w1} T 0 ${245 - w1} Z`} fill={topColor} opacity={0.46} />
+        <path d={`M 0 0 L 1080 0 L 1080 ${155 - w2} Q 680 ${215 + w1} 360 ${165 - w2} T 0 ${190 + w2} Z`} fill={C.waveLight} opacity={0.34} />
       </svg>
       <svg width={1080} height={460} viewBox="0 0 1080 460" style={{ position: "absolute", bottom: 0, left: 0, pointerEvents: "none" }}>
-        <path d={`M 0 460 L 1080 460 L 1080 ${170 - w1} Q 740 ${90 + w2} 480 ${175 - w1} T 0 ${140 + w2} Z`} fill={bottomColor} opacity={0.72} />
-        <path d={`M 0 460 L 1080 460 L 1080 ${250 + w2} Q 640 ${185 - w1} 320 ${245 + w2} T 0 ${225 - w1} Z`} fill={bottomColor} opacity={0.52} />
+        <path d={`M 0 460 L 1080 460 L 1080 ${170 - w1} Q 740 ${90 + w2} 480 ${175 - w1} T 0 ${140 + w2} Z`} fill={bottomColor} opacity={0.48} />
+        <path d={`M 0 460 L 1080 460 L 1080 ${250 + w2} Q 640 ${185 - w1} 320 ${245 + w2} T 0 ${225 - w1} Z`} fill={C.waveLight} opacity={0.34} />
       </svg>
       {children}
     </AbsoluteFill>
   );
 };
-
-const AntiBleedShield: React.FC<{ cy?: number; r?: number }> = ({ cy = 720, r = 395 }) => (
-  <div
-    style={{
-      position: "absolute",
-      left: SAFE_CX - r,
-      top: cy - r,
-      width: r * 2,
-      height: r * 2,
-      borderRadius: "50%",
-      background:
-        "radial-gradient(circle closest-side, rgba(255,255,255,0.98) 44%, rgba(255,255,255,0.84) 64%, rgba(255,255,255,0.34) 82%, rgba(255,255,255,0) 100%)",
-      pointerEvents: "none",
-    }}
-  />
-);
 
 type PopMotion = "whipFlash" | "whipRight" | "whipLeft" | "elasticPop" | "detailZoom" | "panAcross" | "pullOut";
 
@@ -178,13 +163,21 @@ const PopProduct: React.FC<{
         top,
         width,
         height,
-        mixBlendMode: "multiply",
         transformOrigin: origin,
         transform: `translate3d(${tx}px, ${ty + beatFloat}px, 0) scale(${scale}) rotate(${rot}deg)`,
         opacity: mode === "whipFlash" ? 1 : interpolate(snap, [0, 0.2], [0, 1], clamp),
       }}
     >
-      <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} />
+      <Img
+        src={staticFile(src)}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "contain",
+          display: "block",
+          filter: "drop-shadow(0 24px 26px rgba(12, 74, 110, 0.22))",
+        }}
+      />
     </div>
   );
 };
@@ -226,8 +219,7 @@ const Scene1PopHook: React.FC = () => {
   const titleIn = spring({ frame: Math.max(0, f - 6), fps, config: { damping: 13, stiffness: 235 } });
 
   return (
-    <PopWaveCanvas topColor={C.coralSoft} bottomColor={C.mintSoft}>
-      <AntiBleedShield cy={720} r={395} />
+    <PopWaveCanvas topColor={C.waveDeep} bottomColor={C.waveMid}>
       {isFlash ? (
         <PopProduct key={`s1-fl-${flashIdx}`} src={`${SLUG}/studio/${flashes[flashIdx]}`} startFrame={flashIdx * 6} duration={6} mode="whipFlash" />
       ) : f < mid ? (
@@ -253,7 +245,7 @@ const Scene1PopHook: React.FC = () => {
           3 ALASAN PRODUK INI
         </div>
         <div style={{ marginTop: 12 }}>
-          <KineticTape bg={C.coral} color="#FFF" tilt={-1.6} delay={16}>
+          <KineticTape bg={C.accentDeep} color="#FFF" tilt={-1.6} delay={16}>
             <span style={{ fontFamily: FONTS.display, fontWeight: 800, fontSize: 32, letterSpacing: "-0.01em", whiteSpace: "nowrap" }}>
               BIKIN LUPA YANG LAMA!
             </span>
@@ -271,8 +263,7 @@ const Scene2FactsOneTwo: React.FC = () => {
   const isFact2 = f >= c2;
 
   return (
-    <PopWaveCanvas topColor={isFact2 ? C.mintSoft : C.coralSoft} bottomColor={isFact2 ? C.coralSoft : C.mintSoft}>
-      <AntiBleedShield cy={720} r={395} />
+    <PopWaveCanvas topColor={isFact2 ? C.waveMid : C.waveDeep} bottomColor={isFact2 ? C.waveDeep : C.waveMid}>
       {f < c1 ? (
         <PopProduct key="s2-a" src={`${SLUG}/studio/03-angle.png`} startFrame={0} duration={c1} mode="detailZoom" origin="50% 56%" />
       ) : f < c2 ? (
@@ -282,7 +273,7 @@ const Scene2FactsOneTwo: React.FC = () => {
       )}
       <div key={isFact2 ? "h2" : "h1"} style={{ position: "absolute", left: SAFE_L, width: SAFE_W, top: 222, textAlign: "center" }}>
         <div style={{ display: "inline-flex", alignItems: "center", gap: 14 }}>
-          <KineticTape bg={isFact2 ? C.mint : C.coral} tilt={-2.5} delay={isFact2 ? c2 + 2 : 2}>
+          <KineticTape bg={isFact2 ? C.accent : C.accentDeep} tilt={-2.5} delay={isFact2 ? c2 + 2 : 2}>
             <span style={{ fontFamily: FONTS.display, fontWeight: 800, fontSize: 34, lineHeight: 1 }}>{isFact2 ? "02" : "01"}</span>
           </KineticTape>
           <span style={{ fontFamily: FONTS.display, fontWeight: 800, fontSize: 54, letterSpacing: "-0.03em", color: C.ink, whiteSpace: "nowrap" }}>
@@ -301,8 +292,7 @@ const Scene3FactThree: React.FC = () => {
   const f = useCurrentFrame();
   const mid = Math.round(S3_DUR * 0.58);
   return (
-    <PopWaveCanvas topColor={C.coralSoft} bottomColor={C.mintSoft}>
-      <AntiBleedShield cy={720} r={395} />
+    <PopWaveCanvas topColor={C.waveDeep} bottomColor={C.waveMid}>
       {f < mid ? (
         <PopProduct key="s3-a" src={`${SLUG}/studio/02-angle.png`} startFrame={0} duration={mid} mode="whipRight" />
       ) : (
@@ -310,14 +300,14 @@ const Scene3FactThree: React.FC = () => {
       )}
       <div style={{ position: "absolute", left: SAFE_L, width: SAFE_W, top: 222, textAlign: "center" }}>
         <div style={{ display: "inline-flex", alignItems: "center", gap: 14 }}>
-          <KineticTape bg={C.coral} tilt={-2.5} delay={2}>
+          <KineticTape bg={C.accentDeep} tilt={-2.5} delay={2}>
             <span style={{ fontFamily: FONTS.display, fontWeight: 800, fontSize: 34, lineHeight: 1 }}>03</span>
           </KineticTape>
           <span style={{ fontFamily: FONTS.display, fontWeight: 800, fontSize: 50, letterSpacing: "-0.03em", color: C.ink, whiteSpace: "nowrap" }}>
             DESAIN SERBAGUNA
           </span>
         </div>
-        <div style={{ fontFamily: FONTS.sans, fontWeight: 800, fontSize: 24, color: C.mint, letterSpacing: "0.08em", marginTop: 10 }}>
+        <div style={{ fontFamily: FONTS.sans, fontWeight: 800, fontSize: 24, color: C.accent, letterSpacing: "0.08em", marginTop: 10 }}>
           PRAKTIS &nbsp;•&nbsp; RINGAN &nbsp;•&nbsp; ESTETIK
         </div>
       </div>
@@ -339,8 +329,7 @@ const Scene4SizePopCTA: React.FC = () => {
   const arrowNudge = Math.sin(f * 0.3) * 4.5;
 
   return (
-    <PopWaveCanvas topColor={C.mintSoft} bottomColor={C.coralSoft}>
-      <AntiBleedShield cy={695} r={400} />
+    <PopWaveCanvas topColor={C.waveMid} bottomColor={C.waveDeep}>
       <PopProduct
         key={`s4-p-${idx}`}
         src={`${SLUG}/studio/04-angle.png`}
@@ -360,10 +349,10 @@ const Scene4SizePopCTA: React.FC = () => {
             const isAct = sIdx === activeVar;
             return (
               <div key={v} style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-                <span style={{ fontFamily: FONTS.display, fontWeight: 800, fontSize: isAct ? 34 : 28, color: isAct ? C.coral : C.muted, letterSpacing: "-0.01em" }}>
+                <span style={{ fontFamily: FONTS.display, fontWeight: 800, fontSize: isAct ? 34 : 28, color: isAct ? C.accentDeep : C.muted, letterSpacing: "-0.01em" }}>
                   {v}
                 </span>
-                <div style={{ height: 4, width: isAct ? "100%" : "0%", background: C.coral, marginTop: 4, borderRadius: 2 }} />
+                <div style={{ height: 4, width: isAct ? "100%" : "0%", background: C.accentDeep, marginTop: 4, borderRadius: 2 }} />
               </div>
             );
           })}

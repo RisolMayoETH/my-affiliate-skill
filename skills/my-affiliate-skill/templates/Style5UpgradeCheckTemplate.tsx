@@ -5,7 +5,7 @@
  * Permanent User-Approved Design Signature:
  *  - Glacier/Arctic Sky-Blue Gradient (#68AEE6 -> #A1CFF5 -> #D5EBFB -> #8EC3EE) + Cobalt #1D4ED8
  *  - Typography: Space Grotesk + Plus Jakarta Sans
- *  - ZERO boxed photo frames (mixBlendMode: "multiply" + feathered softbox AntiBleedShield)
+ *  - ZERO boxed frames, ZERO white spotlight circle (transparent RGBA cutout PNGs + soft studio drop-shadow)
  *  - ZERO X marks, ZERO red strikethrough slashes, ZERO boring green progress bars, ZERO AI-template pills!
  *  - Signature Architectural Mechanics:
  *      1. Silky Blur-Lift Before->After Reveal (pain headline lifts & blurs up -> Cobalt `WAKTUNYA UPGRADE`)
@@ -105,22 +105,6 @@ const LabCanvas: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   </AbsoluteFill>
 );
 
-const AntiBleedShield: React.FC<{ cy?: number; r?: number }> = ({ cy = 720, r = 400 }) => (
-  <div
-    style={{
-      position: "absolute",
-      left: SAFE_CX - r,
-      top: cy - r,
-      width: r * 2,
-      height: r * 2,
-      borderRadius: "50%",
-      background:
-        "radial-gradient(circle closest-side, rgba(255,255,255,0.98) 44%, rgba(255,255,255,0.84) 64%, rgba(255,255,255,0.34) 82%, rgba(255,255,255,0) 100%)",
-      pointerEvents: "none",
-    }}
-  />
-);
-
 type LabMotion = "calmInspect" | "upgradePop" | "detailZoom" | "crossSlide" | "orbitTurn" | "panAcross" | "pullOut";
 
 const LabProduct: React.FC<{
@@ -184,13 +168,21 @@ const LabProduct: React.FC<{
         top,
         width,
         height,
-        mixBlendMode: "multiply",
         transformOrigin: origin,
         transform: `translate3d(${tx}px, ${ty + floatY}px, 0) scale(${scale}) rotate(${rot}deg)`,
         opacity: interpolate(enter, [0, 0.24], [0, 1], clamp),
       }}
     >
-      <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} />
+      <Img
+        src={staticFile(src)}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "contain",
+          display: "block",
+          filter: "drop-shadow(0 24px 26px rgba(15, 45, 75, 0.22))",
+        }}
+      />
     </div>
   );
 };
@@ -273,7 +265,6 @@ const Scene1UpgradeFlip: React.FC = () => {
 
   return (
     <LabCanvas>
-      <AntiBleedShield cy={720} r={400} />
       {f < c1 ? (
         <LabProduct key="s1-a" src={`${SLUG}/studio/02-angle.png`} top={244} startFrame={0} duration={c1} mode="calmInspect" />
       ) : f < flipF ? (
@@ -348,7 +339,6 @@ const Scene2LabProof: React.FC = () => {
 
   return (
     <LabCanvas>
-      <AntiBleedShield cy={735} r={400} />
       <LabProduct key={`s2-p-${pIdx}`} src={`${SLUG}/studio/${b.img}`} top={268} width={920} height={920} startFrame={b.from} duration={nextFrom - b.from} mode={b.mode} origin={b.origin} />
       <div style={{ position: "absolute", left: SAFE_L, width: SAFE_W, top: 220, textAlign: "center" }}>
         <div style={{ fontFamily: FONTS.sans, fontWeight: 900, fontSize: 50, lineHeight: 1.02, letterSpacing: "-0.03em", color: C.ink, whiteSpace: "nowrap" }}>
@@ -377,7 +367,6 @@ const Scene3LabInspect: React.FC = () => {
 
   return (
     <LabCanvas>
-      <AntiBleedShield cy={735} r={400} />
       <LabProduct key={`s3-p-${pIdx}`} src={`${SLUG}/studio/${b.img}`} top={268} width={920} height={920} startFrame={b.from} duration={nextFrom - b.from} mode={b.mode} origin={b.origin} />
       <div style={{ position: "absolute", left: SAFE_L, width: SAFE_W, top: 220, textAlign: "center" }}>
         <div style={{ fontFamily: FONTS.sans, fontWeight: 900, fontSize: 48, lineHeight: 1.02, letterSpacing: "-0.03em", color: C.ink, whiteSpace: "nowrap" }}>
@@ -403,7 +392,6 @@ const Scene4ZeroPressureCTA: React.FC = () => {
 
   return (
     <LabCanvas>
-      <AntiBleedShield cy={695} r={400} />
       <LabProduct
         key={`s4-p-${idx}`}
         src={`${SLUG}/studio/04-angle.png`}

@@ -3,8 +3,8 @@
  * Reference Drop-In Seamless Studio Remotion Composition (9:16 Native Vertical, 1080x1920 @ 30fps)
  * Implements 100% of my-affiliate-skill permanent rules + 5 Click-Curiosity Video Upgrades:
  *  - Tight 18-24s high-retention arc (default 23.0s / 690f) so curiosity peaks right at Scene 4
- *  - Full Sky-Blue Studio Gradient (NO boxed frames) + Feathered Softbox Spotlight AntiBleedShield
- *  - mixBlendMode: "multiply" on outer transformed wrapper div (keeps Muse #FFFFFF photos seamless)
+ *  - Full Sky-Blue Studio Gradient (NO boxed frames, NO white spotlight circle)
+ *  - Transparent RGBA cutout PNGs from prep-single-shots.mjs with soft studio drop-shadow (ZERO edge fade!)
  *  - Shopee Video 20:9 Safe Zone (x=135..915, y=228..1118) & ZERO mid-video bottom bars in Scenes 1-3
  *  - 2 Dynamic Opening Hook Modes: "curiosity-open-loop" OR "pain-slash" (after 0.0-0.8s 4-angle flash)
  *  - Decoupled Cadence: fast product cuts (1.8-2.4s) under calm readable headlines (3.5-4.8s)
@@ -159,22 +159,6 @@ const KineticMarquee: React.FC<{ text: string; top: number; speed?: number }> = 
   );
 };
 
-// Feathered softbox studio spotlight shield ABOVE marquees and DIRECTLY BEHIND multiply product
-const AntiBleedShield: React.FC<{ cy?: number; r?: number }> = ({ cy = 725, r = 380 }) => (
-  <div
-    style={{
-      position: "absolute",
-      left: SAFE_CX - r,
-      top: cy - r,
-      width: r * 2,
-      height: r * 2,
-      borderRadius: "50%",
-      background: "radial-gradient(circle closest-side, rgba(255,255,255,0.98) 44%, rgba(255,255,255,0.84) 64%, rgba(255,255,255,0.34) 82%, rgba(255,255,255,0) 100%)",
-      pointerEvents: "none",
-    }}
-  />
-);
-
 const StudioHalo: React.FC<{ cx: number; cy: number; r: number }> = ({ cx, cy, r }) => {
   const f = useCurrentFrame();
   return (
@@ -254,13 +238,21 @@ const DynamicProduct: React.FC<{
         top,
         width,
         height,
-        mixBlendMode: "multiply", // MUST be on the outer transformed wrapper div!
         transformOrigin: origin,
         transform: `translate3d(${tx}px, ${ty + floatY}px, 0) scale(${baseScale * zoom}) rotate(${rot}deg)`,
         opacity: mode === "flash" ? 1 : interpolate(enter, [0, 0.22], [0, 1], clamp),
       }}
     >
-      <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} />
+      <Img
+        src={staticFile(src)}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "contain",
+          display: "block",
+          filter: "drop-shadow(0 24px 26px rgba(12, 74, 110, 0.22))",
+        }}
+      />
     </div>
   );
 };
@@ -338,7 +330,6 @@ const Scene1Hook: React.FC = () => {
     <StageCanvas>
       <KineticMarquee text="TAGLINE PRODUK" top={475} speed={2.6} />
       <KineticMarquee text="NYAMAN & PRAKTIS" top={735} speed={-2.0} />
-      <AntiBleedShield cy={735} r={355} />
       <StudioHalo cx={SAFE_CX} cy={735} r={308} />
 
       {isFlash ? (
@@ -440,7 +431,6 @@ const Scene2Feature: React.FC = () => {
     <StageCanvas>
       <KineticMarquee text="BAHAN PREMIUM" top={475} speed={2.4} />
       <KineticMarquee text="NYAMAN DIPAKAI" top={730} speed={-1.9} />
-      <AntiBleedShield cy={730} r={355} />
       <StudioHalo cx={SAFE_CX} cy={730} r={305} />
 
       <DynamicProduct key={`s2-${pIdx}`} src={`${SLUG}/studio/${b.img}`} top={425} width={760} height={630} startFrame={b.from} duration={nextFrom - b.from} mode={b.mode} origin={b.origin} />
@@ -474,7 +464,6 @@ const Scene3MultiAngle: React.FC = () => {
     <StageCanvas>
       <KineticMarquee text="PRAKTIS HARIAN" top={480} speed={2.5} />
       <KineticMarquee text="DESAIN MODERN" top={735} speed={-2.0} />
-      <AntiBleedShield cy={735} r={355} />
       <StudioHalo cx={SAFE_CX} cy={735} r={305} />
 
       <DynamicProduct key={`s3-${pIdx}`} src={`${SLUG}/studio/${b.img}`} top={425} width={760} height={630} startFrame={b.from} duration={nextFrom - b.from} mode={b.mode} />
@@ -528,7 +517,6 @@ const Scene4CuriosityCTA: React.FC = () => {
       {/* Curiosity-safe ambient marquees ONLY — NEVER hard-sell "LANGSUNG CHECKOUT"! */}
       <KineticMarquee text="INTIP DI BAWAH" top={470} speed={2.3} />
       <KineticMarquee text="CEK DI KERANJANG" top={715} speed={-1.8} />
-      <AntiBleedShield cy={695} r={355} />
       <StudioHalo cx={SAFE_CX} cy={695} r={305} />
 
       <DynamicProduct key={`s4-${idx}`} src={`${SLUG}/studio/${b.img}`} top={410} width={780} height={560} startFrame={b.from} duration={nextFrom - b.from} mode={b.mode} />

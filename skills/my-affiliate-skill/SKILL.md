@@ -9,7 +9,7 @@ description: >-
   15-Family Hook Intelligence, 7 natural Indonesian storytelling structures, adaptive pacing tiers (14-35s),
   10-Strategy platform-matched CTA engine (Shopee vs TikTok), 8-axis Creative Variation Engine, and mandatory
   Gate 0 Script QA (10-category rubric) before expressive VO (ElevenLabs Mona + Edge-TTS fallback), builds
-  seamless no-box, anti-AI-pill Remotion compositions (multiply blend + AntiBleedShield + safe zone + BT.709
+  seamless no-box Remotion compositions (Full Sky-Blue gradients + transparent RGBA cutout PNGs + safe zone + BT.709
   color & loudness lock), verifies keyframes visually, and renders MP4 or packages portable RenderKit ZIPs.
   Use whenever the user uploads product screenshots, asks for Muse/Gemini product photo prompts, asks to create,
   audit, or revise Shopee/TikTok affiliate product scripts or videos across Styles 1-5, or wants RenderKit ZIPs.
@@ -40,14 +40,14 @@ Before executing each phase, read the corresponding reference manual inside this
 
 ## 5 Permanent Studio Styles Roster (`templates/`)
 
-All 5 user-approved visual styles preserve **no-box seamless `multiply` compositing + circular `AntiBleedShield`**, **Anti-AI-Pill taste**, and **Shopee `20:9` Safe Zone (`x=135..915`, `y=218..1118`)**:
+All 5 user-approved visual styles use **Full Sky-Blue Gradients + transparent RGBA cutout PNGs (`prep-single-shots.mjs`) with crisp `drop-shadow`** (ZERO white spotlight circle, ZERO `multiply` blue edge fade), **Anti-AI-Pill taste**, and **Shopee `20:9` Safe Zone (`x=135..915`, `y=218..1118`)**:
 
 | Style | Template File | Backdrop & Typography | Signature Motion Craft |
 |---|---|---|---|
 | **Style 1 — Bright Sky Studio** | [Style1BrightBlueTemplate.tsx](./templates/Style1BrightBlueTemplate.tsx) (`AffiliateAdTemplate.tsx`) | Full Cerulean/Sky Blue gradient (`#5BB8F0 → #87CEEB → #CFEBFB`) · `Anton + Plus Jakarta Sans` | Opposing `KineticMarquee`, rotating `StudioHalo`, diagonal `SlashWipe`, 4-angle flash hook |
 | **Style 2 — Editorial Sky & Gold** | [Style2EditorialMinimalistTemplate.tsx](./templates/Style2EditorialMinimalistTemplate.tsx) | Full Horizon/Powder/Ice Sky gradient (`#76BBE8 → #DFF1FD → #9CD0F2`) · `Plus Jakarta Sans + Instrument Serif` | Curved SVG Callout Pointers, Jet-Black + Gold `EditorialShutter`, Redacted Ink `Rp ??.???` |
 | **Style 3 — POV Organik Breeze Sky** | [Style3PovOrganicStoryTemplate.tsx](./templates/Style3PovOrganicStoryTemplate.tsx) | Full Breeze/Aqua Sky gradient (`#78C5EE → #DCF3FC → #9AD5F3`) · `Outfit + Caveat` | NO top progress bar, truthful question sticker, Mobile Gallery Swipe, brushed marker tape + hand-drawn SVG arrows |
-| **Style 4 — Kinetic Pop Sky & Coral** | [Style4KineticPopTemplate.tsx](./templates/Style4KineticPopTemplate.tsx) | Full Clear Sky gradient (`#6EC3F4 → #D7EFFD`) + Coral `#FFB89E` & Mint `#A3F0D6` waves · `Bricolage Grotesque 800` | Direct listicle/discovery hook (NO `"Stop scroll"`), tilted `KineticTape`, Whip-Pan cuts, hopping variant underline |
+| **Style 4 — Kinetic Pop Sky Waves** | [Style4KineticPopTemplate.tsx](./templates/Style4KineticPopTemplate.tsx) | Pure Sky-Blue gradient (`#7BC8F6 → #CBEAFF`) + matching Sky-Blue waves (`#3EA3E8 / #5BB8F0`) · `Bricolage Grotesque 800` | Direct listicle/discovery hook (NO `"Stop scroll"`), tilted `KineticTape`, Whip-Pan cuts, hopping variant underline |
 | **Style 5 — Upgrade Check Cobalt Sky** | [Style5UpgradeCheckTemplate.tsx](./templates/Style5UpgradeCheckTemplate.tsx) | Full Glacier/Arctic Sky gradient (`#68AEE6 → #D5EBFB → #8EC3EE`) · `Space Grotesk + Plus Jakarta Sans` | Blur-Lift Before→After Reveal (NO `✕`/red slash), Active-Focus Cobalt `#1D4ED8` Split Columns, 360° inspect |
 
 ---
@@ -96,7 +96,7 @@ Read [04-copywriting-voiceover-audio.md](./references/04-copywriting-voiceover-a
 Follow [references/03-remotion-editing-architecture.md](./references/03-remotion-editing-architecture.md):
 - Canvas: `1080×1920 @ 30fps`; safe zone **`x=135..915`, `y=218..1118`**.
 - Drive `<Sequence>` durations from imported `SCENES`/`TOTAL_FRAMES` for adaptive 3-, 4-, or 5-beat scripts.
-- Preserve `mixBlendMode: "multiply"` on the outer wrapper + **feathered softbox spotlight `AntiBleedShield`** over the Full Sky-Blue Gradient backdrop + clean empty bottom stage in Scenes 1–3 + Anti-AI-Pill hygiene.
+- Render **transparent RGBA cutout PNGs** directly over the Full Sky-Blue Gradient with soft `drop-shadow` (NO white spotlight circle, NO `mixBlendMode: "multiply"` blue edge fade) + clean empty bottom stage in Scenes 1–3 + Anti-AI-Pill hygiene.
 - Decoupled cadence (`1.8–2.6s` product cuts under `3.5–5.0s` headlines) and platform-matched closing CTA.
 
 ### Phase 5 — Visual QC, BT.709 + Loudness Render & Delivery

@@ -35,7 +35,7 @@ Every single prompt MUST explicitly enforce:
 > **Why Keep Muse Prompts Pure `#FFFFFF` Even Though Remotion Uses Full Sky-Blue Gradient Backdrops?**
 > 1. **Zero box seams:** AI generators rarely render a uniform sky-blue edge-to-edge fill — slight corner vignetting creates visible rectangular borders when composited.
 > 2. **Zero blue color cast:** A blue studio backdrop reflects blue light onto white, cream, or metallic product surfaces, distorting real product colors.
-> 3. **1 photo set → all 5 styles:** Keeping studio photos pure `#FFFFFF` lets Remotion apply `mixBlendMode: "multiply"` over any of the 5 Sky-Blue gradients using a **feathered softbox spotlight `AntiBleedShield`** behind the product so highlights stay accurate and shadows stay natural.
+> 3. **1 photo set → all 5 styles:** Keeping studio photos pure `#FFFFFF` lets `scripts/prep-single-shots.mjs` cleanly convert them into **transparent RGBA cutout PNGs** (auto-using `rembg` if installed, or built-in zero-dependency BFS white-floor cutout + de-fringe) so products sit directly on any Sky-Blue gradient with **zero white spotlight circle** and **zero blue edge fade**.
 
 ### Rule C — ALWAYS 100% Full Uncropped Product (ZERO Macro / Cropped Prompts!)
 - **NEVER write:** `"macro close-up"`, `"extreme close-up"`, `"close-up detail shot"`, `"tight crop"`, `"cropped front view"`.
@@ -98,18 +98,19 @@ When responding to user screenshots, fill in the exact visual traits and output 
 
 ---
 
-## Step 5: White-Floor Cleanup for Muse Single-Shot HD (`scripts/prep-single-shots.mjs`)
+## Step 5: Transparent Cutout PNG Cleanup for Muse Single-Shot HD (`scripts/prep-single-shots.mjs`)
 
-Muse sometimes outputs `#F9F9F9` or `#FAFAFA` near-white studio corners instead of pure `#FFFFFF`, which creates a faint gray rectangle when composited with `mixBlendMode: "multiply"`.
+Even when Muse generates pure `#FFFFFF` studio backgrounds, compositing with `mixBlendMode: "multiply"` on a Sky-Blue gradient causes either a visible white spotlight circle or blue-washed/faded product edges.
 
-Run the primary single-shot processor (does **NOT** slice and never downscales crisp Muse HD renders):
+Run the primary single-shot processor (converts pure-`#FFFFFF` backgrounds into **TRUE transparent RGBA cutout PNGs** without slicing or downscaling):
 ```bash
 node scripts/prep-single-shots.mjs "<input-muse-shots-dir>" "<project>/public/<slug>/studio" 1
 ```
 What `prep-single-shots.mjs` does automatically:
-- Maps subtle near-white studio corners (`>= 96.5%` luminance) cleanly to pure `#FFFFFF` while preserving crisp product textures and soft contact shadows.
+- If Python `rembg` + `pillow` are installed: runs **AI Transparent Cutout with alpha matting** (best for pure-white products on white backgrounds).
+- Otherwise: runs a **zero-dependency built-in Node + FFmpeg cutout** (4-edge BFS pure-white flood-fill + enclosed pure-white hole removal + 2-pass boundary white-matte de-fringe, keeping cream/off-white products 100% opaque!).
 - Keeps native Muse HD resolution (only gently upscales with Lanczos if `< 1080px` wide).
-- Outputs cleanly numbered PNGs (`01-*.png..08-*.png`) ready for all 5 Remotion style templates.
+- Outputs cleanly numbered transparent PNGs (`01-*.png..08-*.png`) ready for all 5 Remotion Sky-Blue templates. *(Pass `--no-cutout` only if you explicitly want legacy solid-`#FFFFFF` output.)*
 
 ---
 

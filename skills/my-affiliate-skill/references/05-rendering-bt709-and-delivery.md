@@ -19,8 +19,7 @@ Never ship a video or RenderKit ZIP blind! Always run:
 1. **TypeScript Check:** `npx tsc --noEmit` → MUST exit `0`.
 2. **Extract 6–8 Verification Keyframes** using `npx remotion still` across all 4 scenes + every beat swap.
 3. **Inspect EVERY Single Keyframe** visually and verify:
-   - [ ] Pure white `#FFFFFF` center stage blends seamlessly — ZERO faint gray box border around any product and ZERO disconnected fake shadow strip below the product.
-   - [ ] `AntiBleedShield` prevents background elements from bleeding through light/white products.
+   - [ ] Transparent cutout PNGs sit directly on the Full Sky-Blue gradient — **ZERO white spotlight circle behind the product, ZERO blue edge fade/bleed on light/cream products, ZERO white halo fringe**, and soft natural `drop-shadow`.
    - [ ] Product fills the center stage cleanly (portrait `3:4` container sized generously at `920–960 × 920–940` for strong mobile impact) with ZERO clipped edges.
    - [ ] **Anti-AI-Pill Taste Audit:** ZERO generic Tailwind/SaaS rounded white pill chips with `✓` circles, ZERO top story progress bars (Style 3), ZERO green benchmark bars or `✕`/red slash overlays (Style 5), ZERO `"Stop scroll"` text (Style 4), and clean proportional display fonts (`Bricolage Grotesque`, `Plus Jakarta Sans`, `Instrument Serif`, `Outfit + Caveat`, `Space Grotesk`, `Anton`).
    - [ ] All headlines, callouts, pointers (landing dead-center on actual product features!), and Scene 4 CTA fit strictly inside **`x=135..915`, `y=218..1118`**, with **ZERO mid-video bottom bars in Scenes 1–3**.

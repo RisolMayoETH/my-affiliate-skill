@@ -24,7 +24,7 @@ my-affiliate-skill/
         │   ├── 07-audience-storytelling-and-pacing.md    # 6-Point Audience Brief + 7 Narrative Structures + Adaptive Pacing (14–35s)
         │   └── 08-creative-variation-and-script-qa.md    # 8-Axis Creative Variation Engine + Mandatory Gate 0 Script QA (/100)
         ├── scripts/
-        │   ├── prep-single-shots.mjs                     # PRIMARY Muse Single-Shot HD pure-#FFFFFF white-floor processor
+        │   ├── prep-single-shots.mjs                     # PRIMARY Muse HD -> Transparent RGBA Cutout PNG processor (rembg or built-in BFS + de-fringe)
         │   ├── slice-2x2-grid.mjs                        # Optional fallback: slices 2x2 grids (gutter trim + pure-#FFFFFF cleanup)
         │   ├── generate-vo.mjs                           # Primary VO: ElevenLabs Mona /with-timestamps + 30fps word Transcript.ts
         │   ├── generate-vo-edge.py                       # Free neural fallback VO: Edge-TTS Indonesian (frame-accurate WordBoundary sync)
@@ -35,7 +35,7 @@ my-affiliate-skill/
             ├── Style1BrightBlueTemplate.tsx              # Style 1 — Bright Sky Studio (10-Blue cycling Sky-Blue gradient)
             ├── Style2EditorialMinimalistTemplate.tsx     # Style 2 — Editorial Sky & Gold (Horizon/Ice Sky, Serif, Gold Hairline, Ink Rp ??.???)
             ├── Style3PovOrganicStoryTemplate.tsx         # Style 3 — POV Organik Breeze Sky (Breeze/Aqua Sky, Deep Teal, Marker Tape)
-            ├── Style4KineticPopTemplate.tsx              # Style 4 — Kinetic Pop Sky & Coral (Clear Sky + Coral/Mint Waves, Bricolage Grotesque)
+            ├── Style4KineticPopTemplate.tsx              # Style 4 — Kinetic Pop Sky Waves (Pure Sky-Blue + matching Sky-Blue SVG waves, Bricolage Grotesque)
             └── Style5UpgradeCheckTemplate.tsx            # Style 5 — Upgrade Check Cobalt Sky (Glacier/Arctic Sky, Blur-Lift, Cobalt Split Focus)
 ```
 
@@ -84,7 +84,7 @@ cp /tmp/my-affiliate-skill/rules/affiliate-video-preferences.md .cursor/rules/af
    - **8-Axis Creative Variation Engine** (requires ≥ 5/8 distinct axes for multi-video concepts on the same product).
    - **Mandatory Gate 0 Script QA:** 10-category `/100` rubric (`Total ≥ 80`, `Credibility ≥ 9`, `Floor ≥ 7`) before VO or Remotion editing.
 2. **Muse Single-Shot HD Studio Workflow (`02`):** 6–8 individual `3:4` pure-`#FFFFFF` uncropped HD angles using Shot 1 as master anchor.
-3. **5 Permanent Full Sky-Blue Gradient Studio Styles (`03`):** Muse photos stay pure `#FFFFFF`; Remotion renders 5 harmonious Sky-Blue gradients with `mixBlendMode: "multiply"` + feathered softbox spotlight `AntiBleedShield`, Anti-AI-Pill craft, and unified safe zone (`x=135..915`, `y=218..1118`).
+3. **5 Permanent Full Sky-Blue Gradient Studio Styles (`03`):** Muse photos stay pure `#FFFFFF`; `scripts/prep-single-shots.mjs` converts them to transparent RGBA cutout PNGs rendered directly over 5 harmonious Sky-Blue gradients with crisp `drop-shadow` (zero white spotlight circle, zero blue edge fade, Style 4 monochromatic Sky-Blue waves), Anti-AI-Pill craft, and unified safe zone (`x=135..915`, `y=218..1118`).
 4. **Broadcast BT.709 Color & Loudness Lock (`05`):** `1080×1920 @ 30fps`, `yuv420p` (`tv` + VUI), `+3dB` limiter (`~-14.5 dB` mean volume), and RenderKit ZIP packaging.
 
 ---

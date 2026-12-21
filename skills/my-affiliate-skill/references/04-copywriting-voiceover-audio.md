@@ -16,6 +16,7 @@ Write short, natural spoken clauses meant to be **heard out loud** — NOT stiff
 - **Prefer concrete everyday verbs/sensations (ONLY when visibly/factually supported):** `"ringkas diselipin ke tas"`, `"gampang dibilas habis pakai"`, `"potongannya jatuh rapi"`, `"sekatnya misahin kabel dan charger"`, `"permukaannya rata buat semua jenis kompor"`.
 - **Avoid empty buzzwords:** `"kualitas terbaik"`, `"produk unggulan"`, `"sangat direkomendasikan"`, `"wajib banget punya"`, `"auto jatuh cinta"`, `"stop scroll"`.
 - **Vary natural transitions:** Don't repeat `"Belum selesai..."` in every video! Mix: `"Di sisi satunya..."`, `"Nah, kalau dipakai harian..."`, `"Yang sering ditanya juga..."`, `"Bagian praktisnya lagi..."`, or simply let the visual cut carry the turn.
+- **Short punchy skepticism hook/bridge:** Use **`"Ga percaya?"`** instead of wordy `"Jangan percaya aku dulu..."` or `"Nggak usah percaya aku dulu..."`.
 
 ### Strictly Forbidden Copy (VO & On-Screen Text)
 - **NO `"Stop scroll"`** or awkward forced slang fillers.
