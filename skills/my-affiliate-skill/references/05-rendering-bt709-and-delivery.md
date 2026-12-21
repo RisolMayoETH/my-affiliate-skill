@@ -1,6 +1,15 @@
-# 05 — Visual QC, Windows-Safe BT.709 + Loudness Render, RenderKit ZIP & Drive Delivery
+# 05 — Gate 0 Script QA, Visual QC, Windows-Safe BT.709 + Loudness Render, RenderKit ZIP & Drive Delivery
 
-Shopee Video re-encodes uploaded MP4s aggressively. Without strict visual verification, BT.709 VUI metadata, and clean broadcast loudness, bright studio colors look faded and voice-overs sound too quiet on mobile feeds.
+Shopee Video re-encodes uploaded MP4s aggressively. Every video must clear **Gate 0 (Script Quality)** before VO generation and **Gates 1–4 (Visual & Technical Quality)** before final delivery.
+
+---
+
+## Gate 0 — Pre-VO Script Quality Control (Before Generating Audio or Editing TSX)
+
+Before running `generate-vo.mjs` / `generate-vo-edge.py` or authoring a Remotion composition, execute the **10-Category Script QA Rubric** in [08-creative-variation-and-script-qa.md](./08-creative-variation-and-script-qa.md):
+- [ ] **Total Score `>= 80 / 100`** (evaluated on actual persuasive, natural, factual quality — NOT template compliance).
+- [ ] **Credibility `>= 9 / 10`** (hard gate: zero fabricated personal experiences, fake comments, fake urgency/scarcity, or unseen specs).
+- [ ] **No single category `< 7 / 10`** — revise and re-score before proceeding to Gate 1.
 
 ---
 
@@ -60,9 +69,9 @@ Config.setDefaultPremountInSeconds(2);
 ## Gate 3 — Slim Portable RenderKit ZIP (`scripts/package-renderkit.mjs`)
 
 When delivering a ZIP for remote/cloud rendering:
-1. Include ONLY active project files (`package.json`, `tsconfig.json`, `remotion.config.ts`, `src/`, active referenced assets in `public/<slug>/`, `scripts/render.mjs`, `README_RENDER.txt`).
+1. Include ONLY active project files (`package.json`, `tsconfig.json`, `remotion.config.ts`, `src/`, active referenced assets in `public/<slug>/`, `scripts/render-bt709.mjs` *(or legacy `scripts/render.mjs`)*, `README_RENDER.txt`).
 2. **NEVER include** `node_modules/`, `.tmp/`, raw screenshots, unused grid sheets, or `.env` secrets!
-3. Run `staticFile()` audit — abort if any referenced file is missing.
+3. Run `staticFile()` audit (checks both quoted string literals and `` `${SLUG}/...` `` template literals) — abort if any referenced file is missing.
 
 ---
 

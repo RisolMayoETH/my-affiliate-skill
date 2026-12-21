@@ -6,10 +6,10 @@ This manual documents the **5 permanent, user-approved Remotion studio styles (`
 
 ## 1. Universal Architectural Invariants (NEVER Break Across All 5 Styles!)
 
-1. **Pure `#FFFFFF` Seamless Center Stage (NO Boxed Photo Frames):**
-   - Every style's backdrop fades cleanly to pure solid **`#FFFFFF`** across the central hero product zone (`~24%..75%`) so pure-white Muse Single-Shot HD PNGs float seamlessly without rectangular card boxes.
-2. **`mixBlendMode: "multiply"` on Outer Transformed Wrapper + Circular `AntiBleedShield`:**
-   - Always apply `mixBlendMode: "multiply"` directly on the **outer transformed `div`** (NOT only on `<Img>`), and place a circular pure-white radial `AntiBleedShield` (`borderRadius: "50%"`, `r = 355..400`, `radial-gradient(circle closest-side, #FFFFFF 63%, rgba(255,255,255,0.92) 79%, rgba(255,255,255,0) 100%)`) behind the product above any ambient background graphics.
+1. **Full Sky-Blue Gradient Stage (NO Boxed Photo Frames):**
+   - Every style (`Style 1..5`) uses a **harmonious Full Sky-Blue Gradient (`0%..100%`)** — never a wide flat white center stripe — while keeping **Muse Single-Shot HD photos generated on pure `#FFFFFF`** (prevents box seams & blue color cast on products).
+2. **`mixBlendMode: "multiply"` on Outer Transformed Wrapper + Feathered Softbox Spotlight `AntiBleedShield`:**
+   - Always apply `mixBlendMode: "multiply"` directly on the **outer transformed `div`** (NOT only on `<Img>`), and place a circular **feathered softbox spotlight `AntiBleedShield`** (`borderRadius: "50%"`, `r = 380..400`, `radial-gradient(circle closest-side, rgba(255,255,255,0.98) 44%, rgba(255,255,255,0.84) 64%, rgba(255,255,255,0.34) 82%, rgba(255,255,255,0) 100%)`) behind the product above any ambient background graphics so white/light products never absorb blue bleed.
 3. **Generous Portrait `3:4` Studio Container Scale + Natural Studio Shadow Only:**
    - Portrait `3:4` Muse HD PNGs (`~1080×1446`) carry clean 20% white studio margin around the product. Size the product wrapper generously (`width: 920..960`, `height: 920..940`, `top: 224..268`, `objectFit: "contain"`) so the real product looks bold and commanding on mobile screens, relying on the photorealistic contact shadow already inside the studio PNG (**NEVER** draw a disconnected fake gray oval/strip underneath!).
 4. **Strict Anti-AI-Pill Taste Rule:**
@@ -26,14 +26,14 @@ This manual documents the **5 permanent, user-approved Remotion studio styles (`
 
 ## 2. Architecture Breakdown of the 5 Permanent Studio Styles
 
-### Style 1 — Bright Blue Dynamic Studio (`Style1BrightBlueTemplate.tsx` / `AffiliateAdTemplate.tsx`)
-- **Backdrop:** 10-Blue cycling vertical gradient (`blue` → `blueMid` → `#FFFFFF` `28%..72%` → `blueMid` → `blue`).
+### Style 1 — Bright Sky Studio (`Style1BrightBlueTemplate.tsx` / `AffiliateAdTemplate.tsx`)
+- **Backdrop:** 10-Blue cycling Full Sky-Blue gradient (`#5BB8F0` → `#87CEEB` → `#CFEBFB` → `#87CEEB` → `#5BB8F0`).
 - **Typography:** `'Anton'` display headlines + `'Plus Jakarta Sans'` body.
 - **Signature Elements:** Dual opposing `KineticMarquee` (`146px`, low alpha `0.08`, curiosity-safe copy only — NEVER `"LANGSUNG CHECKOUT"`), rotating thin dual-ring `StudioHalo`, rapid 4-angle `0.0–0.8s` opening beat-flash, diagonal `SlashWipe` transitions, Curiosity Open-Loop OR Pain-Slash opener.
 - **Best For:** Hero launches, everyday gadgets, footwear, bags, broad Shopee audience.
 
-### Style 2 — Editorial Minimalist (`Style2EditorialMinimalistTemplate.tsx`)
-- **Backdrop:** Warm Gallery Stone `#ECE8E0` → `#F6F4EF` → pure `#FFFFFF` (`24%..75%`) + whisper-thin top metallic gold hairline (`#C6932A`).
+### Style 2 — Editorial Sky & Gold (`Style2EditorialMinimalistTemplate.tsx`)
+- **Backdrop:** Horizon/Powder/Ice Sky-Blue gradient (`#76BBE8` → `#B2DCF7` → `#DFF1FD` → `#B2DCF7` → `#9CD0F2`) + whisper-thin top metallic gold hairline (`#C6932A`).
 - **Typography:** `'Plus Jakarta Sans' 700–900` paired with italic **`'Instrument Serif'`** accents.
 - **Signature Elements:**
   - **Animated Curved SVG Callout Pointers (`CurvedCallout`):** Fine architectural ink Bezier curve + pulsing gold pinpoint ring landing dead-center on key product features + clean gold-underlined uppercase label (NO boxes or pills!).
@@ -42,8 +42,8 @@ This manual documents the **5 permanent, user-approved Remotion studio styles (`
   - **Minimal Tracked Spec Hairline:** `— KOMPOR GAS / LISTRIK / KERAMIK —` framed by thin gold horizontal rules.
 - **Best For:** Cookware, minimalist gadgets, aesthetic homeware, "Kelihatan Mahal" price-shock hooks.
 
-### Style 3 — POV Organik / Viral Story (`Style3PovOrganicStoryTemplate.tsx`)
-- **Backdrop:** Warm Sage Cream `#D9E8DC` → `#EEF5F0` → pure `#FFFFFF` (`24%..75%`). **ZERO top story progress bar!**
+### Style 3 — POV Organik Breeze Sky (`Style3PovOrganicStoryTemplate.tsx`)
+- **Backdrop:** Breeze/Aqua Sky-Blue gradient (`#78C5EE` → `#B3E2F7` → `#DCF3FC` → `#B3E2F7` → `#9AD5F3`) with Deep Teal (`#0F3D3E` / `#0F766E`) + Warm Butter (`#FDE68A`) & Mint (`#A7F3D0`) markers. **ZERO top story progress bar!**
 - **Typography:** `'Outfit' 600–900` paired with expressive handwriting **`'Caveat' 700`**.
 - **Signature Elements:**
   - **Authentic Flat Comment-Reply Sticker Opener:** Clean flat creator sticker (`borderRadius: "20px 20px 20px 6px"`, `"Balas pertanyaan"`, soft shadow) — feels native to Shopee Video / TikTok.
@@ -52,8 +52,8 @@ This manual documents the **5 permanent, user-approved Remotion studio styles (`
   - **Scene 4 Organic Peek:** `"Nggak usah percaya aku dulu..."` + brushed yellow highlight `"COBA INTIP PRODUKNYA"` + `↙ INTIP PRODUKNYA DI BAWAH`.
 - **Best For:** Honest creator spill videos, kitchen/daily essentials, apparel, peer-trust products.
 
-### Style 4 — Kinetic Pop Flash (`Style4KineticPopTemplate.tsx`)
-- **Backdrop:** Pure `#FFFFFF` framed top & bottom by gently undulating dual-layer curved SVG organic waves in **Coral Apricot (`#FFD8C8`)** and **Mint Aqua (`#C4F1DF`)** (`PopWaveCanvas`).
+### Style 4 — Kinetic Pop Sky & Coral (`Style4KineticPopTemplate.tsx`)
+- **Backdrop:** Clear/Bright/Light Sky-Blue gradient (`#6EC3F4` → `#A8DCFA` → `#D7EFFD`) framed top & bottom by gently undulating dual-layer curved SVG organic waves in **Coral Apricot (`#FFB89E`)** and **Aqua Mint (`#A3F0D6`)** (`PopWaveCanvas`).
 - **Typography:** **`'Bricolage Grotesque' 800`** (attractive, modern, proportional display face — NEVER stretched `Syne`!) + `'Plus Jakarta Sans' 700–900`.
 - **Signature Elements:**
   - **Direct Listicle Hook (ZERO `"Stop scroll"` filler!):** Lightning 3-angle `whipFlash` (`0.0–0.6s`) opening directly into **`3 ALASAN [PRODUK] INI`** + tilted Coral `KineticTape` (`BIKIN LUPA YANG LAMA!`).
@@ -62,9 +62,9 @@ This manual documents the **5 permanent, user-approved Remotion studio styles (`
   - **Animated Hopping Variant Underline:** Clean typographic row (`22 CM · 24 CM · 26 CM` or colors) where the active item enlarges in Coral with a solid underline bar syncing to VO.
 - **Best For:** Fast-paced 3-reason breakdowns, impulse products, multi-size/multi-color items.
 
-### Style 5 — Upgrade Check / Compare (`Style5UpgradeCheckTemplate.tsx`)
-- **Backdrop:** Cool Pearl Slate `#DCE5F0` → `#F1F5F9` → pure `#FFFFFF` (`24%..75%`) with subtle architectural `+` registration marks at the top safe-zone corners.
-- **Typography:** **`'Space Grotesk' 600–700`** + **`'Plus Jakarta Sans' 600–900`** with crisp Cobalt Blue (`#2563EB`) accent.
+### Style 5 — Upgrade Check Cobalt Sky (`Style5UpgradeCheckTemplate.tsx`)
+- **Backdrop:** Glacier/Arctic Sky-Blue gradient (`#68AEE6` → `#A1CFF5` → `#D5EBFB` → `#A1CFF5` → `#8EC3EE`) with subtle architectural `+` registration marks at the top safe-zone corners.
+- **Typography:** **`'Space Grotesk' 600–700`** + **`'Plus Jakarta Sans' 600–900`** with crisp Deep Cobalt Blue (`#1D4ED8`) accent.
 - **Signature Elements:**
   - **Silky Blur-Lift Before→After Reveal (ZERO `✕` icon & ZERO red diagonal slash!):** Opening pain headline smoothly lifts upward and dissolves with a soft blur (`blur(0 -> 8px)`), revealing crisp Cobalt **`WAKTUNYA UPGRADE`** + bold product headline + expanding Cobalt underline bar as the hero `upgradePop` springs in.
   - **Active-Focus Architectural Split Feature Strip (`ActiveFeatureSplit` — ZERO green progress bars!):** Two clean architectural columns separated by `4px` vertical Cobalt/Slate bars directly under the scene headline — spotlights the **Left column (`100%` opacity + full Cobalt vertical bar)** while VO explains Benefit A, then glides focus smoothly to the **Right column** when VO shifts to Benefit B!
@@ -84,3 +84,18 @@ This manual documents the **5 permanent, user-approved Remotion studio styles (`
 | `pullOut` | Crisp studio pull-back (`1.13 -> 1.00`) | Scene 4 clean full-frame hold as CTA button pops up |
 | `swipeIn` / `whipRight` / `crossSlide` | Directional horizontal entrance synced to SFX whoosh | Snappy `1.8–2.6s` mid-scene angle changes |
 | `gentleSpin` / `orbitTurn` | Subtle `-6deg -> +6deg` slow turntable tilt | Rear/underside heat base or outsole 360° inspection |
+
+---
+
+## 4. Adaptive 3-, 4-, or 5-Beat Pacing & Platform CTA Notes
+
+All 5 templates default to a 4-scene structure for readability, but **should adapt to the product's Pacing Tier** ([07-audience-storytelling-and-pacing.md](./07-audience-storytelling-and-pacing.md)) rather than forcing every product into a fixed `23s` or `28s` duration:
+
+- **Drive `<Sequence>` Boundaries from `Transcript.ts`:** Import `SCENES` and `TOTAL_FRAMES` from `./<slug>Transcript` and compute `S1_DUR`, `S2_START/DUR`, etc. from `SCENES[i].startFrame` / `SCENES[i].endFrame` so audio and visuals stay locked cleanly across any runtime (`14–35s`).
+- **3-Beat (Tier A, `14–18s`):** Render `Scene1` (Hook) → `Scene2` (Proof + Variant) → `Scene4` (CTA), omitting `Scene3` so simple products stay tight.
+- **4-Beat (Tier B, `19–26s`):** Use the standard `Scene1 → Scene2 → Scene3 → Scene4` flow.
+- **5-Beat (Tier C, `26–35s`):** Split `Scene2` into two proof/objection `<Sequence>` blocks (`Scene2A` = core feature proof, `Scene2B` = secondary proof or objection handling) before `Scene3` and `Scene4`.
+- **Platform CTA Adaptation:**
+  - **Shopee Video:** Keep the single-line orange CTA at `top: 996` with the animated bottom-left diagonal arrow (`↙`) aimed at Shopee's bottom-left basket (`4.5–5.8s` hold).
+  - **TikTok Shop:** Swap copy to `keranjang kuning` / `cek di keranjang`, soften pulsing animation if desired, and keep CTA concise (`<= 28–32 chars`, `4.0–5.2s` hold) so it never competes with TikTok's bottom caption overlay.
+

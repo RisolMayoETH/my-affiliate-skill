@@ -1,15 +1,17 @@
-﻿/**
- * AffiliateAdTemplate.tsx
+/**
+ * Style1BrightBlueTemplate.tsx
  * Reference Drop-In Seamless Studio Remotion Composition (9:16 Native Vertical, 1080x1920 @ 30fps)
  * Implements 100% of my-affiliate-skill permanent rules + 5 Click-Curiosity Video Upgrades:
  *  - Tight 18-24s high-retention arc (default 23.0s / 690f) so curiosity peaks right at Scene 4
- *  - Bright Blue -> Pure #FFFFFF center stage (NO boxed frames)
- *  - mixBlendMode: "multiply" on outer transformed wrapper div + Circular AntiBleedShield
+ *  - Full Sky-Blue Studio Gradient (NO boxed frames) + Feathered Softbox Spotlight AntiBleedShield
+ *  - mixBlendMode: "multiply" on outer transformed wrapper div (keeps Muse #FFFFFF photos seamless)
  *  - Shopee Video 20:9 Safe Zone (x=135..915, y=228..1118) & ZERO mid-video bottom bars in Scenes 1-3
  *  - 2 Dynamic Opening Hook Modes: "curiosity-open-loop" OR "pain-slash" (after 0.0-0.8s 4-angle flash)
  *  - Decoupled Cadence: fast product cuts (1.8-2.4s) under calm readable headlines (3.5-4.8s)
  *  - Trigger-Matched Scene 4 visuals (Rp ??.??? mystery tag, + WARNA LAIN Zeigarnik pill, spy/check headers)
- *  - Early-entry single-line Click-Curiosity CTA (~4.8s hold) with bottom-left diagonal arrow (â†™) aimed at Shopee's basket
+ *  - Early-entry single-line Click-Curiosity CTA (~4.8s hold) with bottom-left diagonal arrow (↙) aimed at Shopee's basket
+ *  - Adaptive pacing note: defaults to 23s / 690f; swap to imported SCENES/TOTAL_FRAMES for 3–5 beat scripts (14–35s)
+ *  - Platform CTA note: Shopee uses "keranjang bawah" / ↙ bottom-left arrow; adapt wording & cue for TikTok "keranjang kuning"
  */
 import React from "react";
 import {
@@ -31,15 +33,16 @@ const TOTAL_FRAMES = 690; // 23.0s @ 30fps (18-24s high-retention Click-Curiosit
 
 // Pick the next color from the 10 Bright Blue Palette (references/01-rules-and-preferences.md)
 const C = {
-  blue: "#87CEEB",
-  blueMid: "#BFE5F5",
+  blue: "#5BB8F0",
+  blueMid: "#87CEEB",
+  blueCenter: "#CFEBFB",
   accent: "#0369A1",
   ink: "#0F172A",
   crimson: "#E11D48",
-  marqueeRgba: "rgba(3,105,161,0.08)",
-  haloOuter: "rgba(135,206,235,0.82)",
+  marqueeRgba: "rgba(3,105,161,0.10)",
+  haloOuter: "rgba(3,105,161,0.38)",
   haloInner: "rgba(15,23,42,0.18)",
-  hlBg: "rgba(135,206,235,0.68)",
+  hlBg: "rgba(91,184,240,0.45)",
   orange: "#EE4D2D",
   orangeBright: "#FF6633",
 };
@@ -79,11 +82,12 @@ const CURIOSITY_TRIGGERS: readonly CuriosityTriggerPreset[] = [
     ctaLabel: "INTIP WARNA LAINNYA DI BAWAH",
   },
   {
-    name: "Real-Buyer Spy",
-    scene4Headline: "LIHAT FOTO ASLI PEMBELI?",
-    scene4Pill: "CEK REVIEW ASLI DI KERANJANG",
+    name: "Product Detail Check",
+    scene4Headline: "CEK DETAIL PRODUKNYA",
+    // Only mention buyer photos/reviews if verified on the supplied listing!
+    scene4Pill: "LIHAT INFO LENGKAP DI KERANJANG",
     visualMode: "pill",
-    ctaLabel: "INTIP FOTO ASLI PEMBELI DI BAWAH",
+    ctaLabel: "INTIP PRODUKNYA DI BAWAH",
   },
   {
     name: "Personal Status Check",
@@ -100,7 +104,7 @@ const CURIOSITY_TRIGGERS: readonly CuriosityTriggerPreset[] = [
   },
 ];
 
-const CTA_TRIGGER_IDX = 1; // 0..5 â€” rotate sequentially per video!
+const CTA_TRIGGER_IDX = 1; // 0..5 — rotate sequentially per video!
 const ACTIVE_TRIGGER = CURIOSITY_TRIGGERS[CTA_TRIGGER_IDX] ?? CURIOSITY_TRIGGERS[0];
 
 const FONTS = {
@@ -124,7 +128,7 @@ const FontLoader: React.FC = () => (
 const StageCanvas: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <AbsoluteFill
     style={{
-      background: `linear-gradient(180deg, ${C.blue} 0%, ${C.blueMid} 15%, #FFFFFF 28%, #FFFFFF 72%, ${C.blueMid} 85%, ${C.blue} 100%)`,
+      background: `linear-gradient(180deg, ${C.blue} 0%, ${C.blueMid} 24%, ${C.blueCenter} 50%, ${C.blueMid} 76%, ${C.blue} 100%)`,
       overflow: "hidden",
     }}
   >
@@ -149,14 +153,14 @@ const KineticMarquee: React.FC<{ text: string; top: number; speed?: number }> = 
           color: C.marqueeRgba,
         }}
       >
-        {`${text}   â€¢   ${text}   â€¢   ${text}   â€¢   ${text}`}
+        {`${text}   •   ${text}   •   ${text}   •   ${text}`}
       </div>
     </div>
   );
 };
 
-// Mandatory circular pure-white radial shield ABOVE marquees and DIRECTLY BEHIND multiply product
-const AntiBleedShield: React.FC<{ cy?: number; r?: number }> = ({ cy = 725, r = 345 }) => (
+// Feathered softbox studio spotlight shield ABOVE marquees and DIRECTLY BEHIND multiply product
+const AntiBleedShield: React.FC<{ cy?: number; r?: number }> = ({ cy = 725, r = 380 }) => (
   <div
     style={{
       position: "absolute",
@@ -165,7 +169,7 @@ const AntiBleedShield: React.FC<{ cy?: number; r?: number }> = ({ cy = 725, r = 
       width: r * 2,
       height: r * 2,
       borderRadius: "50%",
-      background: "radial-gradient(circle closest-side, #FFFFFF 58%, rgba(255,255,255,0.9) 74%, rgba(255,255,255,0) 100%)",
+      background: "radial-gradient(circle closest-side, rgba(255,255,255,0.98) 44%, rgba(255,255,255,0.84) 64%, rgba(255,255,255,0.34) 82%, rgba(255,255,255,0) 100%)",
       pointerEvents: "none",
     }}
   />
@@ -274,6 +278,7 @@ const MaskedLine: React.FC<{ delay: number; children: React.ReactNode }> = ({ de
   );
 };
 
+// Style 1 solid typographic highlight tag (NOT a white bordered SaaS/Tailwind pill with checkmark icon)
 const PopPill: React.FC<{ delay: number; bg: string; color?: string; children: React.ReactNode }> = ({
   delay, bg, color = "#FFF", children,
 }) => {
@@ -412,7 +417,7 @@ const Scene1Hook: React.FC = () => {
   );
 };
 
-// Scene 2 (192f = 6.4s): Sensory Micro-Proof + Forward Bridge â€” 3 Snappy Product Cuts (2.1s) + 2 Calm Headlines + Clean Bottom
+// Scene 2 (192f = 6.4s): Sensory Micro-Proof + Forward Bridge — 3 Snappy Product Cuts (2.1s) + 2 Calm Headlines + Clean Bottom
 const Scene2Feature: React.FC = () => {
   const f = useCurrentFrame();
   const productBeats = [
@@ -454,7 +459,7 @@ const Scene2Feature: React.FC = () => {
   );
 };
 
-// Scene 3 (144f = 4.8s): Identity Mirror & Controlled Mystery â€” 2 Snappy Cuts (2.4s) + 1 Steady Calm Headline (4.8s)
+// Scene 3 (144f = 4.8s): Identity Mirror & Controlled Mystery — 2 Snappy Cuts (2.4s) + 1 Steady Calm Headline (4.8s)
 const Scene3MultiAngle: React.FC = () => {
   const f = useCurrentFrame();
   const productBeats = [
@@ -481,7 +486,8 @@ const Scene3MultiAngle: React.FC = () => {
           </div>
         </MaskedLine>
         <div style={{ marginTop: 10 }}>
-          <PopPill delay={10} bg={C.ink}>KERJA â€¢ KULIAH â€¢ JALAN SANTAI</PopPill>
+          {/* Customize to actual verified use cases for the specific product */}
+          <PopPill delay={10} bg={C.ink}>COCOK UNTUK AKTIVITAS HARIAN</PopPill>
         </div>
       </div>
       <SlashWipe colorA={C.ink} colorB={C.blue} />
@@ -489,7 +495,7 @@ const Scene3MultiAngle: React.FC = () => {
   );
 };
 
-// Scene 4 (180f = 6.0s): Trigger-Matched Visual Accent + Early CTA Entry (4.8s hold) + Bottom-Left Arrow (â†™)
+// Scene 4 (180f = 6.0s): Trigger-Matched Visual Accent + Early CTA Entry (4.8s hold) + Bottom-Left Arrow (↙)
 const Scene4CuriosityCTA: React.FC = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -506,7 +512,7 @@ const Scene4CuriosityCTA: React.FC = () => {
   const ctaIn = spring({ frame: Math.max(0, f - ctaDelay), fps, config: { damping: 13, stiffness: 225 } });
   const ctaBeat = f > ctaDelay + 14 ? 1 + 0.03 * Math.sin((f - (ctaDelay + 14)) * 0.24) : 1;
   const shineX = interpolate(Math.max(0, f - ctaDelay) % 52, [0, 26], [-220, 820], clamp);
-  // Diagonal nudge pointing down-left (â†™) straight toward Shopee Video's real bottom-left orange basket!
+  // Diagonal nudge pointing down-left (↙) straight toward Shopee Video's real bottom-left orange basket!
   const arrowNudge = Math.sin(f * 0.3) * 4.5;
   const mysteryPulse = 1 + 0.05 * Math.sin(f * 0.22);
 
@@ -519,7 +525,7 @@ const Scene4CuriosityCTA: React.FC = () => {
 
   return (
     <StageCanvas>
-      {/* Curiosity-safe ambient marquees ONLY â€” NEVER hard-sell "LANGSUNG CHECKOUT"! */}
+      {/* Curiosity-safe ambient marquees ONLY — NEVER hard-sell "LANGSUNG CHECKOUT"! */}
       <KineticMarquee text="INTIP DI BAWAH" top={470} speed={2.3} />
       <KineticMarquee text="CEK DI KERANJANG" top={715} speed={-1.8} />
       <AntiBleedShield cy={695} r={355} />
@@ -588,7 +594,7 @@ const Scene4CuriosityCTA: React.FC = () => {
         )}
       </div>
 
-      {/* 100% Click-Curiosity Single-Line CTA â€” Bottom-Left Arrow (â†™) aimed directly at Shopee's bottom-left basket! */}
+      {/* 100% Click-Curiosity Single-Line CTA — Bottom-Left Arrow (↙) aimed directly at Shopee's bottom-left basket! */}
       <div style={{ position: "absolute", left: SAFE_L + 8, width: SAFE_W - 16, top: 996 }}>
         <div
           style={{
@@ -599,7 +605,7 @@ const Scene4CuriosityCTA: React.FC = () => {
           }}
         >
           <div style={{ position: "absolute", top: -40, left: shineX, width: 90, height: 180, background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent)", transform: "skewX(-22deg)" }} />
-          {/* Animated bottom-left diagonal arrow (â†™) guiding eyes & thumb to Shopee Video's bottom-left orange basket */}
+          {/* Animated bottom-left diagonal arrow (↙) guiding eyes & thumb to Shopee Video's bottom-left orange basket */}
           <svg
             width={34}
             height={34}
@@ -620,7 +626,7 @@ const Scene4CuriosityCTA: React.FC = () => {
 };
 
 export const Style1BrightBlueTemplate: React.FC = () => (
-  <AbsoluteFill style={{ background: "#FFFFFF" }}>
+  <AbsoluteFill style={{ background: C.blueMid }}>
     <FontLoader />
     <Sequence from={0} durationInFrames={174}><Scene1Hook /></Sequence>
     <Sequence from={174} durationInFrames={192}><Scene2Feature /></Sequence>
@@ -644,4 +650,3 @@ export const Style1BrightBlueTemplate: React.FC = () => (
     <Sequence from={544} durationInFrames={24}><Audio src={staticFile(`${SLUG}/audio/sfx-beat-snap.mp3`)} volume={0.55} /></Sequence>
   </AbsoluteFill>
 );
-

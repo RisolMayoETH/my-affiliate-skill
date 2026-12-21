@@ -3,9 +3,9 @@
  * STYLE 3 — POV ORGANIK / VIRAL STORY (v2 — ZERO Progress Bar, ZERO AI-Template Pills!)
  *
  * Permanent User-Approved Design Signature:
- *  - Warm Sage Cream (#D9E8DC -> #EEF5F0) framing a pure #FFFFFF seamless center stage
+ *  - Breeze/Aqua Sky-Blue Gradient (#78C5EE -> #B3E2F7 -> #DCF3FC -> #9AD5F3) + Deep Teal + Warm Butter Marker
  *  - ZERO top story progress bar (clean airy top safe zone!)
- *  - ZERO boxed photo frames (mixBlendMode: "multiply" + circular AntiBleedShield)
+ *  - ZERO boxed photo frames (mixBlendMode: "multiply" + feathered softbox AntiBleedShield)
  *  - ZERO generic SaaS/AI rounded pills or ✓ circle badges!
  *  - Signature Creator Mechanics:
  *      1. Flat authentic follower question reply sticker opener
@@ -41,14 +41,16 @@ const S4_START = 624;
 const S4_DUR = Math.max(180, TOTAL_FRAMES - S4_START);
 
 const C = {
-  sageEdge: "#D9E8DC",
-  sageSoft: "#EEF5F0",
+  skyTop: "#78C5EE",
+  skyMid: "#B3E2F7",
+  skyCenter: "#DCF3FC",
+  skyBottom: "#9AD5F3",
   white: "#FFFFFF",
-  forest: "#1D3B2F",
-  sageAccent: "#2E6F56",
+  forest: "#0F3D3E",
+  sageAccent: "#0F766E",
   markerYellow: "#FDE68A",
-  markerSage: "#CBE5D2",
-  muted: "#4A5D54",
+  markerSage: "#A7F3D0",
+  muted: "#335C67",
   orange: "#EE4D2D",
   orangeBright: "#FF6633",
 };
@@ -73,7 +75,7 @@ const FontLoader: React.FC = () => (
 const StoryCanvas: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <AbsoluteFill
     style={{
-      background: `linear-gradient(180deg, ${C.sageEdge} 0%, ${C.sageSoft} 13%, ${C.white} 24%, ${C.white} 75%, ${C.sageSoft} 87%, ${C.sageEdge} 100%)`,
+      background: `linear-gradient(180deg, ${C.skyTop} 0%, ${C.skyMid} 24%, ${C.skyCenter} 50%, ${C.skyMid} 78%, ${C.skyBottom} 100%)`,
       overflow: "hidden",
     }}
   >
@@ -91,7 +93,7 @@ const AntiBleedShield: React.FC<{ cy?: number; r?: number }> = ({ cy = 720, r = 
       height: r * 2,
       borderRadius: "50%",
       background:
-        "radial-gradient(circle closest-side, #FFFFFF 64%, rgba(255,255,255,0.92) 80%, rgba(255,255,255,0) 100%)",
+        "radial-gradient(circle closest-side, rgba(255,255,255,0.98) 44%, rgba(255,255,255,0.84) 64%, rgba(255,255,255,0.34) 82%, rgba(255,255,255,0) 100%)",
       pointerEvents: "none",
     }}
   />
@@ -295,10 +297,12 @@ const Scene1OrganicHook: React.FC = () => {
             opacity: Math.min(interpolate(bubblePop, [0, 0.28], [0, 1], clamp), interpolate(swapOut, [0, 0.85], [1, 0], clamp)),
           }}
         >
+          {/* IMPORTANT: NEVER fabricate fake follower comments or unverified personal usage claims.
+              Use a real audience question or frame neutrally as a common buyer question. */}
           <div style={{ maxWidth: 680, background: C.white, borderRadius: "20px 20px 20px 6px", padding: "16px 26px 18px", boxShadow: "0 8px 24px rgba(29,59,47,0.08)", textAlign: "left" }}>
-            <div style={{ fontFamily: FONTS.sans, fontWeight: 700, fontSize: 16, color: C.muted, marginBottom: 4 }}>Balas pertanyaan</div>
+            <div style={{ fontFamily: FONTS.sans, fontWeight: 700, fontSize: 16, color: C.muted, marginBottom: 4 }}>Pertanyaan yang sering muncul</div>
             <div style={{ fontFamily: FONTS.sans, fontWeight: 800, fontSize: 28, lineHeight: 1.24, color: C.forest }}>
-              “Spill produk andalan yang awet dong!”
+              “Ada [kategori] yang praktis buat [kebutuhan harian]?”
             </div>
           </div>
         </div>
@@ -317,12 +321,12 @@ const Scene1OrganicHook: React.FC = () => {
           }}
         >
           <div style={{ fontFamily: FONTS.hand, fontWeight: 700, fontSize: 48, lineHeight: 0.95, color: C.sageAccent }}>
-            Jujur, spill favoritku nih!
+            Coba lihat detail yang satu ini!
           </div>
           <div style={{ position: "relative", display: "inline-block", marginTop: 4, padding: "0 14px" }}>
             <div style={{ position: "absolute", left: 0, bottom: 4, height: 22, width: `${hlSwipe}%`, background: C.markerYellow, transform: "skewX(-8deg)", borderRadius: 3 }} />
             <span style={{ position: "relative", fontFamily: FONTS.sans, fontWeight: 900, fontSize: 54, lineHeight: 1.04, letterSpacing: "-0.02em", color: C.forest, whiteSpace: "nowrap" }}>
-              PALING BETAH PAKAI INI
+              RINGKAS & PRAKTIS HARIAN
             </span>
           </div>
         </div>
@@ -480,7 +484,7 @@ const Scene4BuyerSpyCTA: React.FC = () => {
 };
 
 export const Style3PovOrganicStoryTemplate: React.FC = () => (
-  <AbsoluteFill style={{ background: "#FFFFFF" }}>
+  <AbsoluteFill style={{ background: C.skyMid }}>
     <FontLoader />
     <Sequence from={0} durationInFrames={S1_DUR}><Scene1OrganicHook /></Sequence>
     <Sequence from={S2_START} durationInFrames={S2_DUR}><Scene2DailyProof /></Sequence>

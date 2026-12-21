@@ -2,7 +2,7 @@
 /**
  * package-renderkit.mjs
  * Builds a slim, portable Remotion RenderKit ZIP containing ONLY active referenced assets:
- *  - Verifies every staticFile("...") reference inside the composition exists (aborts if missing)
+ *  - Verifies every staticFile("...") and template-literal staticFile(`${SLUG}/...`) reference exists (aborts if missing)
  *  - Excludes node_modules/, .tmp/, .env, raw screenshots, and unused files
  *  - Generates README_RENDER.txt for effortless rendering on any Windows/Mac/Linux/Cloud machine
  *
@@ -48,18 +48,40 @@ function copyRel(relPath) {
   "src",
   `public/${slug}/studio`,
   `public/${slug}/audio`,
-  "scripts/render.mjs",
 ].forEach(copyRel);
 
-// Strict asset verification audit
+// Support either render-bt709.mjs (primary) or legacy render.mjs
+const renderScriptCandidates = ["scripts/render-bt709.mjs", "scripts/render.mjs"];
+const foundRenderScript = renderScriptCandidates.find((rel) =>
+  fs.existsSync(path.join(rootDir, rel))
+);
+if (!foundRenderScript) {
+  throw new Error(
+    `Missing render script: expected one of ${renderScriptCandidates.join(", ")}`
+  );
+}
+copyRel(foundRenderScript);
+
+// Strict asset verification audit (handles string literals AND `${SLUG}` template literals)
 const compSrc = fs.readFileSync(path.join(stageDir, compRelPath), "utf8");
-const refs = [...new Set([...compSrc.matchAll(/staticFile\("([^"]+)"\)/g)].map((m) => m[1]))];
+const slugMatch = compSrc.match(/const\s+SLUG\s*=\s*["'`]([^"'`]+)["'`]/);
+const resolvedSlug = slugMatch ? slugMatch[1] : slug;
+const rawRefs = [
+  ...compSrc.matchAll(/staticFile\(\s*"([^"]+)"\s*\)/g),
+  ...compSrc.matchAll(/staticFile\(\s*'([^']+)'\s*\)/g),
+  ...compSrc.matchAll(/staticFile\(\s*`([^`]+)`\s*\)/g),
+].map((m) => m[1].replace(/\$\{\s*SLUG\s*\}/g, resolvedSlug));
+const refs = [...new Set(rawRefs.filter((r) => !r.includes("${")))];
 let missing = 0;
 for (const r of refs) {
   if (!fs.existsSync(path.join(stageDir, "public", r))) {
     console.error(`MISSING ASSET: public/${r}`);
     missing++;
   }
+}
+const dynamicUnresolved = [...new Set(rawRefs.filter((r) => r.includes("${")))];
+if (dynamicUnresolved.length > 0) {
+  console.warn(`WARN: Skipped ${dynamicUnresolved.length} dynamic staticFile() template ref(s) requiring runtime inspection: ${dynamicUnresolved.join(", ")}`);
 }
 if (missing > 0) throw new Error(`Aborting ZIP: ${missing} missing assets!`);
 console.log(`Verified ${refs.length} referenced assets in stage (missing: 0).`);

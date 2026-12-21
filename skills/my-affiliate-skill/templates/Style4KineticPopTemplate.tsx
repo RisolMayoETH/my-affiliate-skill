@@ -3,10 +3,10 @@
  * STYLE 4 — KINETIC POP FLASH (v2 — Direct "3 ALASAN" Hook + Bricolage Grotesque 800!)
  *
  * Permanent User-Approved Design Signature:
- *  - Flowing curved SVG Coral Apricot (#FFD8C8) & Mint Aqua (#C4F1DF) waves framing pure #FFFFFF center
+ *  - Full Sky-Blue Gradient (#6EC3F4 -> #A8DCFA -> #D7EFFD) framed by Coral Apricot (#FFB89E) & Aqua Mint (#A3F0D6) SVG waves
  *  - ZERO "stop scroll" filler — opens straight into "3 ALASAN [PRODUK] INI / BIKIN LUPA YANG LAMA!"
  *  - Attractive proportional display typography: Bricolage Grotesque 800 + Plus Jakarta Sans 700-900
- *  - ZERO boxed photo frames (mixBlendMode: "multiply" + circular AntiBleedShield)
+ *  - ZERO boxed photo frames (mixBlendMode: "multiply" + feathered softbox AntiBleedShield)
  *  - ZERO AI-template SaaS pills (sharp tilted KineticTape blocks + animated hopping variant underline)
  *  - Whip-Pan high-energy cuts synced to VO
  *  - 100% Shopee Video 20:9 Safe Zone (x=135..915, y=228..1118), ZERO mid-video bottom bars in Scenes 1-3
@@ -38,13 +38,16 @@ const S4_START = 554;
 const S4_DUR = Math.max(180, TOTAL_FRAMES - S4_START);
 
 const C = {
+  skyTop: "#6EC3F4",
+  skyMid: "#A8DCFA",
+  skyCenter: "#D7EFFD",
   white: "#FFFFFF",
-  ink: "#18181B",
-  muted: "#52525B",
+  ink: "#0F172A",
+  muted: "#334155",
   coral: "#F95738",
-  coralSoft: "#FFD8C8",
+  coralSoft: "#FFB89E",
   mint: "#0F766E",
-  mintSoft: "#C4F1DF",
+  mintSoft: "#A3F0D6",
   orange: "#EE4D2D",
   orangeBright: "#FF6633",
 };
@@ -75,14 +78,19 @@ const PopWaveCanvas: React.FC<{ topColor?: string; bottomColor?: string; childre
   const w1 = Math.sin(f * 0.045) * 26;
   const w2 = Math.cos(f * 0.04) * 24;
   return (
-    <AbsoluteFill style={{ background: C.white, overflow: "hidden" }}>
+    <AbsoluteFill
+      style={{
+        background: `linear-gradient(180deg, ${C.skyTop} 0%, ${C.skyMid} 26%, ${C.skyCenter} 50%, ${C.skyMid} 76%, ${C.skyTop} 100%)`,
+        overflow: "hidden",
+      }}
+    >
       <svg width={1080} height={360} viewBox="0 0 1080 360" style={{ position: "absolute", top: 0, left: 0, pointerEvents: "none" }}>
-        <path d={`M 0 0 L 1080 0 L 1080 ${210 + w1} Q 760 ${290 - w2} 520 ${225 + w1} T 0 ${245 - w1} Z`} fill={topColor} opacity={0.72} />
-        <path d={`M 0 0 L 1080 0 L 1080 ${155 - w2} Q 680 ${215 + w1} 360 ${165 - w2} T 0 ${190 + w2} Z`} fill={topColor} opacity={0.55} />
+        <path d={`M 0 0 L 1080 0 L 1080 ${210 + w1} Q 760 ${290 - w2} 520 ${225 + w1} T 0 ${245 - w1} Z`} fill={topColor} opacity={0.68} />
+        <path d={`M 0 0 L 1080 0 L 1080 ${155 - w2} Q 680 ${215 + w1} 360 ${165 - w2} T 0 ${190 + w2} Z`} fill={topColor} opacity={0.48} />
       </svg>
       <svg width={1080} height={460} viewBox="0 0 1080 460" style={{ position: "absolute", bottom: 0, left: 0, pointerEvents: "none" }}>
-        <path d={`M 0 460 L 1080 460 L 1080 ${170 - w1} Q 740 ${90 + w2} 480 ${175 - w1} T 0 ${140 + w2} Z`} fill={bottomColor} opacity={0.78} />
-        <path d={`M 0 460 L 1080 460 L 1080 ${250 + w2} Q 640 ${185 - w1} 320 ${245 + w2} T 0 ${225 - w1} Z`} fill={bottomColor} opacity={0.58} />
+        <path d={`M 0 460 L 1080 460 L 1080 ${170 - w1} Q 740 ${90 + w2} 480 ${175 - w1} T 0 ${140 + w2} Z`} fill={bottomColor} opacity={0.72} />
+        <path d={`M 0 460 L 1080 460 L 1080 ${250 + w2} Q 640 ${185 - w1} 320 ${245 + w2} T 0 ${225 - w1} Z`} fill={bottomColor} opacity={0.52} />
       </svg>
       {children}
     </AbsoluteFill>
@@ -99,7 +107,7 @@ const AntiBleedShield: React.FC<{ cy?: number; r?: number }> = ({ cy = 720, r = 
       height: r * 2,
       borderRadius: "50%",
       background:
-        "radial-gradient(circle closest-side, #FFFFFF 63%, rgba(255,255,255,0.92) 79%, rgba(255,255,255,0) 100%)",
+        "radial-gradient(circle closest-side, rgba(255,255,255,0.98) 44%, rgba(255,255,255,0.84) 64%, rgba(255,255,255,0.34) 82%, rgba(255,255,255,0) 100%)",
       pointerEvents: "none",
     }}
   />
@@ -393,7 +401,7 @@ const Scene4SizePopCTA: React.FC = () => {
 };
 
 export const Style4KineticPopTemplate: React.FC = () => (
-  <AbsoluteFill style={{ background: "#FFFFFF" }}>
+  <AbsoluteFill style={{ background: C.skyMid }}>
     <FontLoader />
     <Sequence from={0} durationInFrames={S1_DUR}><Scene1PopHook /></Sequence>
     <Sequence from={S2_START} durationInFrames={S2_DUR}><Scene2FactsOneTwo /></Sequence>

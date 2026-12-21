@@ -32,6 +32,11 @@ Every single prompt MUST explicitly enforce:
 - `"ZERO Shopee banners, ZERO text, ZERO stickers, ZERO numbers, ZERO watermarks, ZERO tables, ZERO walls, ZERO room props, ZERO hands"`
 - `"Bright even commercial softbox lighting with ONLY a subtle soft natural studio contact shadow directly underneath the base"`
 
+> **Why Keep Muse Prompts Pure `#FFFFFF` Even Though Remotion Uses Full Sky-Blue Gradient Backdrops?**
+> 1. **Zero box seams:** AI generators rarely render a uniform sky-blue edge-to-edge fill — slight corner vignetting creates visible rectangular borders when composited.
+> 2. **Zero blue color cast:** A blue studio backdrop reflects blue light onto white, cream, or metallic product surfaces, distorting real product colors.
+> 3. **1 photo set → all 5 styles:** Keeping studio photos pure `#FFFFFF` lets Remotion apply `mixBlendMode: "multiply"` over any of the 5 Sky-Blue gradients using a **feathered softbox spotlight `AntiBleedShield`** behind the product so highlights stay accurate and shadows stay natural.
+
 ### Rule C — ALWAYS 100% Full Uncropped Product (ZERO Macro / Cropped Prompts!)
 - **NEVER write:** `"macro close-up"`, `"extreme close-up"`, `"close-up detail shot"`, `"tight crop"`, `"cropped front view"`.
 - **ALWAYS write:** `"Show 100% COMPLETE, FULL, UNCROPPED product centered in frame with generous 20% empty pure-white (#FFFFFF) margin on ALL 4 SIDES. Never clip or cut off any edge, handle, strap, or tip."`

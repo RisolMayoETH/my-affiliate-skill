@@ -3,13 +3,13 @@
  * STYLE 5 — UPGRADE CHECK / COMPARE (v2 — ZERO X icon, ZERO red slash, ZERO green progress bars!)
  *
  * Permanent User-Approved Design Signature:
- *  - Cool Pearl Slate (#DCE5F0 -> #F1F5F9) framing pure #FFFFFF center stage
+ *  - Glacier/Arctic Sky-Blue Gradient (#68AEE6 -> #A1CFF5 -> #D5EBFB -> #8EC3EE) + Cobalt #1D4ED8
  *  - Typography: Space Grotesk + Plus Jakarta Sans
- *  - ZERO boxed photo frames (mixBlendMode: "multiply" + circular AntiBleedShield)
+ *  - ZERO boxed photo frames (mixBlendMode: "multiply" + feathered softbox AntiBleedShield)
  *  - ZERO X marks, ZERO red strikethrough slashes, ZERO boring green progress bars, ZERO AI-template pills!
  *  - Signature Architectural Mechanics:
  *      1. Silky Blur-Lift Before->After Reveal (pain headline lifts & blurs up -> Cobalt `WAKTUNYA UPGRADE`)
- *      2. Active-Focus Architectural Split Feature Columns (4px Cobalt `#2563EB` accent strip spotlights Left then Right synced to VO!)
+ *      2. Active-Focus Architectural Split Feature Columns (4px Cobalt `#1D4ED8` accent strip spotlights Left then Right synced to VO!)
  *      3. 360°-Style Multi-Angle Inspection (`orbitTurn` -> `detailZoom` -> `crossSlide`)
  *      4. Early-entry Zero-Pressure CTA (`↙ NGGAK HARUS BELI, INTIP AJA`)
  *  - 100% Shopee Video 20:9 Safe Zone (x=135..915, y=228..1118), ZERO mid-video bottom bars in Scenes 1-3
@@ -41,15 +41,17 @@ const S4_START = 630;
 const S4_DUR = Math.max(180, TOTAL_FRAMES - S4_START);
 
 const C = {
-  slateEdge: "#DCE5F0",
-  slateSoft: "#F1F5F9",
+  skyTop: "#68AEE6",
+  skyMid: "#A1CFF5",
+  skyCenter: "#D5EBFB",
+  skyBottom: "#8EC3EE",
   white: "#FFFFFF",
   ink: "#0F172A",
-  steel: "#475569",
-  muted: "#64748B",
-  cobalt: "#2563EB",
-  cobaltSoft: "rgba(37,99,235,0.10)",
-  divider: "rgba(15,23,42,0.12)",
+  steel: "#334155",
+  muted: "#475569",
+  cobalt: "#1D4ED8",
+  cobaltSoft: "rgba(29,78,216,0.12)",
+  divider: "rgba(15,23,42,0.14)",
   orange: "#EE4D2D",
   orangeBright: "#FF6633",
 };
@@ -74,7 +76,7 @@ const FontLoader: React.FC = () => (
 const LabCanvas: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <AbsoluteFill
     style={{
-      background: `linear-gradient(180deg, ${C.slateEdge} 0%, ${C.slateSoft} 13%, ${C.white} 24%, ${C.white} 75%, ${C.slateSoft} 87%, ${C.slateEdge} 100%)`,
+      background: `linear-gradient(180deg, ${C.skyTop} 0%, ${C.skyMid} 24%, ${C.skyCenter} 50%, ${C.skyMid} 78%, ${C.skyBottom} 100%)`,
       overflow: "hidden",
     }}
   >
@@ -113,7 +115,7 @@ const AntiBleedShield: React.FC<{ cy?: number; r?: number }> = ({ cy = 720, r = 
       height: r * 2,
       borderRadius: "50%",
       background:
-        "radial-gradient(circle closest-side, #FFFFFF 64%, rgba(255,255,255,0.92) 80%, rgba(255,255,255,0) 100%)",
+        "radial-gradient(circle closest-side, rgba(255,255,255,0.98) 44%, rgba(255,255,255,0.84) 64%, rgba(255,255,255,0.34) 82%, rgba(255,255,255,0) 100%)",
       pointerEvents: "none",
     }}
   />
@@ -458,7 +460,7 @@ const Scene4ZeroPressureCTA: React.FC = () => {
 };
 
 export const Style5UpgradeCheckTemplate: React.FC = () => (
-  <AbsoluteFill style={{ background: "#FFFFFF" }}>
+  <AbsoluteFill style={{ background: C.skyMid }}>
     <FontLoader />
     <Sequence from={0} durationInFrames={S1_DUR}><Scene1UpgradeFlip /></Sequence>
     <Sequence from={S2_START} durationInFrames={S2_DUR}><Scene2LabProof /></Sequence>

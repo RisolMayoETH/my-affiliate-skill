@@ -82,10 +82,12 @@ async def run(scenes_json, out_mp3, out_ts):
         wav_path = os.path.join(tmp_dir, f"s{i}.wav")
         print(f"  [{i+1}/{len(scenes)}] Synthesizing {sc['id']} ({VOICE})...")
         words = await synth_scene(sc, raw_mp3)
+        # Keep leading timing intact so edge-tts WordBoundary offsets stay frame-accurate;
+        # only trim trailing dead silence (matches generate-vo.mjs non-shifting alignment).
         subprocess.run(
             [
                 "ffmpeg", "-y", "-i", raw_mp3,
-                "-af", "silenceremove=start_periods=1:start_silence=0.05:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_silence=0.08:start_threshold=-45dB,areverse",
+                "-af", "areverse,silenceremove=start_periods=1:start_silence=0.08:start_threshold=-45dB,areverse",
                 "-ar", "44100", "-ac", "2", wav_path, "-loglevel", "warning",
             ],
             check=True,

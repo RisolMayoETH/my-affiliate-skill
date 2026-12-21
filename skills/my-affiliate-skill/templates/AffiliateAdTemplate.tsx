@@ -3,13 +3,15 @@
  * Reference Drop-In Seamless Studio Remotion Composition (9:16 Native Vertical, 1080x1920 @ 30fps)
  * Implements 100% of my-affiliate-skill permanent rules + 5 Click-Curiosity Video Upgrades:
  *  - Tight 18-24s high-retention arc (default 23.0s / 690f) so curiosity peaks right at Scene 4
- *  - Bright Blue -> Pure #FFFFFF center stage (NO boxed frames)
- *  - mixBlendMode: "multiply" on outer transformed wrapper div + Circular AntiBleedShield
+ *  - Full Sky-Blue Studio Gradient (NO boxed frames) + Feathered Softbox Spotlight AntiBleedShield
+ *  - mixBlendMode: "multiply" on outer transformed wrapper div (keeps Muse #FFFFFF photos seamless)
  *  - Shopee Video 20:9 Safe Zone (x=135..915, y=228..1118) & ZERO mid-video bottom bars in Scenes 1-3
  *  - 2 Dynamic Opening Hook Modes: "curiosity-open-loop" OR "pain-slash" (after 0.0-0.8s 4-angle flash)
  *  - Decoupled Cadence: fast product cuts (1.8-2.4s) under calm readable headlines (3.5-4.8s)
  *  - Trigger-Matched Scene 4 visuals (Rp ??.??? mystery tag, + WARNA LAIN Zeigarnik pill, spy/check headers)
  *  - Early-entry single-line Click-Curiosity CTA (~4.8s hold) with bottom-left diagonal arrow (↙) aimed at Shopee's basket
+ *  - Adaptive pacing note: defaults to 23s / 690f; swap to imported SCENES/TOTAL_FRAMES for 3–5 beat scripts (14–35s)
+ *  - Platform CTA note: Shopee uses "keranjang bawah" / ↙ bottom-left arrow; adapt wording & cue for TikTok "keranjang kuning"
  */
 import React from "react";
 import {
@@ -31,15 +33,16 @@ const TOTAL_FRAMES = 690; // 23.0s @ 30fps (18-24s high-retention Click-Curiosit
 
 // Pick the next color from the 10 Bright Blue Palette (references/01-rules-and-preferences.md)
 const C = {
-  blue: "#87CEEB",
-  blueMid: "#BFE5F5",
+  blue: "#5BB8F0",
+  blueMid: "#87CEEB",
+  blueCenter: "#CFEBFB",
   accent: "#0369A1",
   ink: "#0F172A",
   crimson: "#E11D48",
-  marqueeRgba: "rgba(3,105,161,0.08)",
-  haloOuter: "rgba(135,206,235,0.82)",
+  marqueeRgba: "rgba(3,105,161,0.10)",
+  haloOuter: "rgba(3,105,161,0.38)",
   haloInner: "rgba(15,23,42,0.18)",
-  hlBg: "rgba(135,206,235,0.68)",
+  hlBg: "rgba(91,184,240,0.45)",
   orange: "#EE4D2D",
   orangeBright: "#FF6633",
 };
@@ -79,11 +82,12 @@ const CURIOSITY_TRIGGERS: readonly CuriosityTriggerPreset[] = [
     ctaLabel: "INTIP WARNA LAINNYA DI BAWAH",
   },
   {
-    name: "Real-Buyer Spy",
-    scene4Headline: "LIHAT FOTO ASLI PEMBELI?",
-    scene4Pill: "CEK REVIEW ASLI DI KERANJANG",
+    name: "Product Detail Check",
+    scene4Headline: "CEK DETAIL PRODUKNYA",
+    // Only mention buyer photos/reviews if verified on the supplied listing!
+    scene4Pill: "LIHAT INFO LENGKAP DI KERANJANG",
     visualMode: "pill",
-    ctaLabel: "INTIP FOTO ASLI PEMBELI DI BAWAH",
+    ctaLabel: "INTIP PRODUKNYA DI BAWAH",
   },
   {
     name: "Personal Status Check",
@@ -124,7 +128,7 @@ const FontLoader: React.FC = () => (
 const StageCanvas: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <AbsoluteFill
     style={{
-      background: `linear-gradient(180deg, ${C.blue} 0%, ${C.blueMid} 15%, #FFFFFF 28%, #FFFFFF 72%, ${C.blueMid} 85%, ${C.blue} 100%)`,
+      background: `linear-gradient(180deg, ${C.blue} 0%, ${C.blueMid} 24%, ${C.blueCenter} 50%, ${C.blueMid} 76%, ${C.blue} 100%)`,
       overflow: "hidden",
     }}
   >
@@ -155,8 +159,8 @@ const KineticMarquee: React.FC<{ text: string; top: number; speed?: number }> = 
   );
 };
 
-// Mandatory circular pure-white radial shield ABOVE marquees and DIRECTLY BEHIND multiply product
-const AntiBleedShield: React.FC<{ cy?: number; r?: number }> = ({ cy = 725, r = 345 }) => (
+// Feathered softbox studio spotlight shield ABOVE marquees and DIRECTLY BEHIND multiply product
+const AntiBleedShield: React.FC<{ cy?: number; r?: number }> = ({ cy = 725, r = 380 }) => (
   <div
     style={{
       position: "absolute",
@@ -165,7 +169,7 @@ const AntiBleedShield: React.FC<{ cy?: number; r?: number }> = ({ cy = 725, r = 
       width: r * 2,
       height: r * 2,
       borderRadius: "50%",
-      background: "radial-gradient(circle closest-side, #FFFFFF 58%, rgba(255,255,255,0.9) 74%, rgba(255,255,255,0) 100%)",
+      background: "radial-gradient(circle closest-side, rgba(255,255,255,0.98) 44%, rgba(255,255,255,0.84) 64%, rgba(255,255,255,0.34) 82%, rgba(255,255,255,0) 100%)",
       pointerEvents: "none",
     }}
   />
@@ -274,6 +278,7 @@ const MaskedLine: React.FC<{ delay: number; children: React.ReactNode }> = ({ de
   );
 };
 
+// Style 1 solid typographic highlight tag (NOT a white bordered SaaS/Tailwind pill with checkmark icon)
 const PopPill: React.FC<{ delay: number; bg: string; color?: string; children: React.ReactNode }> = ({
   delay, bg, color = "#FFF", children,
 }) => {
@@ -481,7 +486,8 @@ const Scene3MultiAngle: React.FC = () => {
           </div>
         </MaskedLine>
         <div style={{ marginTop: 10 }}>
-          <PopPill delay={10} bg={C.ink}>KERJA • KULIAH • JALAN SANTAI</PopPill>
+          {/* Customize to actual verified use cases for the specific product */}
+          <PopPill delay={10} bg={C.ink}>COCOK UNTUK AKTIVITAS HARIAN</PopPill>
         </div>
       </div>
       <SlashWipe colorA={C.ink} colorB={C.blue} />
@@ -620,7 +626,7 @@ const Scene4CuriosityCTA: React.FC = () => {
 };
 
 export const AffiliateAdTemplate: React.FC = () => (
-  <AbsoluteFill style={{ background: "#FFFFFF" }}>
+  <AbsoluteFill style={{ background: C.blueMid }}>
     <FontLoader />
     <Sequence from={0} durationInFrames={174}><Scene1Hook /></Sequence>
     <Sequence from={174} durationInFrames={192}><Scene2Feature /></Sequence>

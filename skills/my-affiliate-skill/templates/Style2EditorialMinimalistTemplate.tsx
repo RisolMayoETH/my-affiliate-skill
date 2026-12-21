@@ -3,8 +3,8 @@
  * STYLE 2 — EDITORIAL MINIMALIST ("Apple / Luxury Gallery Clean")
  *
  * Permanent User-Approved Design Signature:
- *  - Warm Gallery Stone (#ECE8E0 -> #F6F4EF) framing a pure #FFFFFF seamless center stage
- *  - ZERO boxed photo frames (mixBlendMode: "multiply" on outer wrapper + circular AntiBleedShield + natural studio shadow)
+ *  - Horizon/Powder/Ice Sky-Blue Gradient (#76BBE8 -> #B2DCF7 -> #DFF1FD -> #9CD0F2) + Champagne Gold (#C6932A)
+ *  - ZERO boxed photo frames (mixBlendMode: "multiply" on outer wrapper + feathered softbox AntiBleedShield + natural studio shadow)
  *  - ZERO generic AI/SaaS rounded pills (uses Editorial Typography + Curved SVG Callouts + Jet-Black Ink Redacted Price)
  *  - Typography: Plus Jakarta Sans 700-900 + Instrument Serif Italic
  *  - Signature Transitions: Jet-Black + Metallic Gold EditorialShutter wipe
@@ -40,13 +40,15 @@ const S4_START = 576;
 const S4_DUR = Math.max(180, TOTAL_FRAMES - S4_START);
 
 const C = {
-  stone: "#ECE8E0",
-  stoneSoft: "#F6F4EF",
+  skyTop: "#76BBE8",
+  skyMid: "#B2DCF7",
+  skyCenter: "#DFF1FD",
+  skyBottom: "#9CD0F2",
   white: "#FFFFFF",
   ink: "#111111",
-  inkSoft: "#4B5563",
+  inkSoft: "#334155",
   gold: "#C6932A",
-  goldSoft: "rgba(198,147,42,0.16)",
+  goldSoft: "rgba(198,147,42,0.20)",
   orange: "#EE4D2D",
   orangeBright: "#FF6633",
 };
@@ -71,7 +73,7 @@ const FontLoader: React.FC = () => (
 const EditorialCanvas: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <AbsoluteFill
     style={{
-      background: `linear-gradient(180deg, ${C.stone} 0%, ${C.stoneSoft} 13%, ${C.white} 24%, ${C.white} 75%, ${C.stoneSoft} 87%, ${C.stone} 100%)`,
+      background: `linear-gradient(180deg, ${C.skyTop} 0%, ${C.skyMid} 24%, ${C.skyCenter} 50%, ${C.skyMid} 78%, ${C.skyBottom} 100%)`,
       overflow: "hidden",
     }}
   >
@@ -101,7 +103,7 @@ const AntiBleedShield: React.FC<{ cy?: number; r?: number }> = ({ cy = 720, r = 
       height: r * 2,
       borderRadius: "50%",
       background:
-        "radial-gradient(circle closest-side, #FFFFFF 64%, rgba(255,255,255,0.92) 80%, rgba(255,255,255,0) 100%)",
+        "radial-gradient(circle closest-side, rgba(255,255,255,0.98) 44%, rgba(255,255,255,0.84) 64%, rgba(255,255,255,0.34) 82%, rgba(255,255,255,0) 100%)",
       pointerEvents: "none",
     }}
   />
@@ -593,7 +595,7 @@ const Scene4PriceShockCTA: React.FC = () => {
 };
 
 export const Style2EditorialMinimalistTemplate: React.FC = () => (
-  <AbsoluteFill style={{ background: "#FFFFFF" }}>
+  <AbsoluteFill style={{ background: C.skyMid }}>
     <FontLoader />
     <Sequence from={0} durationInFrames={S1_DUR}><Scene1Hook /></Sequence>
     <Sequence from={S2_START} durationInFrames={S2_DUR}><Scene2Feature /></Sequence>

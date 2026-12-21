@@ -1,91 +1,92 @@
-# 04 — Watch-to-End Human Psychology Copywriting, Expressive VO & Sound Design
+# 04 — Natural Indonesian Copywriting Hygiene, Adaptive VO Profiles & Sound Design
 
-A great visual edit still loses viewers at second 4 if the script reads like a flat product catalog — and loses basket clicks if it reveals 100% of everything before the CTA. Follow this behavioral psychology blueprint to keep viewers **glued from second 0 to the end (`18–28s`)** AND make their thumb reflexively tap Shopee's bottom-left orange basket.
+> For **Audience Brief, Storytelling Structures, and Adaptive Pacing Tiers**, see [07-audience-storytelling-and-pacing.md](./07-audience-storytelling-and-pacing.md).
+> For **15 Hook Families & 10 CTA Strategies**, see [06-hook-library-and-layout-variants.md](./06-hook-library-and-layout-variants.md).
+> For **Gate 0 Script QA Scoring**, see [08-creative-variation-and-script-qa.md](./08-creative-variation-and-script-qa.md).
 
----
-
-## 1. The Watch-to-End Human Psychology Copywriting Engine (`18–28s`, ~46–72 Words)
-
-Write like an excited, trustworthy Indonesian friend sharing a genuine discovery — **NOT** a formal Shopee store brochure!
-
-### 5 Behavioral Retention Mechanisms
-1. **Open-Loop Hook (`0–6s` — Loewenstein Information Gap):** Never dump every fact in the first 3 seconds! Open an irresistible mental puzzle (*"Sekilas kelihatan kayak wajan ratusan ribu... tapi tunggu dulu!"*, *"3 alasan wajan ini bikin kamu lupa wajan lama!"*, follower comment reply, or pain-to-upgrade tension).
-2. **Sensory Micro-Proof (`6–14s` — Embodied Mental Simulation):** Use tactile, concrete Indonesian sensory words the brain can *physically feel* — NEVER empty catalog buzzwords:
-   - **Use tactile words:** `"telur langsung meluncur"`, `"cukup lap langsung bersih"`, `"empuk pas diinjak"`, `"adem nggak bikin gerah"`, `"gagangnya mantap dipegang"`, `"panas cepat merata"`.
-   - **Avoid empty words:** `"kualitas terbaik"`, `"produk unggulan"`, `"sangat direkomendasikan"`, `"stop scroll"`.
-3. **Mid-Video Forward Bridge (`~10–13s` — Zeigarnik Retention Pull):** Right before viewers feel a "clause ending", drop a 1–3 word forward bridge:
-   - `"Belum selesai, lihat bagian luarnya..."`
-   - `"Dan yang bikin kaget lagi..."`
-   - `"Bukan cuma itu aja..."`
-   - `"Yang paling enak justru pas dipakai..."`
-4. **Daily Identity Mirror + 1 Controlled Mystery (`14–20s`):** Mirror daily use (*"buat masak harian"*, *"buat kerja, kuliah, sampai jalan santai"*) while deliberately leaving **1 concrete question unanswered** (exact Rupiah price / hidden colorways / size availability / real buyer photos).
-5. **Zero-Pressure Click Payoff (`20–28s` — Psychological Reactance Removal):** Disarm sales defense (*"Nggak harus beli kok..."*, *"Nggak usah percaya aku dulu..."*) and aim curiosity straight at Shopee's bottom-left orange basket using the **6 Click-Curiosity Triggers** in [06-hook-library-and-layout-variants.md](./06-hook-library-and-layout-variants.md).
-
-### Strictly Forbidden Copy (Both VO & On-Screen Text)
-- **NO `"Stop scroll"` / awkward English-Indonesian filler** (jump straight into the real hook!).
-- **NO technical SKU/model codes** (`iMFG-SCC`, `YLE-01`, `M10-TWS-V5.3`).
-- **NO hard-sell pressure:** NEVER say `Beli sekarang`, `Langsung checkout`, `Ambil sekarang`, `Jangan sampai kehabisan`.
-- **NO marketplace/promo spam:** NEVER say `Diskon 60%`, `Flash Sale`, `Mall ORI`, `Garansi 12 bulan`, `Star+ Seller`, `10RB+ Terjual`, `Gratis Ongkir`, or `COD`.
-- **NO hallucinated claims:** Only mention features clearly visible in the user's product screenshots/description.
+This guide covers **spoken Bahasa Indonesia copy hygiene**, **adaptive voice-over prosody**, **sound design**, and **platform captions**.
 
 ---
 
-## 2. Expressive Indonesian Voice Over Engines (Primary + Free Fallback)
+## 1. Spoken Bahasa Indonesia Copywriting Hygiene
+
+Write short, natural spoken clauses meant to be **heard out loud** — NOT stiff written prose or marketplace bullet lists.
+
+### Tactile, Specific Language vs Empty Catalog Words
+- **Prefer concrete everyday verbs/sensations (ONLY when visibly/factually supported):** `"ringkas diselipin ke tas"`, `"gampang dibilas habis pakai"`, `"potongannya jatuh rapi"`, `"sekatnya misahin kabel dan charger"`, `"permukaannya rata buat semua jenis kompor"`.
+- **Avoid empty buzzwords:** `"kualitas terbaik"`, `"produk unggulan"`, `"sangat direkomendasikan"`, `"wajib banget punya"`, `"auto jatuh cinta"`, `"stop scroll"`.
+- **Vary natural transitions:** Don't repeat `"Belum selesai..."` in every video! Mix: `"Di sisi satunya..."`, `"Nah, kalau dipakai harian..."`, `"Yang sering ditanya juga..."`, `"Bagian praktisnya lagi..."`, or simply let the visual cut carry the turn.
+
+### Strictly Forbidden Copy (VO & On-Screen Text)
+- **NO `"Stop scroll"`** or awkward forced slang fillers.
+- **NO SKU/model codes** (`iMFG-SCC`, `YLE-01`, `M10-TWS-V5.3`).
+- **NO hard-sell pressure:** `Beli sekarang`, `Langsung checkout`, `Ambil sekarang`, `Jangan sampai kehabisan`.
+- **NO unverified promo/urgency/trust spam:** `Diskon 60%`, `Flash Sale`, `Mall ORI`, `Garansi 12 bulan`, `Star+ Seller`, `10RB+ Terjual`, `Stok tinggal 3`, `Gratis Ongkir`, `COD` (unless explicitly verified and genuinely relevant — never default spam).
+- **NO fabricated claims, personal tests, comments, or testimonials.** Only state facts supplied in product screenshots/data or clearly visible on camera.
+
+### Weak vs Better Spoken Rewrite Examples
+| WEAK (Catalog / Artificial AI) | BETTER (Natural, Evidence-Safe Indonesian) |
+|---|---|
+| *"Produk ini memiliki bahan stainless steel berkualitas tinggi yang sangat awet dan tahan lama."* | *"Bagian dalamnya pakai stainless steel, jadi lebih praktis untuk kebutuhan masak sehari-hari."* |
+| *"Jujur, nyesel banget baru tahu! Wajib banget checkout sekarang mumpung diskon!"* | *"Kalau sering masak porsi kecil, desain ringkas kayak gini lebih gampang dikeluarkan dan dicuci."* |
+| *"Kira-kira harganya berapa? Cek di keranjang, dijamin kaget!"* | *"Kalau lihat detail finishing dan ukuran kayak gini, penasaran harga aslinya berapa? Cek di keranjang bawah."* |
+
+---
+
+## 2. Adaptive Indonesian Voice Over Engines & Delivery Profiles
+
+Match the voice energy to the **product tone and creative angle** instead of using identical speed/pitch on every video!
 
 ### Option A — PRIMARY: ElevenLabs Mona (`scripts/generate-vo.mjs`)
-Use **ElevenLabs `eleven_multilingual_v2`** with Voice **Mona** (`zjmMdjff4JG35O3EQJBV`) and low-stability / high-style tuning so pitch, suspense pauses, and curiosity inflection sound genuinely human:
+- Voice: **Mona** (`zjmMdjff4JG35O3EQJBV`), model **`eleven_multilingual_v2`**
+- Endpoint: `https://api.elevenlabs.io/v1/text-to-speech/zjmMdjff4JG35O3EQJBV/with-timestamps`
+- Requires `ELEVENLABS_API_KEY` in environment / `.env` (**never commit `.env` to Git!**).
+- Default settings in `generate-vo.mjs`: `stability: 0.28`, `similarity_boost: 0.78`, `style: 0.70`, `speed: 1.14`, `use_speaker_boost: true`.
 
-```json
-{
-  "voice_id": "zjmMdjff4JG35O3EQJBV",
-  "model_id": "eleven_multilingual_v2",
-  "endpoint": "https://api.elevenlabs.io/v1/text-to-speech/zjmMdjff4JG35O3EQJBV/with-timestamps",
-  "voice_settings": {
-    "stability": 0.28,
-    "similarity_boost": 0.78,
-    "style": 0.70,
-    "speed": 1.14,
-    "use_speaker_boost": true
-  }
-}
-```
-Run:
 ```bash
 node scripts/generate-vo.mjs scenes.json "<project>/public/<slug>/audio/<slug>-vo.mp3" "<project>/src/<slug>/<slug>Transcript.ts"
 ```
-- Requires `ELEVENLABS_API_KEY` in environment / `.env` (**never commit `.env` to Git!**).
 
-### Option B — FREE NEURAL FALLBACK: Microsoft Edge TTS Indonesian (`scripts/generate-vo-edge.py`)
-Whenever ElevenLabs credits run low or when batch-generating 5 styles per product, use **`scripts/generate-vo-edge.py`** (`id-ID-GadisNeural`) with lively per-scene `rate` and `pitch` prosody directly inside `scenes.json`:
+### Option B — FREE NEURAL FALLBACK: Edge-TTS Indonesian (`scripts/generate-vo-edge.py`)
+Supports per-scene `rate` and `pitch` tuning directly inside `scenes.json`, trailing-only silence trim (preserving exact `WordBoundary` sync!), `0.24s` breath gaps, `-15 LUFS` loudnorm, and exact 30fps `Transcript.ts` output compatible with all 5 templates.
 
-```json
-[
-  { "id": "s1_hook", "rate": "+14%", "pitch": "+5Hz", "text": "Tiga alasan kenapa wajan ini bikin kamu lupa wajan lama!" },
-  { "id": "s2_feature", "rate": "+13%", "pitch": "+4Hz", "text": "Pertama, dalam sarang lebahnya anti lengket... telur langsung meluncur!" },
-  { "id": "s3_angles", "rate": "+12%", "pitch": "+4Hz", "text": "Ketiga, gagang emasnya kokoh dan aman buat semua jenis kompor!" },
-  { "id": "s4_cta", "rate": "+11%", "pitch": "+5Hz", "text": "Ada ukuran 22, 24, sampai 26 senti — cek ukuranmu masih ada di keranjang bawah!" }
-]
-```
-Run:
 ```bash
 python scripts/generate-vo-edge.py scenes.json "<project>/public/<slug>/audio/<slug>-vo.mp3" "<project>/src/<slug>/<slug>Transcript.ts"
 ```
-- Automatically trims dead silence, stitches `0.24s` natural breath gaps, normalizes to `-15 LUFS`, and generates the exact same `30fps` word-level `Transcript.ts` schema as `generate-vo.mjs`!
+
+### Adaptive Delivery Profiles (Match Tone to Creative Concept)
+| Delivery Profile | Best For | Edge-TTS `rate` / `pitch` | ElevenLabs Tuning Guide |
+|---|---|---|---|
+| **Calm Observational** | Style 2 Editorial, aesthetic homeware, minimalist fashion | `+4% to +8%` / `+0Hz to +2Hz` | `stability: 0.42`, `style: 0.45`, `speed: 1.05` |
+| **Warm Conversational** | Style 3 Organic, personal care, daily essentials | `+8% to +11%` / `+2Hz to +4Hz` | `stability: 0.34`, `style: 0.60`, `speed: 1.10` |
+| **Energetic Concise** | Style 4 Kinetic Pop, fast Tier-A impulse items, comparisons | `+12% to +15%` / `+4Hz to +5Hz` | `stability: 0.28`, `style: 0.70`, `speed: 1.14` |
+| **Crisp Explanatory** | Style 5 Upgrade Check, multi-feature gadgets, objection handling | `+9% to +12%` / `+1Hz to +3Hz` | `stability: 0.38`, `style: 0.50`, `speed: 1.10` |
+
+### Adaptive `scenes.json` Schema (Supports 3, 4, or 5 Beats!)
+```json
+[
+  { "id": "s1_hook", "rate": "+10%", "pitch": "+2Hz", "text": "Masak porsi kecil tapi malas keluarin blender besar?" },
+  { "id": "s2_proof", "rate": "+9%", "pitch": "+2Hz", "text": "Ukuran 250 mili ini ringkas, cukup untuk bawang atau cabai harian." },
+  { "id": "s3_fit", "rate": "+8%", "pitch": "+1Hz", "text": "Dicas lewat USB, jadi nggak perlu cari colokan tiap mau dipakai." },
+  { "id": "s4_cta", "rate": "+8%", "pitch": "+2Hz", "text": "Penasaran detail dan ukuran lengkapnya? Cek di keranjang bawah." }
+]
+```
 
 ---
 
 ## 3. Sound Design & Anti-Duplicate BGM Strategy
 
 Layer 3 clean audio beds inside Remotion:
-1. **Distinct BGM per Style (`0.14–0.16` volume):**
-   - When producing multiple styles (`Style 1..5`) for the **same product**, use a **different BGM track per style** (`bgm-style1.mp3`..`bgm-style5.mp3` — upbeat pop for Style 1, sleek luxury minimalist for Style 2, warm lo-fi chill for Style 3, snappy upbeat pop for Style 4, clean modern tech pulse for Style 5) so Shopee Video treats each video as 100% original!
+1. **Distinct BGM per Video/Concept (`0.14–0.16` volume):**
+   - When producing multiple concepts/styles for the **same product**, use a **different BGM track per video** (`bgm-style1.mp3`..`bgm-style5.mp3` — upbeat pop, minimalist editorial, warm lo-fi chill, snappy pop, clean modern tech pulse) so audio fingerprints never duplicate.
    - Smooth fade-in (`0..14 frames`) and fade-out (last `24` frames).
 2. **Expressive VO (`from={8}`, `volume={1.0}`):**
-   - Starts right as the visual intro catches the eye; polished cleanly in the FFmpeg render pass (`-af "volume=3.0dB,alimiter=limit=0.92"` → `-14.5 dB` average loudness).
+   - Starts right as the opening visual catches attention; polished cleanly in the FFmpeg render pass (`-af "volume=3.0dB,alimiter=limit=0.92"` → `~-14.5 dB` average loudness).
 3. **Precision UI & Transition SFX:**
    - `sfx-beat-snap.mp3` (`0.44–0.52`), `sfx-click-soft.mp3` (`0.38–0.44`), `sfx-pop-ui.mp3` (`0.42–0.48`), `sfx-whoosh-clean.mp3` (`0.38–0.48`), `sfx-chime-brand.mp3` (`0.48–0.50` on Scene 4 CTA entrance).
 
 ---
 
-## 4. Shopee Video Caption & Hashtags (When Requested)
-- Keep total length **<= 150 characters** (short 3–6 word curiosity caption + relevant high-search Indonesian buyer hashtags).
+## 4. Platform Captions & Hashtags (When Requested)
+- **Shopee Video:** Keep total length **`<= 150 characters`** — short natural curiosity line + 3–5 relevant Indonesian buyer-search hashtags (no promo spam).
+- **TikTok:** Short conversational line that reinforces the hook or answers 1 likely question + 3–5 focused niche/product hashtags (avoid hashtag stuffing or clickbait promises).

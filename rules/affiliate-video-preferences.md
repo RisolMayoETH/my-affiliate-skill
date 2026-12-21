@@ -1,55 +1,46 @@
 # Affiliate Video Production Preferences (Permanent Rules)
 
-Follow these user-mandated rules strictly for EVERY Shopee / TikTok Affiliate video project in this workspace:
+Follow these permanent rules strictly for EVERY Shopee Video / TikTok Affiliate script and video project in this workspace:
 
 ## 1. Screenshot-to-Prompt Photo Workflow — Muse Single-Shot HD (PRIMARY)
 - **PRIMARY MODE = Muse Single-Shot HD (`1 image = 1 full uncropped HD product angle`):**
-  - Whenever the user sends product screenshots (SS) or uses the Affiliate Grabber extension, analyze the real product specs and provide **6 to 8 individual Single-Shot HD prompts** (`Shot 1..Shot 8`, aspect ratio **`3:4`**, **1 single full product angle per generated image**) so Muse generates maximum HD sharpness and **100% 1:1 fidelity** to the actual Shopee product!
-  - **Shot 1 (Clean Hero Anchor)** strips all Shopee stickers/banners/colored backdrops first so the user can reuse that clean result as the master reference image for Shots 2–8 in Muse.
-  - Process Muse Single-Shot HD images with `scripts/prep-single-shots.mjs` (pure `#FFFFFF` white-floor cleanup without slicing or downscaling).
-  - *(Secondary Fallback: Only provide 2×2 4-panel grid prompts when the user explicitly requests quick 2-image batch generation.)*
-- **Pure `#FFFFFF` Studio Background:** Every prompt MUST enforce a **100% seamless pure solid white `#FFFFFF` studio background** (NO gray/blue tint, NO wooden desks, NO room walls, NO gradients, NO text/labels/watermarks, NO props, NO hands) with subtle natural contact shadow directly underneath only.
-- **ALWAYS Full Uncropped Product (NO Macro/Cropped Prompts):** NEVER prompt `"macro close-up"`, `"extreme close-up"`, or partial detail shots that cut off any part of the product at the image edge. Every shot MUST show the **100% complete, full, uncropped product** in sharp HD with generous **20% pure-white `#FFFFFF` margin on all 4 sides**. To highlight details (texture, honeycomb pattern, handle, mesh, sole, zipper), capture the **full product** cleanly in HD and **zoom in smoothly during Remotion editing** (`mode="detailZoom"`).
+  - Provide **6 to 8 individual Single-Shot HD prompts** (`Shot 1..Shot 8`, vertical **`3:4`**) with **Shot 1 (Clean Hero Anchor)** reused as master reference for Shots 2–8 for 99% 1:1 fidelity.
+  - Process with `scripts/prep-single-shots.mjs`. *(Use 2×2 grid prompts + `scripts/slice-2x2-grid.mjs` only when explicitly requested.)*
+- **Pure `#FFFFFF` Studio Background & Full Uncropped Framing:** Zero rooms, tables, colored backdrops, text, labels, watermarks, props, or hands; subtle natural contact shadow underneath only. **20% pure-white margin on all 4 sides** — NEVER prompt `"macro close-up"` or cropped edges (use Remotion `detailZoom` instead).
 
-## 2. 5 Permanent Studio Video Styles (Anti-Duplicate Multi-Style Engine)
-One product can be produced in up to **5 visually distinct, user-approved styles** (all 100% NO-BOX seamless `mixBlendMode: "multiply"` + circular `AntiBleedShield`, Shopee `20:9` Safe Zone, and BT.709 color-locked):
-1. **Style 1 — Bright Blue Dynamic Studio (`Style1BrightBlueTemplate.tsx` / `AffiliateAdTemplate.tsx`):** 10-Blue cycling gradient → `#FFFFFF` center, `Anton + Plus Jakarta Sans`, opposing `KineticMarquee`, rotating `StudioHalo`, diagonal `SlashWipe`, 4-angle flash hook.
-2. **Style 2 — Editorial Minimalist (`Style2EditorialMinimalistTemplate.tsx`):** Warm Gallery Stone `#ECE8E0` → `#FFFFFF`, `Plus Jakarta Sans + Instrument Serif Italic`, Curved SVG Callout Pointers pointing directly at product parts, Jet-Black + Metallic Gold `EditorialShutter`, **Editorial Redacted Jet-Black Ink Block `Rp ??.???` + Gold Hairline**, clean hairline spec line (`— A / B / C —`).
-3. **Style 3 — POV Organik / Viral Story (`Style3PovOrganicStoryTemplate.tsx`):** Warm Sage Cream `#D9E8DC` → `#FFFFFF`, **NO top story progress bar**, authentic flat comment-reply sticker opener, Mobile Gallery Swipe transitions, `Outfit + Caveat`, **Brushed Highlighter Marker Tape + Hand-Drawn SVG Doodle Arrows & Squiggle Underlines**, `↙ INTIP PRODUKNYA DI BAWAH`.
-4. **Style 4 — Kinetic Pop Flash (`Style4KineticPopTemplate.tsx`):** Organic animated Coral Apricot `#FFD8C8` & Mint Aqua `#C4F1DF` SVG waves → `#FFFFFF`, **Direct `3 ALASAN [PRODUK] INI` Hook (NEVER write `"Stop scroll"`)**, **`Bricolage Grotesque 800`** display font, sharp tilted `01 / 02 / 03` `KineticTape`, Whip-Pan cuts, animated hopping variant underline (`22 CM · 24 CM · 26 CM`).
-5. **Style 5 — Upgrade Check / Compare (`Style5UpgradeCheckTemplate.tsx`):** Cool Pearl Slate `#DCE5F0` → `#FFFFFF`, `Space Grotesk + Plus Jakarta Sans`, **Silky Blur-Lift Before→After Reveal (ZERO `✕` icon & ZERO red diagonal slash!)**, **Active-Focus Cobalt `#2563EB` Architectural Split Feature Columns** synced to VO (ZERO generic green progress bars!), 360° multi-angle inspect, `↙ NGGAK HARUS BELI, INTIP AJA`.
+## 2. 5 Permanent Studio Video Styles (Full Sky-Blue Gradient Visual Layer)
+One product can be produced in up to **5 visually distinct Sky-Blue gradient styles** (keep Muse photos pure `#FFFFFF`; Remotion composites via `mixBlendMode: "multiply"` + **feathered softbox spotlight `AntiBleedShield`**, safe zone locked, BT.709):
+1. **Style 1 — Bright Sky Studio (`Style1BrightBlueTemplate.tsx` / `AffiliateAdTemplate.tsx`):** Full 10-Blue cycling Sky-Blue gradient (`#5BB8F0 → #87CEEB → #CFEBFB`), `Anton + Plus Jakarta Sans`, opposing `KineticMarquee`, rotating `StudioHalo`, diagonal `SlashWipe`, 4-angle flash hook.
+2. **Style 2 — Editorial Sky & Gold (`Style2EditorialMinimalistTemplate.tsx`):** Full Horizon/Powder/Ice Sky gradient (`#76BBE8 → #DFF1FD → #9CD0F2`), `Plus Jakarta Sans + Instrument Serif Italic`, Curved SVG Callout Pointers, Jet-Black + Gold `EditorialShutter`, Redacted Ink `Rp ??.???` + Gold Hairline.
+3. **Style 3 — POV Organik Breeze Sky (`Style3PovOrganicStoryTemplate.tsx`):** Full Breeze/Aqua Sky gradient (`#78C5EE → #DCF3FC → #9AD5F3`), Deep Teal + Warm Butter marker, **NO top progress bar**, truthful question sticker (NO fake follower comments!), Mobile Gallery Swipe, `Outfit + Caveat`, Brushed Highlighter Marker Tape + Hand-Drawn SVG Doodle Arrows/Squiggles.
+4. **Style 4 — Kinetic Pop Sky & Coral (`Style4KineticPopTemplate.tsx`):** Full Clear Sky gradient (`#6EC3F4 → #D7EFFD`) framed by Coral `#FFB89E` & Aqua Mint `#A3F0D6` SVG waves, `Bricolage Grotesque 800`, **NO `"Stop scroll"` filler**, sharp tilted `01 / 02 / 03` `KineticTape`, Whip-Pan cuts, hopping variant underline.
+5. **Style 5 — Upgrade Check Cobalt Sky (`Style5UpgradeCheckTemplate.tsx`):** Full Glacier/Arctic Sky gradient (`#68AEE6 → #D5EBFB → #8EC3EE`), `Space Grotesk + Plus Jakarta Sans`, Silky Blur-Lift Before→After Reveal (**ZERO `✕` & ZERO red slash**), Active-Focus Cobalt `#1D4ED8` Split Feature Columns (**ZERO green progress bars**), 360° inspect.
 
-## 3. Visual Taste Rules — NO Boxed Designs & NO AI-Template UI Pills ("Anti-AI-Pill Rule")
-- **NO Boxed Photo Frames ("Tidak Suka Desain Kotak"):** NEVER put products inside rectangular photo frames or boxed card borders. Always use `mixBlendMode: "multiply"` on the outer transformed wrapper `div` + circular pure-white `AntiBleedShield` directly behind the product. Size portrait `3:4` studio PNG containers generously (`width: 920–960, height: 920–940` at `top: 224–268`) so the real product looks large and dominant using its own natural studio contact shadow (never add a disconnected fake shadow strip below the PNG).
-- **NO Generic AI-Template SaaS Pills / Sterile Widgets:**
-  - NEVER use generic rounded white SaaS chips (`borderRadius: 999`, thin border, soft shadow, `✓` circle icons) for callouts, specs, or price tags.
-  - NEVER add fake top story progress bars (Style 3), generic green benchmark/progress bars (Style 5), `✕` icons + red diagonal slash overlays (Style 5), `"Stop scroll"` filler text (Style 4), or stretched/weird display fonts like `Syne`.
-  - Use authentic pro motion design elements: editorial ink redaction + gold hairlines, curved SVG pointers, brushed highlighter marker strokes + hand-drawn SVG arrows/underlines, sharp tilted kinetic tape, and Cobalt active-focus architectural split columns.
-- **Tight High-Retention Pacing (`18–29s`) & Decoupled Cadence:**
-  - **Product Layer (Fast — every 1.8–2.6s):** Transition the product to a fresh HD studio angle, `detailZoom`, `panAcross`, or `pullOut` every **1.8–2.6s** using all 6–8 HD studio images.
-  - **Top Headline Layer (Calm — 3.5–5.0s):** DECOUPLE top headlines from rapid product cuts (max 1–2 headlines per scene, synced to VO clauses) so viewers read effortlessly.
-- **No Tiny Clutter Text, No Promo Spam, No Mid-Video Bottom Bars:**
-  - Never add micro-labels (`NO. 01`, SKU codes like `iMFG-SCC`), promo spam (`Diskon 60%`, `Mall ORI`, `Garansi`, `Flash Sale`, `Star+ Seller`), hard-sell marquees (`LANGSUNG CHECKOUT`), or any caption/HUD bar below the product in Scenes 1–3.
-- **100% Click-Curiosity Closing CTA ONLY (`↙` Bottom-Left Arrow, `~4.5–5.8s` Hold):**
-  - Focus **100%** on making viewers reflexively tap Shopee's bottom-left orange basket out of pure curiosity (ZERO hard-sell `Beli sekarang` / `Langsung checkout`).
-  - Rotate across the **6 Human Click-Curiosity Triggers**:
-    1. *Zero-Pressure Permission:* `↙ NGGAK HARUS BELI, INTIP AJA`
-    2. *Price-Shock Open Loop:* `↙ TEBAK HARGANYA? CEK DI BAWAH` (pair with editorial redacted `Rp ??.???`)
-    3. *Unseen-Variant Curiosity:* `↙ INTIP WARNA LAINNYA DI BAWAH`
-    4. *Real-Buyer Spy / Organic Peek:* `↙ INTIP PRODUKNYA DI BAWAH` / `↙ INTIP FOTO ASLI PEMBELI DI BAWAH`
-    5. *Personal Status Check:* `↙ CEK UKURANMU MASIH ADA?` / `↙ CEK WARNA INCARANMU DI BAWAH`
-    6. *Micro-Commitment Save:* `↙ SIMPAN DULU BIAR NGGAK HILANG`
+## 3. Creative Intelligence, Storytelling & Gate 0 QA
+- **Audience Brief First:** Identify target audience, everyday friction, motivations, purchase objections, desired outcome, and basket-click reason before writing any script (`references/07`).
+- **Truthfulness & Evidence Lock:** Ground **100%** of claims, specs, materials, variants, prices, and social proof in supplied product screenshots/facts. **NEVER** fabricate personal usage stories (*"aku udah pakai 6 bulan"*), fake comments/testimonials, fake scarcity/urgency, discounts, or unseen specs.
+- **15-Family Hook Intelligence (`references/06`):** Select hooks from product characteristics — NEVER repeat the same hook family consecutively or default to cliché openers (*"Jujur, nyesel baru tahu..."*, *"Sekilas kelihatan kayak..."*, *"Banyak banget yang nanya..."*, *"Stop scroll"*).
+- **7 Natural Indonesian Storytelling Structures (`references/07`):** Sound like a helpful, observant human — never a catalog, marketplace ad, or exaggerated influencer. Prioritize **practical benefits over raw specs**.
+- **True Creative Variation (`references/08`):** Changing colors/fonts/animations alone is NOT uniqueness. Multiple videos for the same product must differ on **≥ 5 of the 8 Creative Axes** (hook angle, narrative structure, USP slice, emotional tone, VO delivery, sequencing, demo method, CTA strategy).
+- **Mandatory Gate 0 Script QA (`references/08`):** Score every script across 10 categories (`/100`) BEFORE generating VO/TSX: **Total ≥ 80/100**, **Credibility ≥ 9/10** (hard gate), **every category ≥ 7/10**. Never predict numeric CTR%/CVR% without real performance data.
 
-## 4. Watch-to-End Human Psychology Copywriting & Expressive Indonesian VO
-- Write tight, natural conversational Bahasa Indonesia (**Open-Loop Hook → Sensory Micro-Proof + Forward Bridge → Identity Mirror + 1 Controlled Mystery → Zero-Pressure Click Payoff**) with expressive punctuation (`?`, `...`, `!`) — never stiff textbook spec reading.
-- **Primary VO:** ElevenLabs Voice **Mona** (`zjmMdjff4JG35O3EQJBV`, `eleven_multilingual_v2`, `stability: 0.28`, `similarity_boost: 0.78`, `style: 0.70`, `speed: 1.14`) via `scripts/generate-vo.mjs`.
-- **Free Neural Fallback VO (when ElevenLabs quota is low):** Python `edge-tts` (`id-ID-GadisNeural` with per-scene rate/pitch prosody + 30fps word timestamps + `-15 LUFS` loudnorm) via `scripts/generate-vo-edge.py`.
+## 4. Visual Taste Rules — NO Boxes & NO AI-Template SaaS Pills
+- **NO Boxed Photo Frames:** `mixBlendMode: "multiply"` on outer wrapper `div` + **feathered softbox spotlight `AntiBleedShield`** (over Full Sky-Blue Gradient), portrait `3:4` container `920–960 × 920–940`, natural studio shadow only (no disconnected fake ground strips).
+- **Anti-AI-Pill Rule:** NEVER use generic white bordered Tailwind/SaaS rounded pills (`borderRadius: 999`, thin border, `✓` circle icon), top story progress bars (Style 3), green progress bars or `✕`/red slash (Style 5), `"Stop scroll"` (Style 4), or stretched fonts like `Syne`. *(Style 1's solid typographic highlight tag `PopPill` is permitted.)*
+- **No Clutter, Promo Spam, or Mid-Video Bottom Bars:** Zero SKU codes, zero fake promo/warranty/sold-count spam, zero hard-sell marquees (`LANGSUNG CHECKOUT`), and keep below the product **100% clean in Scenes 1–3**.
 
-## 5. Technical & Delivery Standards
+## 5. Adaptive Pacing, Platform-Matched CTA & Expressive VO
+- **Adaptive Duration (`references/07`):** Match duration to complexity — **Tier A `14–18s`** (3–4 beats), **Tier B `19–26s`** (4 beats), **Tier C `26–35s`** (4–5 beats). Decoupled cadence: product cut every **`1.8–2.6s`**, headline held **`3.5–5.0s`**.
+- **10-Strategy Intelligent CTA Engine (`references/06`):** Match CTA to product, narrative, buyer stage & platform (ZERO hard-sell `Beli sekarang` / `Checkout`):
+  - **Shopee Video:** `keranjang bawah`, single-line orange CTA with bottom-left arrow (`↙`), held **`4.5–5.8s`**.
+  - **TikTok Shop:** `keranjang kuning`, calm non-spammy wording without clickbait price promises, held **`4.0–5.2s`**.
+- **Adaptive VO (`references/04`):** ElevenLabs **Mona** (`scripts/generate-vo.mjs`) primary + Edge-TTS **`id-ID-GadisNeural`** (`scripts/generate-vo-edge.py`) free neural fallback, tuned to the concept's delivery profile.
+
+## 6. Technical & Delivery Standards
 - Format: **9:16 Native Vertical ONLY (`1080×1920`, `30 fps`)**.
-- **Shopee Video `20:9` Safe Zone:** Keep all critical text, callouts, product focus, and CTA strictly inside **`x = 135..915` (`width: 780px`)** and **`y = 228..1118`**.
-- **Broadcast BT.709 Color Lock & Loudness:** `remotion.config.ts` (`png` + `bt709`) + `scripts/render-bt709.mjs` using relative `"out/_raw_bt709.mp4"` (safe for Windows paths with spaces!) + FFmpeg `yuv420p` (`tv` + `bt709` + `h264_metadata` VUI) + `-af "volume=3.0dB,alimiter=limit=0.92"` (`~-14.5 dB` mean volume, never clips). Render at default `Concurrency 1x`.
-- Package slim portable RenderKit ZIP (only active referenced assets inside `public/`) and upload/update to Google Drive folder **`Affiliate Not Render`** when requested.
+- **Unified Safe Zone:** Keep all critical text, callouts, product focus, and CTA inside **`x = 135..915` (`width: 780px`)** and **`y = 218..1118`** *(subtle decorative marks allowed `>= 200`)*.
+- **Broadcast BT.709 & Loudness Lock:** `remotion.config.ts` (`png` + `bt709`) + `scripts/render-bt709.mjs` (`out/_raw_bt709.mp4`, `Concurrency 1x`, FFmpeg `yuv420p` `tv` + VUI + `+3dB` limiter → `~-14.5 dB` mean volume).
+- Portable RenderKit ZIP (`scripts/package-renderkit.mjs`) & upload to Google Drive **`Affiliate Not Render`** when requested.
 
-## 6. Style 1 — 10 Bright Blue Palette Tracker
+## 7. Style 1 — 10 Bright Blue Palette Tracker
 1. Sky Blue `#87CEEB` · 2. Baby Blue `#89CFF0` · 3. Powder Blue `#B0D9F5` · 4. Cornflower Blue `#6495ED` · 5. Light Azure `#74C7F8` · 6. Pastel Blue `#A7C7E7` · 7. Ice Blue `#B8E3F5` · 8. Soft Blue `#9CCBEB` · 9. Cerulean `#4FAEDB` · 10. Periwinkle Blue `#A5BDF5` (cycle continuously 1→10).

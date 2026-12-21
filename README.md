@@ -1,6 +1,6 @@
-# `my-affiliate-skill` — Shopee & TikTok Affiliate 5-Style Video Production Skill + Permanent Rules
+# `my-affiliate-skill` — Shopee & TikTok Affiliate Creative Intelligence & 5-Style Video Production System
 
-Portable Agent Skill + Permanent Ruleset for producing high-converting **9:16 vertical Shopee Video & TikTok Affiliate product ads (`1080×1920 @ 30fps`)** in Remotion — featuring **5 permanent anti-duplicate studio styles (`Style 1–5`)**, **Muse Single-Shot HD (`1 image = 1 full uncropped #FFFFFF angle`, 6–8 prompts)** for ultra-sharp 1:1 product fidelity, **Anti-AI-Pill pro motion craft**, **Watch-to-End Human Psychology Bahasa Indonesia copywriting**, **Expressive VO (ElevenLabs Mona + Edge-TTS fallback)**, **Shopee `20:9` safe-zone alignment**, and **Broadcast BT.709 + loudness-locked delivery**.
+Portable Agent Skill + Permanent Ruleset for turning raw product screenshots into **persuasive, credible, high-retention 9:16 vertical Shopee Video & TikTok Affiliate ads (`1080×1920 @ 30fps`)** in Remotion — combining a **Creative Intelligence & Conversion Optimization Layer** (Audience Brief, 15-Family Hook Intelligence, 7 natural Indonesian storytelling structures, adaptive `14–35s` pacing, 10-Strategy platform-matched CTA Engine, 8-Axis Creative Variation, and mandatory **Gate 0 Script QA**) with **5 permanent anti-duplicate studio styles (`Style 1–5`)**, **Muse Single-Shot HD (`1 image = 1 full uncropped #FFFFFF angle`)**, **Anti-AI-Pill motion craft**, **Adaptive VO (ElevenLabs Mona + Edge-TTS fallback)**, and **Broadcast BT.709 + loudness-locked delivery**.
 
 ---
 
@@ -10,31 +10,33 @@ Portable Agent Skill + Permanent Ruleset for producing high-converting **9:16 ve
 my-affiliate-skill/
 ├── README.md
 ├── rules/
-│   └── affiliate-video-preferences.md                  # Permanent always-on rules (Antigravity / Cursor / Claude Code)
+│   └── affiliate-video-preferences.md                    # Permanent always-on rules (Antigravity / Cursor / Claude Code)
 └── skills/
     └── my-affiliate-skill/
-        ├── SKILL.md                                    # Master 5-phase production router & 5-Style operating manual
+        ├── SKILL.md                                      # Master 5-phase production router (incl. 3A–3D Creative Intelligence)
         ├── references/
-        │   ├── 01-rules-and-preferences.md             # Hard MUST/NEVER rules, Anti-AI-Pill rules, Shopee 20:9 safe zone, 10 Blue Palette
-        │   ├── 02-photo-prompt-guide.md                # PRIMARY Muse Single-Shot HD (6-8 individual 3:4 prompts) + optional 2x2 grid fallback
-        │   ├── 03-remotion-editing-architecture.md     # 5 Permanent Studio Style architectures, multiply stage, AntiBleedShield, decoupled pacing
-        │   ├── 04-copywriting-voiceover-audio.md       # Watch-to-end human psychology copywriting, Mona ElevenLabs + Edge-TTS fallback, SFX/BGM
-        │   ├── 05-rendering-bt709-and-delivery.md      # Visual QC gates, Windows-safe BT.709 + loudness render, RenderKit ZIP & Drive upload
-        │   └── 06-hook-library-and-layout-variants.md  # 34 Hooks + 5-Style Anti-Duplicate Matrix + 6-Trigger Click-Curiosity CTA Engine
+        │   ├── 01-rules-and-preferences.md               # SSOT: Hard MUST/NEVER rules, Truthfulness Lock, Safe Zone, 10 Blue Palette
+        │   ├── 02-photo-prompt-guide.md                  # PRIMARY Muse Single-Shot HD (6-8 individual 3:4 prompts) + 2x2 grid fallback
+        │   ├── 03-remotion-editing-architecture.md       # 5 Permanent Studio Styles, multiply stage, adaptive 3–5 beat mapping
+        │   ├── 04-copywriting-voiceover-audio.md         # Indonesian copy hygiene, adaptive VO delivery profiles, BGM/SFX, captions
+        │   ├── 05-rendering-bt709-and-delivery.md        # Gate 0–4 pipeline: Script QA, Visual QC, BT.709 render, RenderKit ZIP
+        │   ├── 06-hook-library-and-layout-variants.md    # 15-Family Hook Intelligence + 10-Strategy CTA Engine (Shopee vs TikTok)
+        │   ├── 07-audience-storytelling-and-pacing.md    # 6-Point Audience Brief + 7 Narrative Structures + Adaptive Pacing (14–35s)
+        │   └── 08-creative-variation-and-script-qa.md    # 8-Axis Creative Variation Engine + Mandatory Gate 0 Script QA (/100)
         ├── scripts/
-        │   ├── prep-single-shots.mjs                   # PRIMARY Muse Single-Shot HD pure-#FFFFFF white-floor processor (no slicing/downscaling)
-        │   ├── slice-2x2-grid.mjs                      # Optional fallback: slices 2x2 grids (gutter trim + pure-#FFFFFF cleanup)
-        │   ├── generate-vo.mjs                         # Primary VO: ElevenLabs Mona /with-timestamps + 30fps word Transcript.ts
-        │   ├── generate-vo-edge.py                     # Free neural fallback VO: Edge-TTS Indonesian (id-ID-GadisNeural) + 30fps word Transcript.ts
-        │   ├── render-bt709.mjs                        # Windows-safe BT.709 color-lock + broadcast loudness (+3dB limiter) MP4 renderer
-        │   └── package-renderkit.mjs                   # Audits staticFile() refs & packages slim portable RenderKit ZIP
+        │   ├── prep-single-shots.mjs                     # PRIMARY Muse Single-Shot HD pure-#FFFFFF white-floor processor
+        │   ├── slice-2x2-grid.mjs                        # Optional fallback: slices 2x2 grids (gutter trim + pure-#FFFFFF cleanup)
+        │   ├── generate-vo.mjs                           # Primary VO: ElevenLabs Mona /with-timestamps + 30fps word Transcript.ts
+        │   ├── generate-vo-edge.py                       # Free neural fallback VO: Edge-TTS Indonesian (frame-accurate WordBoundary sync)
+        │   ├── render-bt709.mjs                          # Windows-safe BT.709 color-lock + broadcast loudness (+3dB limiter) MP4 renderer
+        │   └── package-renderkit.mjs                     # Audits literal + `${SLUG}` staticFile() refs & packages RenderKit ZIP
         └── templates/
-            ├── AffiliateAdTemplate.tsx                 # Backwards-compatible Style 1 entry
-            ├── Style1BrightBlueTemplate.tsx            # Style 1 — Bright Blue Dynamic Studio (10-Blue cycling palette)
-            ├── Style2EditorialMinimalistTemplate.tsx   # Style 2 — Editorial Minimalist (Warm Stone, Serif, Curved SVG Callouts, Ink Rp ??.???)
-            ├── Style3PovOrganicStoryTemplate.tsx       # Style 3 — POV Organik / Viral Story (Sage Cream, Highlighter Tape + Hand-Drawn Arrows)
-            ├── Style4KineticPopTemplate.tsx            # Style 4 — Kinetic Pop Flash (Coral/Mint SVG Waves, Bricolage Grotesque, Direct 3 Alasan)
-            └── Style5UpgradeCheckTemplate.tsx          # Style 5 — Upgrade Check / Compare (Pearl Slate, Blur-Lift Reveal, Cobalt Split Focus)
+            ├── AffiliateAdTemplate.tsx                   # Backwards-compatible Style 1 entry (UTF-8 clean)
+            ├── Style1BrightBlueTemplate.tsx              # Style 1 — Bright Sky Studio (10-Blue cycling Sky-Blue gradient)
+            ├── Style2EditorialMinimalistTemplate.tsx     # Style 2 — Editorial Sky & Gold (Horizon/Ice Sky, Serif, Gold Hairline, Ink Rp ??.???)
+            ├── Style3PovOrganicStoryTemplate.tsx         # Style 3 — POV Organik Breeze Sky (Breeze/Aqua Sky, Deep Teal, Marker Tape)
+            ├── Style4KineticPopTemplate.tsx              # Style 4 — Kinetic Pop Sky & Coral (Clear Sky + Coral/Mint Waves, Bricolage Grotesque)
+            └── Style5UpgradeCheckTemplate.tsx            # Style 5 — Upgrade Check Cobalt Sky (Glacier/Arctic Sky, Blur-Lift, Cobalt Split Focus)
 ```
 
 ---
@@ -71,21 +73,19 @@ cp /tmp/my-affiliate-skill/rules/affiliate-video-preferences.md .cursor/rules/af
 
 ---
 
-## Key Production Standards Baked In
+## Key Capabilities & Standards
 
-1. **Muse Single-Shot HD Primary Workflow (`1 image = 1 full uncropped HD angle`, 6–8 prompts):**
-   - Generates **1 full uncropped product angle per `3:4` HD image** on pure solid white `#FFFFFF` (20% margin on all 4 sides, strict 1:1 fidelity to real Shopee photos, zero text/stickers/props) — yielding 4× sharper detail than 2×2 grids!
-   - Shot 1 acts as the Clean Hero Anchor to feed into Muse as reference for Shots 2–8; cleaned with `scripts/prep-single-shots.mjs`.
-2. **5 Permanent Anti-Duplicate Studio Styles (Zero Boxes, Zero AI-Template Pills):**
-   - **Style 1:** Bright Blue Dynamic Studio (`Anton`, `KineticMarquee`, `StudioHalo`, `SlashWipe`).
-   - **Style 2:** Editorial Minimalist (Warm Stone, `Instrument Serif`, Curved SVG Callout Pointers, Jet-Black Ink Redacted `Rp ??.???`).
-   - **Style 3:** POV Organik Story (Sage Cream, NO progress bar, flat comment reply, Mobile Gallery Swipe, brushed highlighter tape + hand-drawn doodle arrows).
-   - **Style 4:** Kinetic Pop Flash (Organic Coral/Mint SVG waves, `Bricolage Grotesque 800`, Direct `3 ALASAN` hook, Whip-Pan cuts, hopping variant underline).
-   - **Style 5:** Upgrade Check / Compare (Cool Pearl Slate, silky Blur-Lift reveal with ZERO `✕`/red slash, Active-Focus Cobalt `#2563EB` Split Feature Columns, 360° inspect).
-3. **100% Click-Curiosity Psychology Engine:**
-   - Watch-to-End Bahasa Indonesia scripts + 6 behavioral Click-Curiosity triggers + early-entry single-line orange CTA with bottom-left diagonal arrow (`↙`) aimed directly at Shopee Video's bottom-left basket (ZERO hard-sell or promo spam).
-4. **Broadcast BT.709 Color & Loudness Lock:**
-   - Strictly `1080×1920 @ 30fps`, Shopee `20:9` Safe Zone (`x=135..915`, `y=228..1118`), `png` + `bt709` + FFmpeg `yuv420p` VUI + `+3dB` limiter (`~-14.5 dB` mean volume).
+1. **Creative Intelligence & Conversion Layer (`06`, `07`, `08`):**
+   - **6-Point Audience Brief** + responsible buyer psychology (zero fake scarcity, testimonials, or personal test claims).
+   - **15-Family Hook Intelligence** with product-driven selection matrix + cliché blacklist.
+   - **7 Natural Indonesian Storytelling Structures** + benefit-first explanation rules.
+   - **Adaptive Pacing Tiers:** Tier A `14–18s`, Tier B `19–26s`, Tier C `26–35s` (3–5 beats synced to `Transcript.ts`).
+   - **10-Strategy Intelligent CTA Engine** differentiated for **Shopee Video (`keranjang bawah`)** vs **TikTok Shop (`keranjang kuning`)**.
+   - **8-Axis Creative Variation Engine** (requires ≥ 5/8 distinct axes for multi-video concepts on the same product).
+   - **Mandatory Gate 0 Script QA:** 10-category `/100` rubric (`Total ≥ 80`, `Credibility ≥ 9`, `Floor ≥ 7`) before VO or Remotion editing.
+2. **Muse Single-Shot HD Studio Workflow (`02`):** 6–8 individual `3:4` pure-`#FFFFFF` uncropped HD angles using Shot 1 as master anchor.
+3. **5 Permanent Full Sky-Blue Gradient Studio Styles (`03`):** Muse photos stay pure `#FFFFFF`; Remotion renders 5 harmonious Sky-Blue gradients with `mixBlendMode: "multiply"` + feathered softbox spotlight `AntiBleedShield`, Anti-AI-Pill craft, and unified safe zone (`x=135..915`, `y=218..1118`).
+4. **Broadcast BT.709 Color & Loudness Lock (`05`):** `1080×1920 @ 30fps`, `yuv420p` (`tv` + VUI), `+3dB` limiter (`~-14.5 dB` mean volume), and RenderKit ZIP packaging.
 
 ---
 
