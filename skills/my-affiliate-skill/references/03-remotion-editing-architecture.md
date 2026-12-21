@@ -6,10 +6,10 @@ This manual documents the **5 permanent, user-approved Remotion studio styles (`
 
 ## 1. Universal Architectural Invariants (NEVER Break Across All 5 Styles!)
 
-1. **Full Sky-Blue Gradient Stage (NO Boxed Photo Frames, NO White Circle):**
-   - Every style (`Style 1..5`) uses a **harmonious Full Sky-Blue Gradient (`0%..100%`)** — never a wide flat white center stripe and **never a white circular `AntiBleedShield` spotlight** — while keeping **Muse Single-Shot HD photos generated on pure `#FFFFFF`**.
-2. **Transparent RGBA Cutout PNGs + Crisp Studio `drop-shadow` (NO `mixBlendMode: "multiply"`):**
-   - Convert pure-`#FFFFFF` Muse renders into **true transparent RGBA cutout PNGs** via `scripts/prep-single-shots.mjs`, render them directly over the Sky-Blue canvas without `mixBlendMode: "multiply"`, and apply a soft sky-matched CSS `drop-shadow` (`filter: "drop-shadow(0 24px 26px rgba(12, 74, 110, 0.22))"`). This keeps cream/white product edges 100% crisp and solid opaque with ZERO blue edge fade and ZERO white circle.
+1. **Full Sky-Blue Gradient Stage Harmonized to `#87CEEB` (NO Boxed Frames, NO White Circle):**
+   - Every style (`Style 1..5`) centers cleanly around **Sky Blue `#87CEEB` – `#98D9F4`** so **Muse Single-Shot HD photos generated on solid `#87CEEB`** melt right into the canvas with **zero white spotlight circle** and **zero rectangular box seam**.
+2. **Outer-12% Cosine Edge Feathering (NO `mixBlendMode: "multiply"`, NO CSS `drop-shadow`):**
+   - Process Sky-Blue `#87CEEB` Muse renders through `scripts/prep-single-shots.mjs` (default `sky-feather` mode applies a smooth cosine alpha fade strictly across the outer 12% margin inside the empty 20% border, keeping the inner 76%×76% product + natural studio contact shadow at `alpha = 255`). Render directly as `<Img>` without `mixBlendMode: "multiply"` and without CSS `filter: "drop-shadow(...)"` so the feathered border never creates a rectangle shadow.
 3. **Generous Portrait `3:4` Studio Container Scale + Natural Studio Shadow Only:**
    - Portrait `3:4` Muse HD PNGs (`~1080×1446`) carry clean 20% white studio margin around the product. Size the product wrapper generously (`width: 920..960`, `height: 920..940`, `top: 224..268`, `objectFit: "contain"`) so the real product looks bold and commanding on mobile screens, relying on the photorealistic contact shadow already inside the studio PNG (**NEVER** draw a disconnected fake gray oval/strip underneath!).
 4. **Strict Anti-AI-Pill Taste Rule:**
@@ -27,13 +27,13 @@ This manual documents the **5 permanent, user-approved Remotion studio styles (`
 ## 2. Architecture Breakdown of the 5 Permanent Studio Styles
 
 ### Style 1 — Bright Sky Studio (`Style1BrightBlueTemplate.tsx` / `AffiliateAdTemplate.tsx`)
-- **Backdrop:** 10-Blue cycling Full Sky-Blue gradient (`#5BB8F0` → `#87CEEB` → `#CFEBFB` → `#87CEEB` → `#5BB8F0`).
+- **Backdrop:** 10-Blue cycling Full Sky-Blue gradient (`#5BB8F0` → `#87CEEB` → `#93D4F2` → `#87CEEB` → `#5BB8F0`).
 - **Typography:** `'Anton'` display headlines + `'Plus Jakarta Sans'` body.
 - **Signature Elements:** Dual opposing `KineticMarquee` (`146px`, low alpha `0.08`, curiosity-safe copy only — NEVER `"LANGSUNG CHECKOUT"`), rotating thin dual-ring `StudioHalo`, rapid 4-angle `0.0–0.8s` opening beat-flash, diagonal `SlashWipe` transitions, Curiosity Open-Loop OR Pain-Slash opener.
 - **Best For:** Hero launches, everyday gadgets, footwear, bags, broad Shopee audience.
 
 ### Style 2 — Editorial Sky & Gold (`Style2EditorialMinimalistTemplate.tsx`)
-- **Backdrop:** Horizon/Powder/Ice Sky-Blue gradient (`#76BBE8` → `#B2DCF7` → `#DFF1FD` → `#B2DCF7` → `#9CD0F2`) + whisper-thin top metallic gold hairline (`#C6932A`).
+- **Backdrop:** Horizon/Sky-Blue gradient (`#6BB7E8` → `#87CEEB` → `#96D6F4` → `#87CEEB` → `#74BCE8`) + whisper-thin top metallic gold hairline (`#C6932A`).
 - **Typography:** `'Plus Jakarta Sans' 700–900` paired with italic **`'Instrument Serif'`** accents.
 - **Signature Elements:**
   - **Animated Curved SVG Callout Pointers (`CurvedCallout`):** Fine architectural ink Bezier curve + pulsing gold pinpoint ring landing dead-center on key product features + clean gold-underlined uppercase label (NO boxes or pills!).
@@ -43,7 +43,7 @@ This manual documents the **5 permanent, user-approved Remotion studio styles (`
 - **Best For:** Cookware, minimalist gadgets, aesthetic homeware, "Kelihatan Mahal" price-shock hooks.
 
 ### Style 3 — POV Organik Breeze Sky (`Style3PovOrganicStoryTemplate.tsx`)
-- **Backdrop:** Breeze/Aqua Sky-Blue gradient (`#78C5EE` → `#B3E2F7` → `#DCF3FC` → `#B3E2F7` → `#9AD5F3`) with Deep Teal (`#0F3D3E` / `#0F766E`) + Warm Butter (`#FDE68A`) & Mint (`#A7F3D0`) markers. **ZERO top story progress bar!**
+- **Backdrop:** Breeze/Aqua Sky-Blue gradient (`#6FC0EB` → `#87CEEB` → `#98D9F4` → `#87CEEB` → `#76C3EC`) with Deep Teal (`#0F3D3E` / `#0F766E`) + Warm Butter (`#FDE68A`) & Mint (`#A7F3D0`) markers. **ZERO top story progress bar!**
 - **Typography:** `'Outfit' 600–900` paired with expressive handwriting **`'Caveat' 700`**.
 - **Signature Elements:**
   - **Authentic Flat Comment-Reply Sticker Opener:** Clean flat creator sticker (`borderRadius: "20px 20px 20px 6px"`, `"Balas pertanyaan"`, soft shadow) — feels native to Shopee Video / TikTok.
@@ -53,7 +53,7 @@ This manual documents the **5 permanent, user-approved Remotion studio styles (`
 - **Best For:** Honest creator spill videos, kitchen/daily essentials, apparel, peer-trust products.
 
 ### Style 4 — Kinetic Pop Pure Sky-Blue Waves (`Style4KineticPopTemplate.tsx`)
-- **Backdrop:** Pure monochromatic Sky-Blue gradient (`#7BC8F6` → `#A8DCFA` → `#CBEAFF`) framed top & bottom by gently undulating dual-layer curved SVG waves in **matching Sky-Blue shades (`#3EA3E8` / `#5BB8F0` / `#87CEFA`)** — **ZERO clashing mint or peach waves!** (`PopWaveCanvas`).
+- **Backdrop:** Pure monochromatic Sky-Blue gradient (`#6ABFF0` → `#87CEEB` → `#96D6F4`) framed top & bottom by gently undulating dual-layer curved SVG waves in **matching Sky-Blue shades (`#3EA3E8` / `#5BB8F0` / `#78C7F5`)** — **ZERO clashing mint or peach waves!** (`PopWaveCanvas`).
 - **Typography:** **`'Bricolage Grotesque' 800`** (attractive, modern, proportional display face — NEVER stretched `Syne`!) + `'Plus Jakarta Sans' 700–900`.
 - **Signature Elements:**
   - **Direct Listicle Hook (ZERO `"Stop scroll"` filler!):** Lightning 3-angle `whipFlash` (`0.0–0.6s`) opening directly into **`3 ALASAN [PRODUK] INI`** + tilted Coral `KineticTape` (`BIKIN LUPA YANG LAMA!`).
@@ -63,7 +63,7 @@ This manual documents the **5 permanent, user-approved Remotion studio styles (`
 - **Best For:** Fast-paced 3-reason breakdowns, impulse products, multi-size/multi-color items.
 
 ### Style 5 — Upgrade Check Cobalt Sky (`Style5UpgradeCheckTemplate.tsx`)
-- **Backdrop:** Glacier/Arctic Sky-Blue gradient (`#68AEE6` → `#A1CFF5` → `#D5EBFB` → `#A1CFF5` → `#8EC3EE`) with subtle architectural `+` registration marks at the top safe-zone corners.
+- **Backdrop:** Glacier/Sky-Blue gradient (`#63AEE6` → `#87CEEB` → `#94D4F2` → `#87CEEB` → `#70B7E8`) with subtle architectural `+` registration marks at the top safe-zone corners.
 - **Typography:** **`'Space Grotesk' 600–700`** + **`'Plus Jakarta Sans' 600–900`** with crisp Deep Cobalt Blue (`#1D4ED8`) accent.
 - **Signature Elements:**
   - **Silky Blur-Lift Before→After Reveal (ZERO `✕` icon & ZERO red diagonal slash!):** Opening pain headline smoothly lifts upward and dissolves with a soft blur (`blur(0 -> 8px)`), revealing crisp Cobalt **`WAKTUNYA UPGRADE`** + bold product headline + expanding Cobalt underline bar as the hero `upgradePop` springs in.

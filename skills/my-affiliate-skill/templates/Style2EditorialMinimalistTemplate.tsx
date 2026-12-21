@@ -3,8 +3,8 @@
  * STYLE 2 — EDITORIAL MINIMALIST ("Apple / Luxury Gallery Clean")
  *
  * Permanent User-Approved Design Signature:
- *  - Horizon/Powder/Ice Sky-Blue Gradient (#76BBE8 -> #B2DCF7 -> #DFF1FD -> #9CD0F2) + Champagne Gold (#C6932A)
- *  - ZERO boxed frames, ZERO white spotlight circle (transparent RGBA cutout PNGs + soft studio drop-shadow)
+ *  - Horizon/Sky-Blue Gradient (#6BB7E8 -> #87CEEB -> #96D6F4 -> #74BCE8) + Champagne Gold (#C6932A)
+ *  - ZERO boxed frames, ZERO white spotlight circle (Sky-Blue #87CEEB Muse HD photos + outer-12% edge feathering)
  *  - ZERO generic AI/SaaS rounded pills (uses Editorial Typography + Curved SVG Callouts + Jet-Black Ink Redacted Price)
  *  - Typography: Plus Jakarta Sans 700-900 + Instrument Serif Italic
  *  - Signature Transitions: Jet-Black + Metallic Gold EditorialShutter wipe
@@ -40,10 +40,10 @@ const S4_START = 576;
 const S4_DUR = Math.max(180, TOTAL_FRAMES - S4_START);
 
 const C = {
-  skyTop: "#76BBE8",
-  skyMid: "#B2DCF7",
-  skyCenter: "#DFF1FD",
-  skyBottom: "#9CD0F2",
+  skyTop: "#6BB7E8",
+  skyMid: "#87CEEB",
+  skyCenter: "#96D6F4",
+  skyBottom: "#74BCE8",
   white: "#FFFFFF",
   ink: "#111111",
   inkSoft: "#334155",
@@ -181,7 +181,6 @@ const EditorialProduct: React.FC<{
           height: "100%",
           objectFit: "contain",
           display: "block",
-          filter: "drop-shadow(0 24px 26px rgba(15, 45, 75, 0.22))",
         }}
       />
     </div>

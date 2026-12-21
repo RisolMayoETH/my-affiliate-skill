@@ -3,9 +3,9 @@
  * STYLE 3 — POV ORGANIK / VIRAL STORY (v2 — ZERO Progress Bar, ZERO AI-Template Pills!)
  *
  * Permanent User-Approved Design Signature:
- *  - Breeze/Aqua Sky-Blue Gradient (#78C5EE -> #B3E2F7 -> #DCF3FC -> #9AD5F3) + Deep Teal + Warm Butter Marker
+ *  - Breeze/Aqua Sky-Blue Gradient (#6FC0EB -> #87CEEB -> #98D9F4 -> #76C3EC) + Deep Teal + Warm Butter Marker
  *  - ZERO top story progress bar (clean airy top safe zone!)
- *  - ZERO boxed frames, ZERO white spotlight circle (transparent RGBA cutout PNGs + soft studio drop-shadow)
+ *  - ZERO boxed frames, ZERO white spotlight circle (Sky-Blue #87CEEB Muse HD photos + outer-12% edge feathering)
  *  - ZERO generic SaaS/AI rounded pills or ✓ circle badges!
  *  - Signature Creator Mechanics:
  *      1. Flat authentic follower question reply sticker opener
@@ -41,10 +41,10 @@ const S4_START = 624;
 const S4_DUR = Math.max(180, TOTAL_FRAMES - S4_START);
 
 const C = {
-  skyTop: "#78C5EE",
-  skyMid: "#B3E2F7",
-  skyCenter: "#DCF3FC",
-  skyBottom: "#9AD5F3",
+  skyTop: "#6FC0EB",
+  skyMid: "#87CEEB",
+  skyCenter: "#98D9F4",
+  skyBottom: "#76C3EC",
   white: "#FFFFFF",
   forest: "#0F3D3E",
   sageAccent: "#0F766E",
@@ -162,7 +162,6 @@ const SwipeProduct: React.FC<{
               height: "100%",
               objectFit: "contain",
               display: "block",
-              filter: "drop-shadow(0 22px 24px rgba(15, 61, 62, 0.20))",
             }}
           />
         </div>
@@ -186,7 +185,6 @@ const SwipeProduct: React.FC<{
             height: "100%",
             objectFit: "contain",
             display: "block",
-            filter: "drop-shadow(0 22px 24px rgba(15, 61, 62, 0.20))",
           }}
         />
       </div>

@@ -3,7 +3,7 @@
  * slice-2x2-grid.mjs
  * Slices a 2x2 studio product photography grid (3:4) into 4 clean HD PNGs:
  *  - Automatically trims 2.2% inner gutter on all 4 sides (removes divider hairlines)
- *  - Smoothly lifts near-white studio edges (>= 96.5%) to pure #FFFFFF for seamless mixBlendMode: "multiply"
+ *  - Preserves exact Sky-Blue (#87CEEB) studio color fidelity (no white-floor curves wash)
  *  - Outputs 01.png..04.png (or startIndex..startIndex+3)
  *
  * Usage:
@@ -64,9 +64,9 @@ panels.forEach((p, idx) => {
   const num = String(startIndex + idx).padStart(2, "0");
   const outPath = path.join(outputDir, `${num}-panel-${p.name}.png`);
 
-  // Crop quadrant with safe gutter inset + gentle highlight lift to pure #FFFFFF + ensure >= 1000px HD width
+  // Crop quadrant with safe gutter inset + preserve exact Sky-Blue (#87CEEB) fidelity + ensure >= 1080px HD width
   const scaleFilter = cropW < 1000 ? ",scale=1080:-2:flags=lanczos" : "";
-  const vf = `crop=${cropW}:${cropH}:${p.x}:${p.y},curves=all='0/0 0.85/0.85 0.965/1 1/1'${scaleFilter}`;
+  const vf = `crop=${cropW}:${cropH}:${p.x}:${p.y}${scaleFilter}`;
 
   execFileSync("ffmpeg", [
     "-y", "-v", "error",

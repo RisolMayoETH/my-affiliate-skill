@@ -3,30 +3,33 @@
  * prep-single-shots.mjs
  * Primary Muse Single-Shot HD processor (`1 image = 1 full uncropped HD product angle`).
  *
- * Outputs TRUE Transparent RGBA Cutout PNGs so products sit directly on Full Sky-Blue
- * gradient backgrounds with ZERO white spotlight circle, ZERO `multiply` blue edge fade,
- * and ZERO white halo fringe:
- *   1) If Python `rembg` + `pillow` are installed -> uses AI cutout with alpha matting
- *      (best quality for pure-white products on white backgrounds).
- *   2) Otherwise -> runs a zero-dependency built-in Node + FFmpeg studio white-floor cutout:
- *      - 4-edge BFS flood-fill removing connected studio-white background (`alpha = 0`)
- *      - Enclosed pure-white hole removal (`min >= 250`, `sat <= 4`, cluster `>= 24px`)
- *      - 2-pass boundary feather & white-matte de-fringe (preserves cream/off-white products 100% opaque!)
+ * Default Mode (`sky-feather`) — Designed for Sky-Blue (`#87CEEB`) Muse studio photos:
+ *   - Keeps native HD resolution (gently Lanczos-upscales only if width < 1080px).
+ *   - Applies a smooth cosine alpha feather strictly on the outer 12% margin of all 4 sides
+ *     (leaving the inner 76% x 76% product + natural studio contact shadow at 100% alpha = 255).
+ *   - Eliminates any visible rectangular seam when composited onto any of the 5 Sky-Blue
+ *     Remotion gradients — ZERO white circle, ZERO color cast shift, ZERO fake CSS drop-shadow!
+ *
+ * Optional Fallback Flags:
+ *   --cutout  : Convert legacy pure-#FFFFFF studio shots into transparent RGBA cutouts
+ *               (uses Python `rembg` if installed, else built-in 4-edge BFS flood-fill + de-fringe).
+ *   --raw     : Convert to PNG (and upscale if < 1080px) without alpha modification.
  *
  * Usage:
- *   node scripts/prep-single-shots.mjs "<inputDir>" "<outputStudioDir>" [startIndex=1] [--no-cutout]
+ *   node scripts/prep-single-shots.mjs "<inputDir>" "<outputStudioDir>" [startIndex=1] [--cutout | --raw]
  */
 import { execFileSync, spawnSync } from "child_process";
 import fs from "fs";
 import path from "path";
 
 const rawArgs = process.argv.slice(2);
-const noCutout = rawArgs.includes("--no-cutout");
+const useCutoutFlag = rawArgs.includes("--cutout");
+const useRawFlag = rawArgs.includes("--raw");
 const positional = rawArgs.filter((a) => !a.startsWith("--"));
 const [inputDirArg, outputDirArg, startIdxArg = "1"] = positional;
 
 if (!inputDirArg || !outputDirArg) {
-  console.error('Usage: node scripts/prep-single-shots.mjs "<inputDir>" "<outputStudioDir>" [startIndex=1] [--no-cutout]');
+  console.error('Usage: node scripts/prep-single-shots.mjs "<inputDir>" "<outputStudioDir>" [startIndex=1] [--cutout | --raw]');
   process.exit(1);
 }
 
@@ -52,7 +55,6 @@ if (files.length === 0) {
 fs.mkdirSync(outputDir, { recursive: true });
 
 function hasRembg() {
-  if (noCutout) return false;
   const check = spawnSync("python", ["-c", "import rembg, PIL"], { stdio: "ignore" });
   return check.status === 0;
 }
@@ -67,43 +69,85 @@ function probeDims(srcPath) {
   return { w, h, dims };
 }
 
-function upscaleFilter(w) {
-  return w && w < 1080 ? "scale=1080:-2:flags=lanczos" : "";
-}
-
-function removeWhiteBgBuiltIn(srcPath, outPath, origW) {
-  const vf = upscaleFilter(origW);
+function decodeRgba(srcPath, origW, origH) {
+  const needsScale = origW && origW < 1080;
   const decodeArgs = ["-v", "error", "-i", srcPath];
-  if (vf) decodeArgs.push("-vf", vf);
+  let targetW = origW;
+  let targetH = origH;
+  if (needsScale) {
+    decodeArgs.push("-vf", "scale=1080:-2:flags=lanczos");
+    targetW = 1080;
+    targetH = Math.round((origH * 1080) / origW / 2) * 2;
+  }
   decodeArgs.push("-f", "rawvideo", "-pix_fmt", "rgba", "-");
 
-  // Compute target dimensions cleanly via ffprobe (or post-scale)
-  let targetW = origW;
-  let targetH = 0;
-  if (vf) {
-    // Let ffmpeg scale to a temp buffer size we know exactly
-    const probeH = probeDims(srcPath).h;
-    targetW = 1080;
-    targetH = Math.round((probeH * 1080) / origW / 2) * 2;
-  } else {
-    targetH = probeDims(srcPath).h;
-  }
-
   const rawBuf = execFileSync("ffmpeg", decodeArgs, { maxBuffer: 128 * 1024 * 1024 });
-  const expected = targetW * targetH * 4;
-  if (rawBuf.length !== expected) {
-    // Re-compute height from exact buffer length if rounding differed by 2px
+  if (rawBuf.length !== targetW * targetH * 4) {
     targetH = Math.floor(rawBuf.length / (targetW * 4));
   }
+  const rgba = Buffer.from(rawBuf.subarray(0, targetW * targetH * 4));
+  return { rgba, w: targetW, h: targetH };
+}
 
-  const total = targetW * targetH;
-  const rgba = Buffer.from(rawBuf.subarray(0, total * 4));
+function encodeRgbaPng(rgba, w, h, outPath) {
+  execFileSync(
+    "ffmpeg",
+    ["-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", `${w}x${h}`, "-i", "-", "-frames:v", "1", outPath],
+    { input: rgba, maxBuffer: 128 * 1024 * 1024 }
+  );
+}
+
+// Default: outer 12% 4-side cosine alpha feather inside the 20% empty sky-blue margin
+function applySkyEdgeFeather(srcPath, outPath, origW, origH) {
+  const { rgba, w, h } = decodeRgba(srcPath, origW, origH);
+  const marginX = Math.max(1, Math.round(w * 0.12));
+  const marginY = Math.max(1, Math.round(h * 0.12));
+
+  const fxLut = new Float32Array(w);
+  for (let x = 0; x < w; x++) {
+    if (x < marginX) {
+      fxLut[x] = 0.5 - 0.5 * Math.cos((Math.PI * x) / marginX);
+    } else if (x >= w - marginX) {
+      fxLut[x] = 0.5 - 0.5 * Math.cos((Math.PI * (w - 1 - x)) / marginX);
+    } else {
+      fxLut[x] = 1.0;
+    }
+  }
+
+  for (let y = 0; y < h; y++) {
+    let fy = 1.0;
+    if (y < marginY) {
+      fy = 0.5 - 0.5 * Math.cos((Math.PI * y) / marginY);
+    } else if (y >= h - marginY) {
+      fy = 0.5 - 0.5 * Math.cos((Math.PI * (h - 1 - y)) / marginY);
+    }
+    const rowOff = y * w * 4;
+    if (fy === 1.0) {
+      for (let x = 0; x < marginX; x++) {
+        rgba[rowOff + x * 4 + 3] = Math.round(rgba[rowOff + x * 4 + 3] * fxLut[x]);
+      }
+      for (let x = w - marginX; x < w; x++) {
+        rgba[rowOff + x * 4 + 3] = Math.round(rgba[rowOff + x * 4 + 3] * fxLut[x]);
+      }
+    } else {
+      for (let x = 0; x < w; x++) {
+        rgba[rowOff + x * 4 + 3] = Math.round(rgba[rowOff + x * 4 + 3] * fxLut[x] * fy);
+      }
+    }
+  }
+
+  encodeRgbaPng(rgba, w, h, outPath);
+}
+
+// Optional --cutout fallback: built-in BFS white-floor cutout + 2-pass de-fringe
+function removeWhiteBgBuiltIn(srcPath, outPath, origW, origH) {
+  const { rgba, w, h } = decodeRgba(srcPath, origW, origH);
+  const total = w * h;
   const bg = new Uint8Array(total);
   const queue = new Int32Array(total);
   let head = 0;
   let tail = 0;
 
-  // Threshold tuned so studio white (#ECECEC..#FFFFFF neutral) clears while cream/beige products stay solid opaque
   const isBorderWhite = (idx) => {
     const o = idx * 4;
     const r = rgba[o];
@@ -115,7 +159,6 @@ function removeWhiteBgBuiltIn(srcPath, outPath, origW) {
     const mx = Math.max(r, g, b);
     return mn >= 236 && mx - mn <= 16;
   };
-
   const pushIfWhite = (idx) => {
     if (!bg[idx] && isBorderWhite(idx)) {
       bg[idx] = 1;
@@ -123,38 +166,31 @@ function removeWhiteBgBuiltIn(srcPath, outPath, origW) {
     }
   };
 
-  // Seed 4-edge BFS flood-fill
-  for (let x = 0; x < targetW; x++) {
+  for (let x = 0; x < w; x++) {
     pushIfWhite(x);
-    pushIfWhite((targetH - 1) * targetW + x);
+    pushIfWhite((h - 1) * w + x);
   }
-  for (let y = 1; y < targetH - 1; y++) {
-    pushIfWhite(y * targetW);
-    pushIfWhite(y * targetW + targetW - 1);
+  for (let y = 1; y < h - 1; y++) {
+    pushIfWhite(y * w);
+    pushIfWhite(y * w + w - 1);
   }
-
   while (head < tail) {
     const cur = queue[head++];
-    const x = cur % targetW;
-    const y = (cur - x) / targetW;
+    const x = cur % w;
+    const y = (cur - x) / w;
     if (x > 0) pushIfWhite(cur - 1);
-    if (x < targetW - 1) pushIfWhite(cur + 1);
-    if (y > 0) pushIfWhite(cur - targetW);
-    if (y < targetH - 1) pushIfWhite(cur + targetW);
+    if (x < w - 1) pushIfWhite(cur + 1);
+    if (y > 0) pushIfWhite(cur - w);
+    if (y < h - 1) pushIfWhite(cur + w);
   }
 
-  // Clear enclosed interior pure-white studio holes (handles, strap loops) only if cluster >= 24px
   const visited = new Uint8Array(total);
   const isPureHoleWhite = (idx) => {
     const o = idx * 4;
-    const r = rgba[o];
-    const g = rgba[o + 1];
-    const b = rgba[o + 2];
-    const mn = Math.min(r, g, b);
-    const mx = Math.max(r, g, b);
+    const mn = Math.min(rgba[o], rgba[o + 1], rgba[o + 2]);
+    const mx = Math.max(rgba[o], rgba[o + 1], rgba[o + 2]);
     return mn >= 250 && mx - mn <= 4;
   };
-
   const cluster = [];
   for (let i = 0; i < total; i++) {
     if (bg[i] || visited[i] || !isPureHoleWhite(i)) continue;
@@ -164,13 +200,13 @@ function removeWhiteBgBuiltIn(srcPath, outPath, origW) {
     cluster.push(i);
     while (qh < cluster.length) {
       const cur = cluster[qh++];
-      const x = cur % targetW;
-      const y = (cur - x) / targetW;
+      const x = cur % w;
+      const y = (cur - x) / w;
       const neighbors = [];
       if (x > 0) neighbors.push(cur - 1);
-      if (x < targetW - 1) neighbors.push(cur + 1);
-      if (y > 0) neighbors.push(cur - targetW);
-      if (y < targetH - 1) neighbors.push(cur + targetW);
+      if (x < w - 1) neighbors.push(cur + 1);
+      if (y > 0) neighbors.push(cur - w);
+      if (y < h - 1) neighbors.push(cur + w);
       for (const nb of neighbors) {
         if (!bg[nb] && !visited[nb] && isPureHoleWhite(nb)) {
           visited[nb] = 1;
@@ -183,43 +219,34 @@ function removeWhiteBgBuiltIn(srcPath, outPath, origW) {
     }
   }
 
-  // Apply transparent alpha to marked background
   for (let i = 0; i < total; i++) {
     if (bg[i]) rgba[i * 4 + 3] = 0;
   }
 
-  // 2-pass boundary feather & white-matte de-fringe (eliminates white halo & blue edge wash)
   const clampByte = (v) => (v < 0 ? 0 : v > 255 ? 255 : Math.round(v));
   for (let pass = 0; pass < 2; pass++) {
     const nextAlpha = new Uint8Array(total);
     for (let i = 0; i < total; i++) nextAlpha[i] = rgba[i * 4 + 3];
-
-    for (let y = 1; y < targetH - 1; y++) {
-      for (let x = 1; x < targetW - 1; x++) {
-        const idx = y * targetW + x;
+    for (let y = 1; y < h - 1; y++) {
+      for (let x = 1; x < w - 1; x++) {
+        const idx = y * w + x;
         const o = idx * 4;
         const curA = rgba[o + 3];
         if (curA === 0) continue;
-
         const adjBg =
           rgba[(idx - 1) * 4 + 3] < 40 ||
           rgba[(idx + 1) * 4 + 3] < 40 ||
-          rgba[(idx - targetW) * 4 + 3] < 40 ||
-          rgba[(idx + targetW) * 4 + 3] < 40;
+          rgba[(idx - w) * 4 + 3] < 40 ||
+          rgba[(idx + w) * 4 + 3] < 40;
         if (!adjBg) continue;
-
         const r = rgba[o];
         const g = rgba[o + 1];
         const b = rgba[o + 2];
-        const mn = Math.min(r, g, b);
-        const mx = Math.max(r, g, b);
-        const sat = mx - mn;
-        if (mn >= 210 && sat <= 18) {
+        if (Math.min(r, g, b) >= 210 && Math.max(r, g, b) - Math.min(r, g, b) <= 18) {
           const lum = 0.299 * r + 0.587 * g + 0.114 * b;
           const a = Math.max(0, Math.min(1, (248 - lum) / 42));
-          if (a < 0.08) {
-            nextAlpha[idx] = 0;
-          } else {
+          if (a < 0.08) nextAlpha[idx] = 0;
+          else {
             rgba[o] = clampByte((r - (1 - a) * 255) / a);
             rgba[o + 1] = clampByte((g - (1 - a) * 255) / a);
             rgba[o + 2] = clampByte((b - (1 - a) * 255) / a);
@@ -231,11 +258,7 @@ function removeWhiteBgBuiltIn(srcPath, outPath, origW) {
     for (let i = 0; i < total; i++) rgba[i * 4 + 3] = nextAlpha[i];
   }
 
-  execFileSync(
-    "ffmpeg",
-    ["-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", `${targetW}x${targetH}`, "-i", "-", "-frames:v", "1", outPath],
-    { input: rgba, maxBuffer: 128 * 1024 * 1024 }
-  );
+  encodeRgbaPng(rgba, w, h, outPath);
 }
 
 function removeWhiteBgRembg(srcPath, outPath, origW) {
@@ -254,12 +277,14 @@ function removeWhiteBgRembg(srcPath, outPath, origW) {
   execFileSync("python", ["-c", py, srcPath, outPath, origW && origW < 1080 ? "1080" : "0"]);
 }
 
-const useRembg = hasRembg();
-const modeLabel = noCutout
-  ? "pure-#FFFFFF white-floor (--no-cutout)"
-  : useRembg
-    ? "AI Transparent Cutout (rembg + alpha matting)"
-    : "Built-in Transparent Cutout (BFS white-floor + de-fringe)";
+const useRembg = useCutoutFlag && hasRembg();
+const modeLabel = useRawFlag
+  ? "raw PNG (--raw)"
+  : useCutoutFlag
+    ? useRembg
+      ? "Legacy white-bg AI cutout (--cutout / rembg)"
+      : "Legacy white-bg built-in cutout (--cutout / BFS)"
+    : "Sky-Blue Seamless Edge Feather (outer 12% cosine alpha)";
 
 console.log(`Preparing ${files.length} Muse Single-Shot HD image(s) -> ${outputDir}`);
 console.log(`Mode: ${modeLabel}`);
@@ -275,21 +300,20 @@ files.forEach((file, i) => {
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-+|-+$/g, "") || "angle";
   const outPath = path.join(outputDir, `${idxNum}-${cleanStem}.png`);
-  const { w, dims } = probeDims(srcPath);
+  const { w, h, dims } = probeDims(srcPath);
 
-  if (noCutout) {
-    const filters = ["curves=all='0/0 0.85/0.85 0.965/1 1/1'"];
-    if (w && w < 1080) filters.push("scale=1080:-2:flags=lanczos");
-    execFileSync("ffmpeg", ["-y", "-v", "error", "-i", srcPath, "-vf", filters.join(","), "-frames:v", "1", outPath]);
-  } else if (useRembg) {
-    removeWhiteBgRembg(srcPath, outPath, w);
+  if (useRawFlag) {
+    const args = ["-y", "-v", "error", "-i", srcPath];
+    if (w && w < 1080) args.push("-vf", "scale=1080:-2:flags=lanczos");
+    args.push("-frames:v", "1", outPath);
+    execFileSync("ffmpeg", args);
+  } else if (useCutoutFlag) {
+    if (useRembg) removeWhiteBgRembg(srcPath, outPath, w);
+    else removeWhiteBgBuiltIn(srcPath, outPath, w, h);
   } else {
-    removeWhiteBgBuiltIn(srcPath, outPath, w);
+    applySkyEdgeFeather(srcPath, outPath, w, h);
   }
   console.log(`  [${idxNum}] ${file} (${dims}) -> ${path.basename(outPath)}`);
 });
 
-if (!noCutout && !useRembg) {
-  console.log('Tip: Install optional AI cutout (\'pip install "rembg[cpu]" pillow\') for pure-white-on-white products.');
-}
 console.log(`DONE! ${files.length} HD studio PNGs ready.`);

@@ -3,10 +3,10 @@
  * STYLE 4 — KINETIC POP FLASH (v2 — Direct "3 ALASAN" Hook + Bricolage Grotesque 800!)
  *
  * Permanent User-Approved Design Signature:
- *  - Pure Monochromatic Sky-Blue Gradient (#7BC8F6 -> #A8DCFA -> #CBEAFF) + Sky-Blue animated SVG waves (#3EA3E8 / #5BB8F0)
+ *  - Pure Monochromatic Sky-Blue Gradient (#6ABFF0 -> #87CEEB -> #96D6F4) + Sky-Blue animated SVG waves (#3EA3E8 / #5BB8F0 / #78C7F5)
  *  - ZERO "stop scroll" filler — opens straight into "3 ALASAN [PRODUK] INI / BIKIN LUPA YANG LAMA!"
  *  - Attractive proportional display typography: Bricolage Grotesque 800 + Plus Jakarta Sans 700-900
- *  - ZERO boxed frames, ZERO white spotlight circle (transparent RGBA cutout PNGs + soft studio drop-shadow)
+ *  - ZERO boxed frames, ZERO white spotlight circle (Sky-Blue #87CEEB Muse HD photos + outer-12% edge feathering)
  *  - ZERO AI-template SaaS pills (sharp tilted KineticTape blocks + animated hopping variant underline)
  *  - Whip-Pan high-energy cuts synced to VO
  *  - 100% Shopee Video 20:9 Safe Zone (x=135..915, y=228..1118), ZERO mid-video bottom bars in Scenes 1-3
@@ -38,12 +38,12 @@ const S4_START = 554;
 const S4_DUR = Math.max(180, TOTAL_FRAMES - S4_START);
 
 const C = {
-  skyTop: "#7BC8F6",
-  skyMid: "#A8DCFA",
-  skyCenter: "#CBEAFF",
+  skyTop: "#6ABFF0",
+  skyMid: "#87CEEB",
+  skyCenter: "#96D6F4",
   waveDeep: "#3EA3E8",
   waveMid: "#5BB8F0",
-  waveLight: "#87CEFA",
+  waveLight: "#78C7F5",
   white: "#FFFFFF",
   ink: "#0F172A",
   muted: "#334155",
@@ -175,7 +175,6 @@ const PopProduct: React.FC<{
           height: "100%",
           objectFit: "contain",
           display: "block",
-          filter: "drop-shadow(0 24px 26px rgba(12, 74, 110, 0.22))",
         }}
       />
     </div>

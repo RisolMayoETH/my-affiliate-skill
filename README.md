@@ -1,6 +1,6 @@
 # `my-affiliate-skill` — Shopee & TikTok Affiliate Creative Intelligence & 5-Style Video Production System
 
-Portable Agent Skill + Permanent Ruleset for turning raw product screenshots into **persuasive, credible, high-retention 9:16 vertical Shopee Video & TikTok Affiliate ads (`1080×1920 @ 30fps`)** in Remotion — combining a **Creative Intelligence & Conversion Optimization Layer** (Audience Brief, 15-Family Hook Intelligence, 7 natural Indonesian storytelling structures, adaptive `14–35s` pacing, 10-Strategy platform-matched CTA Engine, 8-Axis Creative Variation, and mandatory **Gate 0 Script QA**) with **5 permanent anti-duplicate studio styles (`Style 1–5`)**, **Muse Single-Shot HD (`1 image = 1 full uncropped #FFFFFF angle`)**, **Anti-AI-Pill motion craft**, **Adaptive VO (ElevenLabs Mona + Edge-TTS fallback)**, and **Broadcast BT.709 + loudness-locked delivery**.
+Portable Agent Skill + Permanent Ruleset for turning raw product screenshots into **persuasive, credible, high-retention 9:16 vertical Shopee Video & TikTok Affiliate ads (`1080×1920 @ 30fps`)** in Remotion — combining a **Creative Intelligence & Conversion Optimization Layer** (Audience Brief, 15-Family Hook Intelligence, 7 natural Indonesian storytelling structures, adaptive `14–35s` pacing, 10-Strategy platform-matched CTA Engine, 8-Axis Creative Variation, and mandatory **Gate 0 Script QA**) with **5 permanent `#87CEEB`-harmonized Sky-Blue studio styles (`Style 1–5`)**, **Muse Single-Shot HD (`1 image = 1 full uncropped #87CEEB Sky-Blue angle`)**, **Anti-AI-Pill motion craft**, **Adaptive VO (ElevenLabs Mona + Edge-TTS fallback)**, and **Broadcast BT.709 + loudness-locked delivery**.
 
 ---
 
@@ -24,8 +24,8 @@ my-affiliate-skill/
         │   ├── 07-audience-storytelling-and-pacing.md    # 6-Point Audience Brief + 7 Narrative Structures + Adaptive Pacing (14–35s)
         │   └── 08-creative-variation-and-script-qa.md    # 8-Axis Creative Variation Engine + Mandatory Gate 0 Script QA (/100)
         ├── scripts/
-        │   ├── prep-single-shots.mjs                     # PRIMARY Muse HD -> Transparent RGBA Cutout PNG processor (rembg or built-in BFS + de-fringe)
-        │   ├── slice-2x2-grid.mjs                        # Optional fallback: slices 2x2 grids (gutter trim + pure-#FFFFFF cleanup)
+        │   ├── prep-single-shots.mjs                     # PRIMARY Muse Sky-Blue HD outer-12% edge-feather processor (optional --cutout / --raw)
+        │   ├── slice-2x2-grid.mjs                        # Optional fallback: slices 2x2 grids (gutter trim, preserves #87CEEB fidelity)
         │   ├── generate-vo.mjs                           # Primary VO: ElevenLabs Mona /with-timestamps + 30fps word Transcript.ts
         │   ├── generate-vo-edge.py                       # Free neural fallback VO: Edge-TTS Indonesian (frame-accurate WordBoundary sync)
         │   ├── render-bt709.mjs                          # Windows-safe BT.709 color-lock + broadcast loudness (+3dB limiter) MP4 renderer
@@ -83,8 +83,8 @@ cp /tmp/my-affiliate-skill/rules/affiliate-video-preferences.md .cursor/rules/af
    - **10-Strategy Intelligent CTA Engine** differentiated for **Shopee Video (`keranjang bawah`)** vs **TikTok Shop (`keranjang kuning`)**.
    - **8-Axis Creative Variation Engine** (requires ≥ 5/8 distinct axes for multi-video concepts on the same product).
    - **Mandatory Gate 0 Script QA:** 10-category `/100` rubric (`Total ≥ 80`, `Credibility ≥ 9`, `Floor ≥ 7`) before VO or Remotion editing.
-2. **Muse Single-Shot HD Studio Workflow (`02`):** 6–8 individual `3:4` pure-`#FFFFFF` uncropped HD angles using Shot 1 as master anchor.
-3. **5 Permanent Full Sky-Blue Gradient Studio Styles (`03`):** Muse photos stay pure `#FFFFFF`; `scripts/prep-single-shots.mjs` converts them to transparent RGBA cutout PNGs rendered directly over 5 harmonious Sky-Blue gradients with crisp `drop-shadow` (zero white spotlight circle, zero blue edge fade, Style 4 monochromatic Sky-Blue waves), Anti-AI-Pill craft, and unified safe zone (`x=135..915`, `y=218..1118`).
+2. **Muse Single-Shot HD Studio Workflow (`02`):** 6–8 individual `3:4` seamless Sky-Blue (`#87CEEB`) uncropped HD angles using Shot 1 as master anchor (color-neutral lighting on products, zero blue tint).
+3. **5 Permanent `#87CEEB`-Harmonized Sky-Blue Studio Styles (`03`):** `scripts/prep-single-shots.mjs` applies an automatic outer-12% cosine alpha feather inside the empty 20% border so photos melt seamlessly into all 5 Sky-Blue gradients (zero white spotlight circle, zero box seam, Style 4 monochromatic Sky-Blue waves), Anti-AI-Pill craft, and unified safe zone (`x=135..915`, `y=218..1118`).
 4. **Broadcast BT.709 Color & Loudness Lock (`05`):** `1080×1920 @ 30fps`, `yuv420p` (`tv` + VUI), `+3dB` limiter (`~-14.5 dB` mean volume), and RenderKit ZIP packaging.
 
 ---

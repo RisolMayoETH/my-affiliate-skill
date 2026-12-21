@@ -5,11 +5,11 @@ description: >-
   conversion optimization system in Remotion featuring 5 permanent anti-duplicate studio styles (Style 1 Bright
   Blue Dynamic, Style 2 Editorial Minimalist, Style 3 POV Organik Story, Style 4 Kinetic Pop Flash, Style 5
   Upgrade Check): analyzes raw product screenshots, engineers Muse Single-Shot HD (1 image = 1 full uncropped
-  #FFFFFF angle, 6-8 prompts) for 1:1 fidelity, preps studio PNGs, applies Audience Intelligence (6-point brief),
+  #87CEEB Sky-Blue angle, 6-8 prompts) for 1:1 fidelity, preps outer-12% feathered studio PNGs, applies Audience Intelligence (6-point brief),
   15-Family Hook Intelligence, 7 natural Indonesian storytelling structures, adaptive pacing tiers (14-35s),
   10-Strategy platform-matched CTA engine (Shopee vs TikTok), 8-axis Creative Variation Engine, and mandatory
   Gate 0 Script QA (10-category rubric) before expressive VO (ElevenLabs Mona + Edge-TTS fallback), builds
-  seamless no-box Remotion compositions (Full Sky-Blue gradients + transparent RGBA cutout PNGs + safe zone + BT.709
+  seamless no-box Remotion compositions (Full Sky-Blue gradients + feathered #87CEEB studio PNGs + safe zone + BT.709
   color & loudness lock), verifies keyframes visually, and renders MP4 or packages portable RenderKit ZIPs.
   Use whenever the user uploads product screenshots, asks for Muse/Gemini product photo prompts, asks to create,
   audit, or revise Shopee/TikTok affiliate product scripts or videos across Styles 1-5, or wants RenderKit ZIPs.
@@ -17,7 +17,7 @@ description: >-
 
 # My Affiliate Skill (`my-affiliate-skill`)
 
-Creative Intelligence, Conversion Optimization, and End-to-End Production System for **9:16 vertical Shopee Video & TikTok Affiliate ads (`1080×1920 @ 30fps`)** built with **Muse Single-Shot HD** pure-white studio photography, **5 permanent studio visual styles** (zero boxed frames, zero AI-template SaaS pills), evidence-safe Indonesian storytelling, mandatory **Gate 0 Script QA**, expressive adaptive VO, and broadcast BT.709 color + loudness-locked delivery.
+Creative Intelligence, Conversion Optimization, and End-to-End Production System for **9:16 vertical Shopee Video & TikTok Affiliate ads (`1080×1920 @ 30fps`)** built with **Muse Single-Shot HD** Sky-Blue (`#87CEEB`) studio photography, **5 permanent studio visual styles** (zero boxed frames, zero white spotlight circle, zero AI-template SaaS pills), evidence-safe Indonesian storytelling, mandatory **Gate 0 Script QA**, expressive adaptive VO, and broadcast BT.709 color + loudness-locked delivery.
 
 ---
 
@@ -40,15 +40,15 @@ Before executing each phase, read the corresponding reference manual inside this
 
 ## 5 Permanent Studio Styles Roster (`templates/`)
 
-All 5 user-approved visual styles use **Full Sky-Blue Gradients + transparent RGBA cutout PNGs (`prep-single-shots.mjs`) with crisp `drop-shadow`** (ZERO white spotlight circle, ZERO `multiply` blue edge fade), **Anti-AI-Pill taste**, and **Shopee `20:9` Safe Zone (`x=135..915`, `y=218..1118`)**:
+All 5 user-approved visual styles use **`#87CEEB`-harmonized Full Sky-Blue Gradients + outer-12% feathered Sky-Blue Muse HD PNGs (`prep-single-shots.mjs`)** with real studio contact shadow (ZERO white spotlight circle, ZERO `multiply` blue edge fade, ZERO fake CSS box shadows), **Anti-AI-Pill taste**, and **Shopee `20:9` Safe Zone (`x=135..915`, `y=218..1118`)**:
 
 | Style | Template File | Backdrop & Typography | Signature Motion Craft |
 |---|---|---|---|
-| **Style 1 — Bright Sky Studio** | [Style1BrightBlueTemplate.tsx](./templates/Style1BrightBlueTemplate.tsx) (`AffiliateAdTemplate.tsx`) | Full Cerulean/Sky Blue gradient (`#5BB8F0 → #87CEEB → #CFEBFB`) · `Anton + Plus Jakarta Sans` | Opposing `KineticMarquee`, rotating `StudioHalo`, diagonal `SlashWipe`, 4-angle flash hook |
-| **Style 2 — Editorial Sky & Gold** | [Style2EditorialMinimalistTemplate.tsx](./templates/Style2EditorialMinimalistTemplate.tsx) | Full Horizon/Powder/Ice Sky gradient (`#76BBE8 → #DFF1FD → #9CD0F2`) · `Plus Jakarta Sans + Instrument Serif` | Curved SVG Callout Pointers, Jet-Black + Gold `EditorialShutter`, Redacted Ink `Rp ??.???` |
-| **Style 3 — POV Organik Breeze Sky** | [Style3PovOrganicStoryTemplate.tsx](./templates/Style3PovOrganicStoryTemplate.tsx) | Full Breeze/Aqua Sky gradient (`#78C5EE → #DCF3FC → #9AD5F3`) · `Outfit + Caveat` | NO top progress bar, truthful question sticker, Mobile Gallery Swipe, brushed marker tape + hand-drawn SVG arrows |
-| **Style 4 — Kinetic Pop Sky Waves** | [Style4KineticPopTemplate.tsx](./templates/Style4KineticPopTemplate.tsx) | Pure Sky-Blue gradient (`#7BC8F6 → #CBEAFF`) + matching Sky-Blue waves (`#3EA3E8 / #5BB8F0`) · `Bricolage Grotesque 800` | Direct listicle/discovery hook (NO `"Stop scroll"`), tilted `KineticTape`, Whip-Pan cuts, hopping variant underline |
-| **Style 5 — Upgrade Check Cobalt Sky** | [Style5UpgradeCheckTemplate.tsx](./templates/Style5UpgradeCheckTemplate.tsx) | Full Glacier/Arctic Sky gradient (`#68AEE6 → #D5EBFB → #8EC3EE`) · `Space Grotesk + Plus Jakarta Sans` | Blur-Lift Before→After Reveal (NO `✕`/red slash), Active-Focus Cobalt `#1D4ED8` Split Columns, 360° inspect |
+| **Style 1 — Bright Sky Studio** | [Style1BrightBlueTemplate.tsx](./templates/Style1BrightBlueTemplate.tsx) (`AffiliateAdTemplate.tsx`) | Full Cerulean/Sky Blue gradient (`#5BB8F0 → #87CEEB → #93D4F2`) · `Anton + Plus Jakarta Sans` | Opposing `KineticMarquee`, rotating `StudioHalo`, diagonal `SlashWipe`, 4-angle flash hook |
+| **Style 2 — Editorial Sky & Gold** | [Style2EditorialMinimalistTemplate.tsx](./templates/Style2EditorialMinimalistTemplate.tsx) | Full Horizon/Sky gradient (`#6BB7E8 → #87CEEB → #96D6F4`) · `Plus Jakarta Sans + Instrument Serif` | Curved SVG Callout Pointers, Jet-Black + Gold `EditorialShutter`, Redacted Ink `Rp ??.???` |
+| **Style 3 — POV Organik Breeze Sky** | [Style3PovOrganicStoryTemplate.tsx](./templates/Style3PovOrganicStoryTemplate.tsx) | Full Breeze/Aqua Sky gradient (`#6FC0EB → #87CEEB → #98D9F4`) · `Outfit + Caveat` | NO top progress bar, truthful question sticker, Mobile Gallery Swipe, brushed marker tape + hand-drawn SVG arrows |
+| **Style 4 — Kinetic Pop Sky Waves** | [Style4KineticPopTemplate.tsx](./templates/Style4KineticPopTemplate.tsx) | Pure Sky-Blue gradient (`#6ABFF0 → #87CEEB → #96D6F4`) + matching Sky-Blue waves (`#3EA3E8 / #5BB8F0`) · `Bricolage Grotesque 800` | Direct listicle/discovery hook (NO `"Stop scroll"`), tilted `KineticTape`, Whip-Pan cuts, hopping variant underline |
+| **Style 5 — Upgrade Check Cobalt Sky** | [Style5UpgradeCheckTemplate.tsx](./templates/Style5UpgradeCheckTemplate.tsx) | Full Glacier/Sky gradient (`#63AEE6 → #87CEEB → #94D4F2`) · `Space Grotesk + Plus Jakarta Sans` | Blur-Lift Before→After Reveal (NO `✕`/red slash), Active-Focus Cobalt `#1D4ED8` Split Columns, 360° inspect |
 
 ---
 
@@ -57,7 +57,7 @@ All 5 user-approved visual styles use **Full Sky-Blue Gradients + transparent RG
 ### Phase 1 — Product Screenshot Intake & Muse Single-Shot HD Prompts (PRIMARY)
 Follow [references/02-photo-prompt-guide.md](./references/02-photo-prompt-guide.md):
 1. Inspect every supplied screenshot firsthand; inventory **only factual, visible product details** (zero invented specs or unseen variants).
-2. Deliver **6–8 Muse Single-Shot HD prompts (`1 image = 1 full uncropped 3:4 angle`)** on pure `#FFFFFF` with **20% margin on all 4 sides**, using Shot 1 (Clean Hero Anchor) as reference for Shots 2–8. *(Only use 2×2 grids when explicitly asked.)*
+2. Deliver **6–8 Muse Single-Shot HD prompts (`1 image = 1 full uncropped 3:4 angle`)** on seamless solid Sky Blue (`#87CEEB`) with **20% empty sky-blue margin on all 4 sides**, color-neutral front softbox lighting (zero blue tint on products), using Shot 1 (Clean Hero Anchor) as reference for Shots 2–8. *(Only use 2×2 grids when explicitly asked.)*
 3. Stop and wait for the generated studio images unless asked to continue directly.
 
 ### Phase 2 — Studio Image Cleanup (`prep-single-shots.mjs` Primary / `slice-2x2-grid.mjs` Fallback)
@@ -96,7 +96,7 @@ Read [04-copywriting-voiceover-audio.md](./references/04-copywriting-voiceover-a
 Follow [references/03-remotion-editing-architecture.md](./references/03-remotion-editing-architecture.md):
 - Canvas: `1080×1920 @ 30fps`; safe zone **`x=135..915`, `y=218..1118`**.
 - Drive `<Sequence>` durations from imported `SCENES`/`TOTAL_FRAMES` for adaptive 3-, 4-, or 5-beat scripts.
-- Render **transparent RGBA cutout PNGs** directly over the Full Sky-Blue Gradient with soft `drop-shadow` (NO white spotlight circle, NO `mixBlendMode: "multiply"` blue edge fade) + clean empty bottom stage in Scenes 1–3 + Anti-AI-Pill hygiene.
+- Render **outer-12% feathered Sky-Blue (`#87CEEB`) Muse HD PNGs** directly over the `#87CEEB`-harmonized Full Sky-Blue Gradient using the real Muse contact shadow (NO white spotlight circle, NO `mixBlendMode: "multiply"`, NO CSS rectangular `drop-shadow`) + clean empty bottom stage in Scenes 1–3 + Anti-AI-Pill hygiene.
 - Decoupled cadence (`1.8–2.6s` product cuts under `3.5–5.0s` headlines) and platform-matched closing CTA.
 
 ### Phase 5 — Visual QC, BT.709 + Loudness Render & Delivery

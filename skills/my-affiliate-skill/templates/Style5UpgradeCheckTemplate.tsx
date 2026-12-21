@@ -3,9 +3,9 @@
  * STYLE 5 — UPGRADE CHECK / COMPARE (v2 — ZERO X icon, ZERO red slash, ZERO green progress bars!)
  *
  * Permanent User-Approved Design Signature:
- *  - Glacier/Arctic Sky-Blue Gradient (#68AEE6 -> #A1CFF5 -> #D5EBFB -> #8EC3EE) + Cobalt #1D4ED8
+ *  - Glacier/Sky-Blue Gradient (#63AEE6 -> #87CEEB -> #94D4F2 -> #70B7E8) + Cobalt #1D4ED8
  *  - Typography: Space Grotesk + Plus Jakarta Sans
- *  - ZERO boxed frames, ZERO white spotlight circle (transparent RGBA cutout PNGs + soft studio drop-shadow)
+ *  - ZERO boxed frames, ZERO white spotlight circle (Sky-Blue #87CEEB Muse HD photos + outer-12% edge feathering)
  *  - ZERO X marks, ZERO red strikethrough slashes, ZERO boring green progress bars, ZERO AI-template pills!
  *  - Signature Architectural Mechanics:
  *      1. Silky Blur-Lift Before->After Reveal (pain headline lifts & blurs up -> Cobalt `WAKTUNYA UPGRADE`)
@@ -41,10 +41,10 @@ const S4_START = 630;
 const S4_DUR = Math.max(180, TOTAL_FRAMES - S4_START);
 
 const C = {
-  skyTop: "#68AEE6",
-  skyMid: "#A1CFF5",
-  skyCenter: "#D5EBFB",
-  skyBottom: "#8EC3EE",
+  skyTop: "#63AEE6",
+  skyMid: "#87CEEB",
+  skyCenter: "#94D4F2",
+  skyBottom: "#70B7E8",
   white: "#FFFFFF",
   ink: "#0F172A",
   steel: "#334155",
@@ -180,7 +180,6 @@ const LabProduct: React.FC<{
           height: "100%",
           objectFit: "contain",
           display: "block",
-          filter: "drop-shadow(0 24px 26px rgba(15, 45, 75, 0.22))",
         }}
       />
     </div>
