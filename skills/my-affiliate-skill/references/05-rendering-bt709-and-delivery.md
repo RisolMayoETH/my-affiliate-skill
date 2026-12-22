@@ -19,13 +19,16 @@ Never ship a video or RenderKit ZIP blind! Always run:
 1. **TypeScript Check:** `npx tsc --noEmit` → MUST exit `0`.
 2. **Extract 6–8 Verification Keyframes** using `npx remotion still` across all 4 scenes + every beat swap.
 3. **Inspect EVERY Single Keyframe** visually and verify:
-   - [ ] Adaptive transparent cutout PNGs (`prep-single-shots.mjs`) float directly on the Full Sky-Blue gradient — **verify on mid-transition frames (`swipeIn`, `whipRight`, `popTilt`) that ZERO rectangular blue box moves with the product, ZERO white spotlight circle appears, and ZERO blue halo/tint washes white/cream product edges**.
-   - [ ] Product fills the center stage cleanly (portrait `3:4` container sized generously at `920–960 × 920–940` for strong mobile impact) with ZERO clipped edges.
+   - [ ] Green-chroma-key transparent cutout PNGs (`python3 scripts/chroma-key-green-shadow.py <input-dir> <output-dir>`) sit directly on the **solid light-blue `#92E0FD` backdrop (seamless in every scene, no gradient)** with **no template `drop-shadow`** — **verify on mid-transition frames (`swipeIn`, `whipRight`, `popTilt`) that ZERO rectangular box moves with the product, ZERO white spotlight circle appears, and ZERO green fringe/halo/tint washes white/cream product edges**.
+   - [ ] **Zoom into the area under the product in EVERY shot/scene:** no black marks, black patches, or dark artifacts underneath; the preserved built-in shadow is soft, subtle, and natural (not excessive, product not floating, not doubled by any template shadow); edges clean and flawless; entire bottom surface clearly visible.
+   - [ ] Product fills the center stage cleanly (portrait `3:4` container sized generously at `920–960 × 920–940` for strong mobile impact; **+30% in Style 2–5, original size in Style 1**) with ZERO clipped edges, **never covering on-screen text**; annotation labels only in empty space, never over the product.
    - [ ] **Anti-AI-Pill Taste Audit:** ZERO generic Tailwind/SaaS rounded white pill chips with `✓` circles, ZERO top story progress bars (Style 3), ZERO green benchmark bars or `✕`/red slash overlays (Style 5), ZERO `"Stop scroll"` text (Style 4), and clean proportional display fonts (`Bricolage Grotesque`, `Plus Jakarta Sans`, `Instrument Serif`, `Outfit + Caveat`, `Space Grotesk`, `Anton`).
    - [ ] All headlines, callouts, pointers (landing dead-center on actual product features!), and Scene 4 CTA fit strictly inside **`x=135..915`, `y=218..1118`**, with **ZERO mid-video bottom bars in Scenes 1–3**.
    - [ ] Closing CTA enters early in Scene 4 (`~4.5–5.8s` hold), reads in 1 clean line with animated **bottom-left arrow (`↙`)**, and has ZERO hard-sell or promo/warranty/SKU spam.
 
 ---
+
+> **DEPRECATED — historical only, do NOT use for new production:** the old pipeline (Sky-Blue `#87CEEB` photo background, gradient video backdrop, template CSS `drop-shadow`, `scripts/prep-single-shots.mjs`) was replaced on 2026-12-22 by the green chroma-key + preserved-shadow pipeline described here.
 
 ## Gate 2 — Broadcast BT.709 Color Lock + Loudness Polish (`scripts/render-bt709.mjs`)
 

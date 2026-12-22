@@ -3,8 +3,10 @@
  * Reference Drop-In Seamless Studio Remotion Composition (9:16 Native Vertical, 1080x1920 @ 30fps)
  * Implements 100% of my-affiliate-skill permanent rules + 5 Click-Curiosity Video Upgrades:
  *  - Tight 18-24s high-retention arc (default 23.0s / 690f) so curiosity peaks right at Scene 4
- *  - Full Sky-Blue Studio Gradient (NO boxed frames, NO white spotlight circle)
- *  - Sky-Blue (#87CEEB) Muse HD photos converted to transparent RGBA cutouts via prep-single-shots.mjs + silhouette drop-shadow (ZERO moving blue box!)
+ *  - Solid light-blue background #92E0FD seamless (NO boxed frames, NO white spotlight circle)
+ *  - Product photos generated on solid green chroma-key background; ONLY the green is keyed out via
+ *    scripts/chroma-key-green-shadow.py so the product's own soft contact shadow is preserved as-is,
+ *    then composited on solid #92E0FD with NO template drop-shadow (shadow comes purely from the image)
  *  - Shopee Video 20:9 Safe Zone (x=135..915, y=228..1118) & ZERO mid-video bottom bars in Scenes 1-3
  *  - 2 Dynamic Opening Hook Modes: "curiosity-open-loop" OR "pain-slash" (after 0.0-0.8s 4-angle flash)
  *  - Decoupled Cadence: fast product cuts (1.8-2.4s) under calm readable headlines (3.5-4.8s)
@@ -31,18 +33,17 @@ import {
 // import { TOTAL_FRAMES } from "./<slug>Transcript";
 const TOTAL_FRAMES = 690; // 23.0s @ 30fps (18-24s high-retention Click-Curiosity target)
 
-// Pick the next color from the 10 Bright Blue Palette (references/01-rules-and-preferences.md)
+// Solid light-blue studio background (seamless in every scene); decorative blues stay very light on top of it
 const C = {
-  blue: "#5BB8F0",
-  blueMid: "#87CEEB",
-  blueCenter: "#93D4F2",
+  bg: "#92E0FD",
+  blue: "#B9EEFE", // SlashWipe accent only: very light blue tint, never a background gradient
   accent: "#0369A1",
   ink: "#0F172A",
   crimson: "#E11D48",
-  marqueeRgba: "rgba(3,105,161,0.10)",
-  haloOuter: "rgba(3,105,161,0.38)",
-  haloInner: "rgba(15,23,42,0.18)",
-  hlBg: "rgba(91,184,240,0.45)",
+  marqueeRgba: "rgba(3,105,161,0.08)",
+  haloOuter: "rgba(3,105,161,0.22)",
+  haloInner: "rgba(15,23,42,0.12)",
+  hlBg: "rgba(255,255,255,0.50)",
   orange: "#EE4D2D",
   orangeBright: "#FF6633",
 };
@@ -128,7 +129,7 @@ const FontLoader: React.FC = () => (
 const StageCanvas: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <AbsoluteFill
     style={{
-      background: `linear-gradient(180deg, ${C.blue} 0%, ${C.blueMid} 24%, ${C.blueCenter} 50%, ${C.blueMid} 76%, ${C.blue} 100%)`,
+      background: C.bg,
       overflow: "hidden",
     }}
   >
@@ -250,7 +251,6 @@ const DynamicProduct: React.FC<{
           height: "100%",
           objectFit: "contain",
           display: "block",
-          filter: "drop-shadow(0 22px 24px rgba(12, 74, 110, 0.22))",
         }}
       />
     </div>
@@ -614,7 +614,7 @@ const Scene4CuriosityCTA: React.FC = () => {
 };
 
 export const AffiliateAdTemplate: React.FC = () => (
-  <AbsoluteFill style={{ background: C.blueMid }}>
+  <AbsoluteFill style={{ background: C.bg }}>
     <FontLoader />
     <Sequence from={0} durationInFrames={174}><Scene1Hook /></Sequence>
     <Sequence from={174} durationInFrames={192}><Scene2Feature /></Sequence>

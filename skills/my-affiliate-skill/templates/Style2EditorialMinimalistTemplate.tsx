@@ -3,8 +3,11 @@
  * STYLE 2 — EDITORIAL MINIMALIST ("Apple / Luxury Gallery Clean")
  *
  * Permanent User-Approved Design Signature:
- *  - Horizon/Sky-Blue Gradient (#6BB7E8 -> #87CEEB -> #96D6F4 -> #74BCE8) + Champagne Gold (#C6932A)
- *  - ZERO boxed frames, ZERO white spotlight circle, ZERO moving blue box (adaptive transparent cutout PNGs + silhouette drop-shadow)
+ *  - Solid light-blue background #92E0FD seamless (NO boxed frames, NO white spotlight circle)
+ *  - Product photos generated on solid green chroma-key background; ONLY the green is keyed out via
+ *    scripts/chroma-key-green-shadow.py so the product's own soft contact shadow is preserved as-is,
+ *    then composited on solid #92E0FD with NO template drop-shadow (shadow comes purely from the image) + Champagne Gold (#C6932A)
+ *  - ZERO boxed frames, ZERO white spotlight circle, ZERO moving blue box
  *  - ZERO generic AI/SaaS rounded pills (uses Editorial Typography + Curved SVG Callouts + Jet-Black Ink Redacted Price)
  *  - Typography: Plus Jakarta Sans 700-900 + Instrument Serif Italic
  *  - Signature Transitions: Jet-Black + Metallic Gold EditorialShutter wipe
@@ -40,10 +43,7 @@ const S4_START = 576;
 const S4_DUR = Math.max(180, TOTAL_FRAMES - S4_START);
 
 const C = {
-  skyTop: "#6BB7E8",
-  skyMid: "#87CEEB",
-  skyCenter: "#96D6F4",
-  skyBottom: "#74BCE8",
+  bg: "#92E0FD", // solid light-blue background, seamless in every scene
   white: "#FFFFFF",
   ink: "#111111",
   inkSoft: "#334155",
@@ -73,7 +73,7 @@ const FontLoader: React.FC = () => (
 const EditorialCanvas: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <AbsoluteFill
     style={{
-      background: `linear-gradient(180deg, ${C.skyTop} 0%, ${C.skyMid} 24%, ${C.skyCenter} 50%, ${C.skyMid} 78%, ${C.skyBottom} 100%)`,
+      background: C.bg,
       overflow: "hidden",
     }}
   >
@@ -181,7 +181,6 @@ const EditorialProduct: React.FC<{
           height: "100%",
           objectFit: "contain",
           display: "block",
-          filter: "drop-shadow(0 22px 24px rgba(15, 45, 75, 0.22))",
         }}
       />
     </div>
@@ -564,7 +563,7 @@ const Scene4PriceShockCTA: React.FC = () => {
 };
 
 export const Style2EditorialMinimalistTemplate: React.FC = () => (
-  <AbsoluteFill style={{ background: C.skyMid }}>
+  <AbsoluteFill style={{ background: C.bg }}>
     <FontLoader />
     <Sequence from={0} durationInFrames={S1_DUR}><Scene1Hook /></Sequence>
     <Sequence from={S2_START} durationInFrames={S2_DUR}><Scene2Feature /></Sequence>

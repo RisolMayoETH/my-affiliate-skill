@@ -3,10 +3,13 @@
  * STYLE 4 — KINETIC POP FLASH (v2 — Direct "3 ALASAN" Hook + Bricolage Grotesque 800!)
  *
  * Permanent User-Approved Design Signature:
- *  - Pure Monochromatic Sky-Blue Gradient (#6ABFF0 -> #87CEEB -> #96D6F4) + Sky-Blue animated SVG waves (#3EA3E8 / #5BB8F0 / #78C7F5)
+ *  - Solid light-blue background #92E0FD seamless (NO boxed frames, NO white spotlight circle)
+ *  - Product photos generated on solid green chroma-key background; ONLY the green is keyed out via
+ *    scripts/chroma-key-green-shadow.py so the product's own soft contact shadow is preserved as-is,
+ *    then composited on solid #92E0FD with NO template drop-shadow (shadow comes purely from the image) + animated SVG waves in very light blue tints (#7ED6FA / #A8E8FE / #C9F3FE) at low opacity
  *  - ZERO "stop scroll" filler — opens straight into "3 ALASAN [PRODUK] INI / BIKIN LUPA YANG LAMA!"
  *  - Attractive proportional display typography: Bricolage Grotesque 800 + Plus Jakarta Sans 700-900
- *  - ZERO boxed frames, ZERO white spotlight circle, ZERO moving blue box (adaptive transparent cutout PNGs + silhouette drop-shadow)
+ *  - ZERO boxed frames, ZERO white spotlight circle, ZERO moving blue box
  *  - ZERO AI-template SaaS pills (sharp tilted KineticTape blocks + animated hopping variant underline)
  *  - Whip-Pan high-energy cuts synced to VO
  *  - 100% Shopee Video 20:9 Safe Zone (x=135..915, y=228..1118), ZERO mid-video bottom bars in Scenes 1-3
@@ -38,12 +41,11 @@ const S4_START = 554;
 const S4_DUR = Math.max(180, TOTAL_FRAMES - S4_START);
 
 const C = {
-  skyTop: "#6ABFF0",
-  skyMid: "#87CEEB",
-  skyCenter: "#96D6F4",
-  waveDeep: "#3EA3E8",
-  waveMid: "#5BB8F0",
-  waveLight: "#78C7F5",
+  bg: "#92E0FD", // solid light-blue background, seamless in every scene
+  // Waves are decoration only: very light blue tints at low opacity over the solid bg, never a dark gradient/box behind the product
+  waveDeep: "#7ED6FA",
+  waveMid: "#A8E8FE",
+  waveLight: "#C9F3FE",
   white: "#FFFFFF",
   ink: "#0F172A",
   muted: "#334155",
@@ -81,17 +83,17 @@ const PopWaveCanvas: React.FC<{ topColor?: string; bottomColor?: string; childre
   return (
     <AbsoluteFill
       style={{
-        background: `linear-gradient(180deg, ${C.skyTop} 0%, ${C.skyMid} 26%, ${C.skyCenter} 50%, ${C.skyMid} 76%, ${C.skyTop} 100%)`,
+        background: C.bg,
         overflow: "hidden",
       }}
     >
       <svg width={1080} height={360} viewBox="0 0 1080 360" style={{ position: "absolute", top: 0, left: 0, pointerEvents: "none" }}>
-        <path d={`M 0 0 L 1080 0 L 1080 ${210 + w1} Q 760 ${290 - w2} 520 ${225 + w1} T 0 ${245 - w1} Z`} fill={topColor} opacity={0.46} />
-        <path d={`M 0 0 L 1080 0 L 1080 ${155 - w2} Q 680 ${215 + w1} 360 ${165 - w2} T 0 ${190 + w2} Z`} fill={C.waveLight} opacity={0.34} />
+        <path d={`M 0 0 L 1080 0 L 1080 ${210 + w1} Q 760 ${290 - w2} 520 ${225 + w1} T 0 ${245 - w1} Z`} fill={topColor} opacity={0.28} />
+        <path d={`M 0 0 L 1080 0 L 1080 ${155 - w2} Q 680 ${215 + w1} 360 ${165 - w2} T 0 ${190 + w2} Z`} fill={C.waveLight} opacity={0.35} />
       </svg>
       <svg width={1080} height={460} viewBox="0 0 1080 460" style={{ position: "absolute", bottom: 0, left: 0, pointerEvents: "none" }}>
-        <path d={`M 0 460 L 1080 460 L 1080 ${170 - w1} Q 740 ${90 + w2} 480 ${175 - w1} T 0 ${140 + w2} Z`} fill={bottomColor} opacity={0.48} />
-        <path d={`M 0 460 L 1080 460 L 1080 ${250 + w2} Q 640 ${185 - w1} 320 ${245 + w2} T 0 ${225 - w1} Z`} fill={C.waveLight} opacity={0.34} />
+        <path d={`M 0 460 L 1080 460 L 1080 ${170 - w1} Q 740 ${90 + w2} 480 ${175 - w1} T 0 ${140 + w2} Z`} fill={bottomColor} opacity={0.30} />
+        <path d={`M 0 460 L 1080 460 L 1080 ${250 + w2} Q 640 ${185 - w1} 320 ${245 + w2} T 0 ${225 - w1} Z`} fill={C.waveLight} opacity={0.35} />
       </svg>
       {children}
     </AbsoluteFill>
@@ -175,7 +177,6 @@ const PopProduct: React.FC<{
           height: "100%",
           objectFit: "contain",
           display: "block",
-          filter: "drop-shadow(0 22px 24px rgba(12, 74, 110, 0.22))",
         }}
       />
     </div>
@@ -390,7 +391,7 @@ const Scene4SizePopCTA: React.FC = () => {
 };
 
 export const Style4KineticPopTemplate: React.FC = () => (
-  <AbsoluteFill style={{ background: C.skyMid }}>
+  <AbsoluteFill style={{ background: C.bg }}>
     <FontLoader />
     <Sequence from={0} durationInFrames={S1_DUR}><Scene1PopHook /></Sequence>
     <Sequence from={S2_START} durationInFrames={S2_DUR}><Scene2FactsOneTwo /></Sequence>

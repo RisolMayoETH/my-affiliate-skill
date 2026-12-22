@@ -3,9 +3,12 @@
  * STYLE 3 — POV ORGANIK / VIRAL STORY (v2 — ZERO Progress Bar, ZERO AI-Template Pills!)
  *
  * Permanent User-Approved Design Signature:
- *  - Breeze/Aqua Sky-Blue Gradient (#6FC0EB -> #87CEEB -> #98D9F4 -> #76C3EC) + Deep Teal + Warm Butter Marker
+ *  - Solid light-blue background #92E0FD seamless (NO boxed frames, NO white spotlight circle)
+ *  - Product photos generated on solid green chroma-key background; ONLY the green is keyed out via
+ *    scripts/chroma-key-green-shadow.py so the product's own soft contact shadow is preserved as-is,
+ *    then composited on solid #92E0FD with NO template drop-shadow (shadow comes purely from the image) + Deep Teal + Warm Butter Marker
  *  - ZERO top story progress bar (clean airy top safe zone!)
- *  - ZERO boxed frames, ZERO white spotlight circle, ZERO moving blue box (adaptive transparent cutout PNGs + silhouette drop-shadow)
+ *  - ZERO boxed frames, ZERO white spotlight circle, ZERO moving blue box
  *  - ZERO generic SaaS/AI rounded pills or ✓ circle badges!
  *  - Signature Creator Mechanics:
  *      1. Flat authentic follower question reply sticker opener
@@ -41,10 +44,7 @@ const S4_START = 624;
 const S4_DUR = Math.max(180, TOTAL_FRAMES - S4_START);
 
 const C = {
-  skyTop: "#6FC0EB",
-  skyMid: "#87CEEB",
-  skyCenter: "#98D9F4",
-  skyBottom: "#76C3EC",
+  bg: "#92E0FD", // solid light-blue background, seamless in every scene
   white: "#FFFFFF",
   forest: "#0F3D3E",
   sageAccent: "#0F766E",
@@ -75,7 +75,7 @@ const FontLoader: React.FC = () => (
 const StoryCanvas: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <AbsoluteFill
     style={{
-      background: `linear-gradient(180deg, ${C.skyTop} 0%, ${C.skyMid} 24%, ${C.skyCenter} 50%, ${C.skyMid} 78%, ${C.skyBottom} 100%)`,
+      background: C.bg,
       overflow: "hidden",
     }}
   >
@@ -162,7 +162,6 @@ const SwipeProduct: React.FC<{
               height: "100%",
               objectFit: "contain",
               display: "block",
-              filter: "drop-shadow(0 20px 22px rgba(15, 61, 62, 0.20))",
             }}
           />
         </div>
@@ -186,7 +185,6 @@ const SwipeProduct: React.FC<{
             height: "100%",
             objectFit: "contain",
             display: "block",
-            filter: "drop-shadow(0 20px 22px rgba(15, 61, 62, 0.20))",
           }}
         />
       </div>
@@ -480,7 +478,7 @@ const Scene4BuyerSpyCTA: React.FC = () => {
 };
 
 export const Style3PovOrganicStoryTemplate: React.FC = () => (
-  <AbsoluteFill style={{ background: C.skyMid }}>
+  <AbsoluteFill style={{ background: C.bg }}>
     <FontLoader />
     <Sequence from={0} durationInFrames={S1_DUR}><Scene1OrganicHook /></Sequence>
     <Sequence from={S2_START} durationInFrames={S2_DUR}><Scene2DailyProof /></Sequence>

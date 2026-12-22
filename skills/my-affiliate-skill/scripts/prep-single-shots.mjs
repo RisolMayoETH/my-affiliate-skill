@@ -1,7 +1,15 @@
 #!/usr/bin/env node
 /**
+ * ⚠️ DEPRECATED (2026-12-22) — no longer the primary pipeline.
+ * Current method: generate product shots on a PLAIN GREEN background with
+ * the baked-in soft contact shadow, then key out only the green with
+ * `scripts/chroma-key-green-shadow.py` (shadow preserved semi-transparent),
+ * composite over plain light-blue video background `#92E0FD`, and do NOT
+ * add a template `drop-shadow`. This script (Sky-Blue `#87CEEB` / white
+ * adaptive cutout) is kept only as a legacy fallback for old shots.
+ *
  * prep-single-shots.mjs
- * Primary Muse Single-Shot HD processor (`1 image = 1 full uncropped HD product angle`).
+ * Legacy Muse Single-Shot HD processor (`1 image = 1 full uncropped HD product angle`).
  *
  * Default Mode (`adaptive-cutout`) — Eliminates visible moving blue/white boxes on transitions!
  * Works automatically on BOTH Sky-Blue (`#87CEEB`) AND White (`#FFFFFF`) Muse studio photos:

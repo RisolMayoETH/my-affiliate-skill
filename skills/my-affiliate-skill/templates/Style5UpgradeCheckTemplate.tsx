@@ -3,9 +3,12 @@
  * STYLE 5 — UPGRADE CHECK / COMPARE (v2 — ZERO X icon, ZERO red slash, ZERO green progress bars!)
  *
  * Permanent User-Approved Design Signature:
- *  - Glacier/Sky-Blue Gradient (#63AEE6 -> #87CEEB -> #94D4F2 -> #70B7E8) + Cobalt #1D4ED8
+ *  - Solid light-blue background #92E0FD seamless (NO boxed frames, NO white spotlight circle)
+ *  - Product photos generated on solid green chroma-key background; ONLY the green is keyed out via
+ *    scripts/chroma-key-green-shadow.py so the product's own soft contact shadow is preserved as-is,
+ *    then composited on solid #92E0FD with NO template drop-shadow (shadow comes purely from the image) + Cobalt #1D4ED8
  *  - Typography: Space Grotesk + Plus Jakarta Sans
- *  - ZERO boxed frames, ZERO white spotlight circle, ZERO moving blue box (adaptive transparent cutout PNGs + silhouette drop-shadow)
+ *  - ZERO boxed frames, ZERO white spotlight circle, ZERO moving blue box
  *  - ZERO X marks, ZERO red strikethrough slashes, ZERO boring green progress bars, ZERO AI-template pills!
  *  - Signature Architectural Mechanics:
  *      1. Silky Blur-Lift Before->After Reveal (pain headline lifts & blurs up -> Cobalt `WAKTUNYA UPGRADE`)
@@ -41,10 +44,7 @@ const S4_START = 630;
 const S4_DUR = Math.max(180, TOTAL_FRAMES - S4_START);
 
 const C = {
-  skyTop: "#63AEE6",
-  skyMid: "#87CEEB",
-  skyCenter: "#94D4F2",
-  skyBottom: "#70B7E8",
+  bg: "#92E0FD", // solid light-blue background, seamless in every scene
   white: "#FFFFFF",
   ink: "#0F172A",
   steel: "#334155",
@@ -76,7 +76,7 @@ const FontLoader: React.FC = () => (
 const LabCanvas: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <AbsoluteFill
     style={{
-      background: `linear-gradient(180deg, ${C.skyTop} 0%, ${C.skyMid} 24%, ${C.skyCenter} 50%, ${C.skyMid} 78%, ${C.skyBottom} 100%)`,
+      background: C.bg,
       overflow: "hidden",
     }}
   >
@@ -180,7 +180,6 @@ const LabProduct: React.FC<{
           height: "100%",
           objectFit: "contain",
           display: "block",
-          filter: "drop-shadow(0 22px 24px rgba(15, 45, 75, 0.22))",
         }}
       />
     </div>
@@ -448,7 +447,7 @@ const Scene4ZeroPressureCTA: React.FC = () => {
 };
 
 export const Style5UpgradeCheckTemplate: React.FC = () => (
-  <AbsoluteFill style={{ background: C.skyMid }}>
+  <AbsoluteFill style={{ background: C.bg }}>
     <FontLoader />
     <Sequence from={0} durationInFrames={S1_DUR}><Scene1UpgradeFlip /></Sequence>
     <Sequence from={S2_START} durationInFrames={S2_DUR}><Scene2LabProof /></Sequence>
