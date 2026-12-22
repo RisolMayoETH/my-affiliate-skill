@@ -11,6 +11,8 @@ This guide covers **spoken Bahasa Indonesia copy hygiene**, **adaptive voice-ove
 ## 1. Spoken Bahasa Indonesia Copywriting Hygiene
 
 Write short, natural spoken clauses meant to be **heard out loud** — NOT stiff written prose or marketplace bullet lists.
+- **Spoken Breath-Unit Rule (`6–11 words/clause`):** Break explanations into tight spoken phrases (`6–11` words per breath/sentence) so ElevenLabs Mona and Edge-TTS deliver lively, natural pitch curves instead of flat run-on readings.
+- **Audience Tone Fit:** Use crisp pragmatic tone for utility/tech products, and the **bestie fashion-curator tone** ([09-category-and-women-audience-engine.md](./09-category-and-women-audience-engine.md)) for **Women Mode** products (sepatu, baju, celana, tas, beauty).
 
 ### Tactile, Specific Language vs Empty Catalog Words
 - **Prefer concrete everyday verbs/sensations (ONLY when visibly/factually supported):** `"ringkas diselipin ke tas"`, `"gampang dibilas habis pakai"`, `"potongannya jatuh rapi"`, `"sekatnya misahin kabel dan charger"`, `"permukaannya rata buat semua jenis kompor"`.
@@ -60,6 +62,7 @@ python scripts/generate-vo-edge.py scenes.json "<project>/public/<slug>/audio/<s
 |---|---|---|---|
 | **Calm Observational** | Style 2 Editorial, aesthetic homeware, minimalist fashion | `+4% to +8%` / `+0Hz to +2Hz` | `stability: 0.42`, `style: 0.45`, `speed: 1.05` |
 | **Warm Conversational** | Style 3 Organic, personal care, daily essentials | `+8% to +11%` / `+2Hz to +4Hz` | `stability: 0.34`, `style: 0.60`, `speed: 1.10` |
+| **Warm Feminine Curator** | **Style 6 Femme Chic (`Women Mode`)**: sepatu wanita, baju, celana, tas, beauty | `+6% to +9%` / `+2Hz to +3Hz` | `stability: 0.36`, `style: 0.58`, `speed: 1.07` |
 | **Energetic Concise** | Style 4 Kinetic Pop, fast Tier-A impulse items, comparisons | `+12% to +15%` / `+4Hz to +5Hz` | `stability: 0.28`, `style: 0.70`, `speed: 1.14` |
 | **Crisp Explanatory** | Style 5 Upgrade Check, multi-feature gadgets, objection handling | `+9% to +12%` / `+1Hz to +3Hz` | `stability: 0.38`, `style: 0.50`, `speed: 1.10` |
 
@@ -79,7 +82,7 @@ python scripts/generate-vo-edge.py scenes.json "<project>/public/<slug>/audio/<s
 
 Layer 3 clean audio beds inside Remotion:
 1. **Distinct BGM per Video/Concept (`0.14–0.16` volume):**
-   - When producing multiple concepts/styles for the **same product**, use a **different BGM track per video** (`bgm-style1.mp3`..`bgm-style5.mp3` — upbeat pop, minimalist editorial, warm lo-fi chill, snappy pop, clean modern tech pulse) so audio fingerprints never duplicate.
+   - When producing multiple concepts/styles for the **same product**, use a **different BGM track per video** (`bgm-style1.mp3`..`bgm-style5.mp3` + `bgm-femme.mp3` soft acoustic/lo-fi chic for Style 6 Women Mode) so audio fingerprints never duplicate.
    - Smooth fade-in (`0..14 frames`) and fade-out (last `24` frames).
 2. **Expressive VO (`from={8}`, `volume={1.0}`):**
    - Starts right as the opening visual catches attention; polished cleanly in the FFmpeg render pass (`-af "volume=3.0dB,alimiter=limit=0.92"` → `~-14.5 dB` average loudness).

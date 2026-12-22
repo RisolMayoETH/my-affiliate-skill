@@ -42,7 +42,7 @@ Before executing each phase, read the corresponding reference manual inside this
 |---|---|---|
 | **Always** | Every affiliate task | [references/01-rules-and-preferences.md](./references/01-rules-and-preferences.md) |
 | **Phase 1–2** | Raw product screenshots / Muse Single-Shot HD prompts / studio image cleanup | [references/02-photo-prompt-guide.md](./references/02-photo-prompt-guide.md) |
-| **Phase 3A** | Audience Brief, 7 Storytelling Structures & Adaptive Pacing (`14–35s`) | [references/07-audience-storytelling-and-pacing.md](./references/07-audience-storytelling-and-pacing.md) |
+| **Phase 3A** | **Category Intelligence, Product Identity Lock, Women Mode Routing**, Audience Brief, 7 Storytelling Structures & Adaptive Pacing (`14–35s`) | [references/09-category-and-women-audience-engine.md](./references/09-category-and-women-audience-engine.md) & [references/07-audience-storytelling-and-pacing.md](./references/07-audience-storytelling-and-pacing.md) |
 | **Phase 3B** | 15-Family Hook Intelligence, 10-Strategy CTA Engine (Shopee vs TikTok) & 5-Style Pairing | [references/06-hook-library-and-layout-variants.md](./references/06-hook-library-and-layout-variants.md) |
 | **Phase 3C** | 8-Axis Creative Variation & **Mandatory Gate 0 Script QA** (`10 categories /100`) | [references/08-creative-variation-and-script-qa.md](./references/08-creative-variation-and-script-qa.md) |
 | **Phase 3D** | Indonesian Copy Hygiene, Adaptive VO Delivery Profiles, BGM & SFX | [references/04-copywriting-voiceover-audio.md](./references/04-copywriting-voiceover-audio.md) |
@@ -62,6 +62,7 @@ All 5 user-approved visual styles use a **solid light-blue `#92E0FD` backdrop (s
 | **Style 3 — POV Organik Breeze Sky** | [Style3PovOrganicStoryTemplate.tsx](./templates/Style3PovOrganicStoryTemplate.tsx) | Solid light blue `#92E0FD` + deep-teal/butter accents · `Outfit + Caveat` | NO top progress bar, truthful question sticker, Mobile Gallery Swipe, brushed marker tape + hand-drawn SVG arrows |
 | **Style 4 — Kinetic Pop Sky Waves** | [Style4KineticPopTemplate.tsx](./templates/Style4KineticPopTemplate.tsx) | Solid light blue `#92E0FD` + decorative blue waves (`#3EA3E8 / #5BB8F0`) · `Bricolage Grotesque 800` | Direct listicle/discovery hook (NO `"Stop scroll"`), tilted `KineticTape`, Whip-Pan cuts, hopping variant underline |
 | **Style 5 — Upgrade Check Cobalt Sky** | [Style5UpgradeCheckTemplate.tsx](./templates/Style5UpgradeCheckTemplate.tsx) | Solid light blue `#92E0FD` + cobalt accents · `Space Grotesk + Plus Jakarta Sans` | Blur-Lift Before→After Reveal (NO `✕`/red slash), Active-Focus Cobalt `#1D4ED8` Split Columns, 360° inspect |
+| **Style 6 — Femme Chic *(Women Mode)*** | [Style6FemmeChicTemplate.tsx](./templates/Style6FemmeChicTemplate.tsx) | 4 solid boutique colors (`#FADCE6`, `#F5E9DC`, `#EAE2FB`, `#E2F0E8`), no template `drop-shadow` · `Instrument Serif + Plus Jakarta Sans` | Hairline eyebrows, graceful `LookbookProduct` glides, `SilkWipe`, diamond `OccasionStrip`, minimal `SwatchDots` |
 
 ---
 
@@ -69,7 +70,7 @@ All 5 user-approved visual styles use a **solid light-blue `#92E0FD` backdrop (s
 
 ### Phase 1 — Product Screenshot Intake & Muse Single-Shot HD Prompts (PRIMARY)
 Follow [references/02-photo-prompt-guide.md](./references/02-photo-prompt-guide.md):
-1. Inspect every supplied screenshot firsthand; inventory **only factual, visible product details** (zero invented specs or unseen variants).
+1. Inspect every supplied screenshot firsthand; fill out the **Product Identity Lock Card** ([references/09-category-and-women-audience-engine.md](./references/09-category-and-women-audience-engine.md)) locking ONLY factual, visible product details, Category (`#1–#8`), and Visual Track (`Women Mode` vs `General #92E0FD Mode`).
 2. Deliver **6–8 Muse Single-Shot HD prompts (`1 image = 1 full uncropped 3:4 angle`)** on a **solid flat chroma-key green background** with **20% empty green margin on all 4 sides**, color-neutral front softbox lighting (zero green tint/color cast on products), the product's own soft subtle contact shadow directly beneath it, and the mandatory PRODUCT QUALITY CONTROL block (see reference 02) in every prompt, using Shot 1 (Clean Hero Anchor) as reference for Shots 2–8. *(Only use 2×2 grids when explicitly asked.)*
 3. Stop and wait for the generated studio images unless asked to continue directly.
 
@@ -79,8 +80,9 @@ Follow [references/02-photo-prompt-guide.md](./references/02-photo-prompt-guide.
 
 ### Phase 3 — Creative Intelligence, Script QA & Expressive VO
 
-#### 3A. Audience & Creative Strategy Brief
-Read [07-audience-storytelling-and-pacing.md](./references/07-audience-storytelling-and-pacing.md) and [08-creative-variation-and-script-qa.md](./references/08-creative-variation-and-script-qa.md):
+#### 3A. Category Intelligence, Women Mode & Creative Strategy Brief
+Read [09-category-and-women-audience-engine.md](./references/09-category-and-women-audience-engine.md), [07-audience-storytelling-and-pacing.md](./references/07-audience-storytelling-and-pacing.md), and [08-creative-variation-and-script-qa.md](./references/08-creative-variation-and-script-qa.md):
+- Select Category Profile (`#1–#8`) and Visual Track (**`Women Mode`** -> `Style 6 Femme Chic` + bestie-curator tone for sepatu/baju/celana/tas/beauty wanita, vs **`General #92E0FD Mode`** -> `Style 1..5`).
 - Build the **6-Point Audience Brief** (target audience, friction, motivations, objections, desired outcome, basket-click reason).
 - Select **Adaptive Pacing Tier** (`Tier A 14–18s` / `Tier B 19–26s` / `Tier C 26–35s`).
 - If generating multiple videos for the same product, assign distinct values on **≥ 5 of the 8 Creative Axes** (never just swapping style colors/fonts).

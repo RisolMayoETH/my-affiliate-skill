@@ -31,7 +31,8 @@ my-affiliate-skill/
         │   ├── 05-rendering-bt709-and-delivery.md        # Gate 0–4 pipeline: Script QA, Visual QC, BT.709 render, RenderKit ZIP
         │   ├── 06-hook-library-and-layout-variants.md    # 15-Family Hook Intelligence + 10-Strategy CTA Engine (Shopee vs TikTok)
         │   ├── 07-audience-storytelling-and-pacing.md    # 6-Point Audience Brief + 7 Narrative Structures + Adaptive Pacing (14–35s)
-        │   └── 08-creative-variation-and-script-qa.md    # 8-Axis Creative Variation Engine + Mandatory Gate 0 Script QA (/100)
+        │   ├── 08-creative-variation-and-script-qa.md    # 8-Axis Creative Variation Engine + Mandatory Gate 0 Script QA (/100)
+        │   └── 09-category-and-women-audience-engine.md  # Product Identity Lock + 8-Category Matrix + Dedicated Women Mode (Style 6)
         ├── scripts/
         │   ├── chroma-key-green-shadow.py               # PRIMARY green chroma-key cutout: removes only solid green, preserves built-in shadow, despill, no green fringe
         │   ├── prep-single-shots.mjs                     # DEPRECATED old-pipeline cutout — do not use for new production
@@ -46,7 +47,8 @@ my-affiliate-skill/
             ├── Style2EditorialMinimalistTemplate.tsx     # Style 2 — Editorial Sky & Gold (solid #92E0FD, Serif, Gold Hairline, Ink Rp ??.???)
             ├── Style3PovOrganicStoryTemplate.tsx         # Style 3 — POV Organik Breeze Sky (solid #92E0FD, Deep Teal, Marker Tape)
             ├── Style4KineticPopTemplate.tsx              # Style 4 — Kinetic Pop Sky Waves (solid #92E0FD + decorative blue SVG waves, Bricolage Grotesque)
-            └── Style5UpgradeCheckTemplate.tsx            # Style 5 — Upgrade Check Cobalt Sky (solid #92E0FD, Blur-Lift, Cobalt Split Focus)
+            ├── Style5UpgradeCheckTemplate.tsx            # Style 5 — Upgrade Check Cobalt Sky (solid #92E0FD, Blur-Lift, Cobalt Split Focus)
+            └── Style6FemmeChicTemplate.tsx               # Style 6 — Femme Chic / Boutique Lookbook (Dedicated Women Mode, 4 solid palettes, no template drop-shadow)
 ```
 
 ---
@@ -85,14 +87,10 @@ cp /tmp/my-affiliate-skill/rules/affiliate-video-preferences.md .cursor/rules/af
 
 ## Key Capabilities & Standards
 
-1. **Creative Intelligence & Conversion Layer (`06`, `07`, `08`):**
-   - **6-Point Audience Brief** + responsible buyer psychology (zero fake scarcity, testimonials, or personal test claims).
-   - **15-Family Hook Intelligence** with product-driven selection matrix + cliché blacklist.
-   - **7 Natural Indonesian Storytelling Structures** + benefit-first explanation rules.
-   - **Adaptive Pacing Tiers:** Tier A `14–18s`, Tier B `19–26s`, Tier C `26–35s` (3–5 beats synced to `Transcript.ts`).
-   - **10-Strategy Intelligent CTA Engine** differentiated for **Shopee Video (`keranjang bawah`)** vs **TikTok Shop (`keranjang kuning`)**.
-   - **8-Axis Creative Variation Engine** (requires ≥ 5/8 distinct axes for multi-video concepts on the same product).
-   - **Mandatory Gate 0 Script QA:** 10-category `/100` rubric (`Total ≥ 80`, `Credibility ≥ 9`, `Floor ≥ 7`) before VO or Remotion editing.
+1. **Creative Intelligence, Category Routing & Conversion Layer (`06`–`09`):**
+   - **Product Identity Lock Card & 8-Category Intelligence Matrix (`09`)** adapting psychology, objections, visual demos, hooks, and CTAs per category.
+   - **Dedicated Women Mode (`Style 6 — Femme Chic`):** 4 solid boutique palettes (`#FADCE6`, `#F5E9DC`, `#EAE2FB`, `#E2F0E8`) + bestie-curator copy & `Warm Feminine Curator` VO for women's shoes, apparel, pants, bags, and beauty.
+   - **6-Point Audience Brief** + 15-Family Hook Intelligence + 7 Indonesian storytelling structures (`6–11 words/clause` breath rhythm) + adaptive `14–35s` pacing + 10-Strategy CTA Engine (**Shopee vs TikTok**) + 8-Axis Creative Variation + mandatory **Gate 0 Script QA** (`/100`).
 2. **Muse Single-Shot HD Studio Workflow (`02`):** 6–8 individual `3:4` uncropped HD angles on a **solid flat chroma-key green background** using Shot 1 as master anchor (color-neutral lighting on products, zero green tint, built-in soft contact shadow preserved). Every prompt carries the mandatory PRODUCT QUALITY CONTROL block:
 
    ```text

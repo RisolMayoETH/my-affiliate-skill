@@ -6,7 +6,7 @@
 
 ## Part 1 — Audience & Buyer Psychology Intelligence Layer (Pre-Script Brief)
 
-Never jump straight into writing hooks or selecting a template. First build a concise **6-Point Audience Brief** derived strictly from the supplied product screenshots, title, variants, and description:
+Never jump straight into writing hooks or selecting a template. First fill out the **Product Identity Lock Card** and category profile in [09-category-and-women-audience-engine.md](./09-category-and-women-audience-engine.md) (choosing **`Women Mode`** for women's shoes/apparel/pants/bags/beauty vs **`General #92E0FD Mode`**), then build this concise **6-Point Audience Brief** derived strictly from the supplied product screenshots, title, variants, and description:
 
 | # | Brief Field | What to Identify | Evidence Rule |
 |---|---|---|---|

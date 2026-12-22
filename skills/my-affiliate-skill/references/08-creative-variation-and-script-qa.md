@@ -34,13 +34,15 @@ When producing multiple videos for the **same product**:
 | **Concept D** | Style 4 | Comparison | Old Way vs New Way | Replaces clutter/old habit | Crisp smart-buyer | Lineup `panAcross` | Variant exploration CTA |
 | **Concept E** | Style 1 / 3 | Specific audience | Daily Situation → Benefit | Fits specific routine | Relatable ease | Usage context angle | Specific audience / Save CTA |
 
+> **Women-Mode Multi-Concept Pairing (1 Women's Product → 3 Distinct Videos):** Rotate `Style 6 (Femme Chic — Lookbook/Mix-and-Match)` + `Style 3 (POV Organik — Fit/Doubt Q&A + "Ga percaya?")` + `Style 2 (Editorial — Craft/Detail Zoom)` across **≥ 5 of 8 Creative Axes** ([09-category-and-women-audience-engine.md](./09-category-and-women-audience-engine.md)).
+
 ---
 
 ## Part 2 — Mandatory Script Quality Control System (Gate 0 — Pre-VO)
 
 Run **Gate 0** on **every** generated script **BEFORE** generating voice-over (`generate-vo.mjs` / `generate-vo-edge.py`) or editing any Remotion TSX file.
 
-> **Evaluation Rule:** NEVER give a script a high score merely because it follows a template, word count, or scene layout. Evaluate its **actual persuasive, natural, and factual quality** as a skeptical Indonesian viewer scrolling at full speed.
+> **Evaluation Rule:** NEVER give a script a high score merely because it follows a template, word count, or scene layout. Evaluate its **actual persuasive, natural, and factual quality** as a skeptical Indonesian viewer scrolling at full speed — including **category/audience tone fit** (e.g., *Women Mode* bestie-curator vs *General* pragmatic tone) and **spoken breath rhythm (`6–11 words/clause`)**.
 
 ### 10-Category Scoring Rubric (1–10 Each, Total /100)
 

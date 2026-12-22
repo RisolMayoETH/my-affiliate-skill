@@ -75,6 +75,12 @@ This manual documents the **5 permanent, user-approved Remotion studio styles (`
   - **Zero-Pressure Closing:** Cobalt eyebrow `SIMPAN DULU BIAR NGGAK HILANG` + `INTIP DETAILNYA DULU` + `↙ NGGAK HARUS BELI, INTIP AJA`.
 - **Best For:** Problem-solving upgrades, durable replacements, cookware, ergonomic gear, tech accessories.
 
+### Style 6 — Femme Chic / Boutique Lookbook (`Style6FemmeChicTemplate.tsx`) *(Dedicated Women Mode)*
+- **Backdrop:** Selectable **`PALETTE_MODE`** across 4 solid seamless feminine boutique colors (`blush-rose` `#FADCE6`, `warm-cream` `#F5E9DC`, `lavender-mist` `#EAE2FB`, `sage-silk` `#E2F0E8`) + whisper-thin top shimmer hairline + delicate editorial corner brackets (`L` marks). **No template `drop-shadow`** — uses the exact same preserved built-in shadow PNGs from `scripts/chroma-key-green-shadow.py`!
+- **Typography:** **`'Instrument Serif'`** italic + **`'Plus Jakarta Sans' 500–800`**.
+- **Signature Elements:** Editorial hairline eyebrows (ZERO white SaaS pills!), graceful lookbook motion (`silkFlash`, `silkFloat`, `lookbookGlide`, `detailZoom`, `runwayPan`, `softPullOut`), translucent `SilkWipe`, diamond `OccasionStrip` (`NGANTOR ◇ KULIAH ◇ HANGOUT`), and minimal `SwatchDots` paired with early CTA (`↙ INTIP WARNA & SIZE DI BAWAH`).
+- **Best For:** **Women-Targeted products** — sepatu wanita (heels, flatshoes, loafers, sandals), baju/blouse/dress/outerwear/hijab, celana kulot/jeans/rok, tas wanita, beauty & skincare ([09-category-and-women-audience-engine.md](./09-category-and-women-audience-engine.md)).
+
 ---
 
 ## 3. Product Motion Modes Cheat Sheet

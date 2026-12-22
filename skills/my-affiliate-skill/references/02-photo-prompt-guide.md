@@ -15,6 +15,7 @@ Inspect EVERY screenshot the user provides and extract an exact factual inventor
 3. **Exact Colorways & Variants:** List ONLY colors/sizes actually visible in the screenshots.
 4. **Key Functional Proofs:** What visual angle proves the benefit? (e.g., fried egg sliding on honeycomb pan, anti-slip outsole tread, open bag interior, flat induction heat base, full size/color lineup).
 5. **What to STRIP Out:** Remove all Shopee banners, orange promo frames, price badges, `"COD"`, `"Gratis Ongkir"`, seller watermarks, hands, tables, and busy rooms.
+6. **Fill Out the Product Identity Lock Card:** Lock exact silhouette, Category (`#1–#8`), Visual Track (`Women Mode` vs `General #92E0FD Mode`), verified vs unverified claims, proof shot map, and chroma-key screen (`solid chroma-key green` default; magenta `#FF00FF` only for neon-green products) using [09-category-and-women-audience-engine.md](./09-category-and-women-audience-engine.md).
 
 ---
 
@@ -102,6 +103,11 @@ When responding to user screenshots, fill in the exact visual traits and output 
 | **Backpacks / Clutches / Bags** | 1. Hero straight front anchor · 2. 3/4 side depth profile · 3. Unzipped/open full bag showing tidy interior · 4. Full colorway lineup | 5. Dynamic grounded tilt · 6. Alternate colorway B hero · 7. Rear ergonomic straps/pocket view · 8. Opposite 3/4 fabric weave highlight |
 | **Tumblers / Bottles** | 1. Hero upright anchor · 2. Two-tone/pair side-by-side · 3. Elevated 3/4 handle & lid detail · 4. Full 4–5 color family row | 5. Dynamic tilted bottle with cool droplets · 6. Open bottle with cap placed cleanly beside it · 7. Underside/base & slim silhouette · 8. Brushed/alternate colorway hero |
 | **Tech / Cables / Gadgets** | 1. Hero 3/4 complete unit anchor · 2. Side thickness profile · 3. Elevated 3/4 buttons/ports/connectors · 4. Complete kit + accessories neatly laid out | 5. Dynamic grounded tilt · 6. Active lit LED/display state (full unit) · 7. Rear vents/mount/ports view · 8. Opposite 3/4 finish highlight |
+| **Women's Apparel (Baju / Blouse / Dress / Outerwear)** | 1. 3D invisible ghost-mannequin front hero (never crumpled flat!) · 2. Side waist & sleeve drape profile · 3. Elevated collar/button/fabric weave view · 4. Full colorway lineup | 5. Gentle angled drape · 6. Alternate colorway front hero · 7. Straight back cut & seam view · 8. Opposite 3/4 hem & texture finish |
+| **Women's Bottoms (Celana Kulot / Jeans / Rok)** | 1. Full-length highwaist front silhouette · 2. Side wide-leg drape profile · 3. Elevated waistband/pleat/pocket view · 4. Full colorway/size row | 5. Angled graceful stride pose · 6. Alternate colorway hero · 7. Clean back cut & pockets view · 8. Opposite 3/4 fabric texture |
+| **Women's Shoes (Heels / Flatshoes / Loafers / Sandals)** | 1. 3/4 hero pair anchor · 2. Straight side heel & arch profile · 3. Top-down toe-box slimming angle · 4. Full colorway lineup | 5. Dynamic grounded stride tilt · 6. Alternate colorway pair · 7. Outsole tread & grip view · 8. Rear heel collar & cushioned insole view |
+| **Beauty / Skincare / Personal Care** | 1. Upright hero bottle/tube anchor · 2. Clean side slimness profile · 3. Elevated pump/cap/applicator view · 4. Full shade/variant lineup | 5. Gentle tilted hero · 6. Open bottle with clean applicator/cap beside · 7. Back packaging & label clarity · 8. Opposite 3/4 glossy/matte finish |
+| **Home Essentials / Bedding / Organizers** | 1. 3D hero form anchor · 2. Side depth/fold profile · 3. Elevated weave/stitch/latch detail · 4. Full motif/size lineup | 5. Dynamic folded/unfolded state · 6. Open compartment/usage proof · 7. Underside/rear support structure · 8. Opposite 3/4 finish showcase |
 
 ---
 
