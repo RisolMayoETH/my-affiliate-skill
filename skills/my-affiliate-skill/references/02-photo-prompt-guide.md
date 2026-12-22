@@ -32,8 +32,8 @@ Every single prompt MUST explicitly enforce:
 - `"ZERO Shopee banners, ZERO text, ZERO stickers, ZERO numbers, ZERO watermarks, ZERO tables, ZERO walls, ZERO room props, ZERO hands"`
 - `"Color-neutral front softbox lighting on the product so WHITE, CREAM, BEIGE, and METALLIC surfaces preserve 100% true original colors with ZERO blue tint/color cast, plus ONLY a subtle soft natural studio contact shadow directly underneath the base"`
 
-> **How Seamless Blending Works in Remotion:**
-> `scripts/prep-single-shots.mjs` applies an automatic **outer-12% 4-side cosine alpha feather** strictly inside the empty 20% sky-blue border (keeping the inner 76%×76% product + contact shadow 100% opaque). That melts the photo invisibly into any of the 5 `#87CEEB`-harmonized Remotion Sky-Blue gradients — **zero rectangular box seams, zero white circles, zero fake CSS drop-shadows**.
+> **How Seamless Blending Works in Remotion (ZERO Moving Blue Box!):**
+> Even when prompted `#87CEEB`, Muse's actual RGB shade and subtle studio lighting gradient never match Remotion's CSS gradient pixel-for-pixel. Therefore `scripts/prep-single-shots.mjs` converts **100% of Muse's background into `alpha = 0` transparent RGBA cutout PNGs** (auto-using Python `rembg` if installed, or built-in zero-dependency gradient-aware border-color BFS + blue-spill de-fringe). Only the crisp product silhouette moves during slides, tilts, and swipes — **zero moving blue rectangle, zero white circle, zero color cast**.
 
 ### Rule C — ALWAYS 100% Full Uncropped Product (ZERO Macro / Cropped Prompts!)
 - **NEVER write:** `"macro close-up"`, `"extreme close-up"`, `"close-up detail shot"`, `"tight crop"`, `"cropped front view"`.
@@ -96,18 +96,19 @@ When responding to user screenshots, fill in the exact visual traits and output 
 
 ---
 
-## Step 5: Seamless Outer-Edge Feathering (`scripts/prep-single-shots.mjs`)
+## Step 5: Adaptive Transparent Cutout (`scripts/prep-single-shots.mjs` — MANDATORY!)
 
-Muse sometimes introduces slight tonal differences or tiny vignetting near the far corners of a `#87CEEB` shot. `scripts/prep-single-shots.mjs` eliminates any visible rectangular border **without cutting into the product or changing its colors**:
+**NEVER skip this step!** Dropping raw Muse `#87CEEB` JPG/PNGs directly into Remotion causes a visible moving blue rectangle during transitions (`swipeIn`, `whipRight`, `popTilt`).
 
 ```bash
 node scripts/prep-single-shots.mjs "<input-muse-shots-dir>" "<project>/public/<slug>/studio" 1
 ```
-What `prep-single-shots.mjs` does automatically (default `sky-feather` mode):
+What `prep-single-shots.mjs` does automatically (default `adaptive-cutout` mode — works on **BOTH `#87CEEB` Sky-Blue AND `#FFFFFF` White** backdrops!):
 - Keeps native Muse HD resolution (gently Lanczos-upscales only if `< 1080px` wide).
-- Applies a smooth **outer-12% 4-side cosine alpha feather** strictly inside the empty 20% sky-blue margin — the inner `76% × 76%` product + real natural studio contact shadow stay **100% opaque (`alpha = 255`)**.
-- Outputs cleanly numbered RGBA PNGs (`01-*.png..08-*.png`) that melt seamlessly onto all 5 Remotion Sky-Blue templates.
-- *(Optional legacy flags: pass `--cutout` for old white-background PNGs, or `--raw` to keep alpha untouched.)*
+- **If Python `rembg` + `pillow` are installed:** runs AI cutout with alpha matting (handles even blue products on blue backgrounds cleanly).
+- **Otherwise (zero extra dependencies):** samples the real background RGB from all 4 corners, runs a **4-edge gradient-aware BFS flood-fill** + enclosed hole removal + **2-pass blue/white-spill de-fringe**, making 100% of the backdrop `alpha = 0` while keeping cream/white products 100% solid opaque!
+- Outputs cleanly numbered transparent RGBA PNGs (`01-*.png..08-*.png`) ready for all 5 Remotion Sky-Blue templates.
+- *(Optional fallback flags: `--feather` for legacy outer-12% cosine feather, or `--raw` to keep alpha untouched.)*
 
 ---
 

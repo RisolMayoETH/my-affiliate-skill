@@ -5,7 +5,7 @@
  * Permanent User-Approved Design Signature:
  *  - Glacier/Sky-Blue Gradient (#63AEE6 -> #87CEEB -> #94D4F2 -> #70B7E8) + Cobalt #1D4ED8
  *  - Typography: Space Grotesk + Plus Jakarta Sans
- *  - ZERO boxed frames, ZERO white spotlight circle (Sky-Blue #87CEEB Muse HD photos + outer-12% edge feathering)
+ *  - ZERO boxed frames, ZERO white spotlight circle, ZERO moving blue box (adaptive transparent cutout PNGs + silhouette drop-shadow)
  *  - ZERO X marks, ZERO red strikethrough slashes, ZERO boring green progress bars, ZERO AI-template pills!
  *  - Signature Architectural Mechanics:
  *      1. Silky Blur-Lift Before->After Reveal (pain headline lifts & blurs up -> Cobalt `WAKTUNYA UPGRADE`)
@@ -180,6 +180,7 @@ const LabProduct: React.FC<{
           height: "100%",
           objectFit: "contain",
           display: "block",
+          filter: "drop-shadow(0 22px 24px rgba(15, 45, 75, 0.22))",
         }}
       />
     </div>

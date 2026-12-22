@@ -4,7 +4,7 @@
  *
  * Permanent User-Approved Design Signature:
  *  - Horizon/Sky-Blue Gradient (#6BB7E8 -> #87CEEB -> #96D6F4 -> #74BCE8) + Champagne Gold (#C6932A)
- *  - ZERO boxed frames, ZERO white spotlight circle (Sky-Blue #87CEEB Muse HD photos + outer-12% edge feathering)
+ *  - ZERO boxed frames, ZERO white spotlight circle, ZERO moving blue box (adaptive transparent cutout PNGs + silhouette drop-shadow)
  *  - ZERO generic AI/SaaS rounded pills (uses Editorial Typography + Curved SVG Callouts + Jet-Black Ink Redacted Price)
  *  - Typography: Plus Jakarta Sans 700-900 + Instrument Serif Italic
  *  - Signature Transitions: Jet-Black + Metallic Gold EditorialShutter wipe
@@ -181,6 +181,7 @@ const EditorialProduct: React.FC<{
           height: "100%",
           objectFit: "contain",
           display: "block",
+          filter: "drop-shadow(0 22px 24px rgba(15, 45, 75, 0.22))",
         }}
       />
     </div>

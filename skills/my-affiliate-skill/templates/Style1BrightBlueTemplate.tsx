@@ -4,7 +4,7 @@
  * Implements 100% of my-affiliate-skill permanent rules + 5 Click-Curiosity Video Upgrades:
  *  - Tight 18-24s high-retention arc (default 23.0s / 690f) so curiosity peaks right at Scene 4
  *  - Full Sky-Blue Studio Gradient (NO boxed frames, NO white spotlight circle)
- *  - Sky-Blue (#87CEEB) Muse HD photos with outer-12% feathered edge blending (prep-single-shots.mjs) + real studio contact shadow
+ *  - Sky-Blue (#87CEEB) Muse HD photos converted to transparent RGBA cutouts via prep-single-shots.mjs + silhouette drop-shadow (ZERO moving blue box!)
  *  - Shopee Video 20:9 Safe Zone (x=135..915, y=228..1118) & ZERO mid-video bottom bars in Scenes 1-3
  *  - 2 Dynamic Opening Hook Modes: "curiosity-open-loop" OR "pain-slash" (after 0.0-0.8s 4-angle flash)
  *  - Decoupled Cadence: fast product cuts (1.8-2.4s) under calm readable headlines (3.5-4.8s)
@@ -250,6 +250,7 @@ const DynamicProduct: React.FC<{
           height: "100%",
           objectFit: "contain",
           display: "block",
+          filter: "drop-shadow(0 22px 24px rgba(12, 74, 110, 0.22))",
         }}
       />
     </div>

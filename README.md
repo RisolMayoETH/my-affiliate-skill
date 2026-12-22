@@ -24,7 +24,7 @@ my-affiliate-skill/
         │   ├── 07-audience-storytelling-and-pacing.md    # 6-Point Audience Brief + 7 Narrative Structures + Adaptive Pacing (14–35s)
         │   └── 08-creative-variation-and-script-qa.md    # 8-Axis Creative Variation Engine + Mandatory Gate 0 Script QA (/100)
         ├── scripts/
-        │   ├── prep-single-shots.mjs                     # PRIMARY Muse Sky-Blue HD outer-12% edge-feather processor (optional --cutout / --raw)
+        │   ├── prep-single-shots.mjs                     # PRIMARY Adaptive Transparent Cutout PNG processor (rembg or border-sample BFS + de-fringe)
         │   ├── slice-2x2-grid.mjs                        # Optional fallback: slices 2x2 grids (gutter trim, preserves #87CEEB fidelity)
         │   ├── generate-vo.mjs                           # Primary VO: ElevenLabs Mona /with-timestamps + 30fps word Transcript.ts
         │   ├── generate-vo-edge.py                       # Free neural fallback VO: Edge-TTS Indonesian (frame-accurate WordBoundary sync)
@@ -84,7 +84,7 @@ cp /tmp/my-affiliate-skill/rules/affiliate-video-preferences.md .cursor/rules/af
    - **8-Axis Creative Variation Engine** (requires ≥ 5/8 distinct axes for multi-video concepts on the same product).
    - **Mandatory Gate 0 Script QA:** 10-category `/100` rubric (`Total ≥ 80`, `Credibility ≥ 9`, `Floor ≥ 7`) before VO or Remotion editing.
 2. **Muse Single-Shot HD Studio Workflow (`02`):** 6–8 individual `3:4` seamless Sky-Blue (`#87CEEB`) uncropped HD angles using Shot 1 as master anchor (color-neutral lighting on products, zero blue tint).
-3. **5 Permanent `#87CEEB`-Harmonized Sky-Blue Studio Styles (`03`):** `scripts/prep-single-shots.mjs` applies an automatic outer-12% cosine alpha feather inside the empty 20% border so photos melt seamlessly into all 5 Sky-Blue gradients (zero white spotlight circle, zero box seam, Style 4 monochromatic Sky-Blue waves), Anti-AI-Pill craft, and unified safe zone (`x=135..915`, `y=218..1118`).
+3. **5 Permanent `#87CEEB`-Harmonized Sky-Blue Studio Styles (`03`):** `scripts/prep-single-shots.mjs` converts Muse `#87CEEB` (or `#FFFFFF`) photos into adaptive transparent RGBA cutout PNGs so only the crisp product silhouette moves over all 5 Sky-Blue gradients (zero moving blue box, zero white spotlight circle, Style 4 monochromatic Sky-Blue waves), Anti-AI-Pill craft, and unified safe zone (`x=135..915`, `y=218..1118`).
 4. **Broadcast BT.709 Color & Loudness Lock (`05`):** `1080×1920 @ 30fps`, `yuv420p` (`tv` + VUI), `+3dB` limiter (`~-14.5 dB` mean volume), and RenderKit ZIP packaging.
 
 ---

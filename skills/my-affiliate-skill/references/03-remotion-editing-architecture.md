@@ -8,8 +8,8 @@ This manual documents the **5 permanent, user-approved Remotion studio styles (`
 
 1. **Full Sky-Blue Gradient Stage Harmonized to `#87CEEB` (NO Boxed Frames, NO White Circle):**
    - Every style (`Style 1..5`) centers cleanly around **Sky Blue `#87CEEB` – `#98D9F4`** so **Muse Single-Shot HD photos generated on solid `#87CEEB`** melt right into the canvas with **zero white spotlight circle** and **zero rectangular box seam**.
-2. **Outer-12% Cosine Edge Feathering (NO `mixBlendMode: "multiply"`, NO CSS `drop-shadow`):**
-   - Process Sky-Blue `#87CEEB` Muse renders through `scripts/prep-single-shots.mjs` (default `sky-feather` mode applies a smooth cosine alpha fade strictly across the outer 12% margin inside the empty 20% border, keeping the inner 76%×76% product + natural studio contact shadow at `alpha = 255`). Render directly as `<Img>` without `mixBlendMode: "multiply"` and without CSS `filter: "drop-shadow(...)"` so the feathered border never creates a rectangle shadow.
+2. **Adaptive Transparent Cutout PNGs + Silhouette `drop-shadow` (NO `mixBlendMode: "multiply"`, NO Moving Blue Box):**
+   - Process Muse `#87CEEB` (or legacy `#FFFFFF`) renders through `scripts/prep-single-shots.mjs` (**mandatory!** — default `adaptive-cutout` removes 100% of the studio background into `alpha = 0` via `rembg` or built-in border-sampling gradient-aware BFS + de-fringe). Render directly as `<Img>` with a soft sky-matched silhouette `filter: "drop-shadow(0 22px 24px rgba(12, 74, 110, 0.22))"` — **zero moving blue box during transitions, zero white spotlight circle, zero edge fade**.
 3. **Generous Portrait `3:4` Studio Container Scale + Natural Studio Shadow Only:**
    - Portrait `3:4` Muse HD PNGs (`~1080×1446`) carry clean 20% white studio margin around the product. Size the product wrapper generously (`width: 920..960`, `height: 920..940`, `top: 224..268`, `objectFit: "contain"`) so the real product looks bold and commanding on mobile screens, relying on the photorealistic contact shadow already inside the studio PNG (**NEVER** draw a disconnected fake gray oval/strip underneath!).
 4. **Strict Anti-AI-Pill Taste Rule:**

@@ -19,7 +19,7 @@ Never ship a video or RenderKit ZIP blind! Always run:
 1. **TypeScript Check:** `npx tsc --noEmit` → MUST exit `0`.
 2. **Extract 6–8 Verification Keyframes** using `npx remotion still` across all 4 scenes + every beat swap.
 3. **Inspect EVERY Single Keyframe** visually and verify:
-   - [ ] Outer-12% feathered Sky-Blue (`#87CEEB`) Muse HD PNGs blend invisibly into the Full Sky-Blue gradient — **ZERO rectangular seam, ZERO white spotlight circle, ZERO blue tint on white/cream product surfaces**, with natural Muse studio contact shadow only.
+   - [ ] Adaptive transparent cutout PNGs (`prep-single-shots.mjs`) float directly on the Full Sky-Blue gradient — **verify on mid-transition frames (`swipeIn`, `whipRight`, `popTilt`) that ZERO rectangular blue box moves with the product, ZERO white spotlight circle appears, and ZERO blue halo/tint washes white/cream product edges**.
    - [ ] Product fills the center stage cleanly (portrait `3:4` container sized generously at `920–960 × 920–940` for strong mobile impact) with ZERO clipped edges.
    - [ ] **Anti-AI-Pill Taste Audit:** ZERO generic Tailwind/SaaS rounded white pill chips with `✓` circles, ZERO top story progress bars (Style 3), ZERO green benchmark bars or `✕`/red slash overlays (Style 5), ZERO `"Stop scroll"` text (Style 4), and clean proportional display fonts (`Bricolage Grotesque`, `Plus Jakarta Sans`, `Instrument Serif`, `Outfit + Caveat`, `Space Grotesk`, `Anton`).
    - [ ] All headlines, callouts, pointers (landing dead-center on actual product features!), and Scene 4 CTA fit strictly inside **`x=135..915`, `y=218..1118`**, with **ZERO mid-video bottom bars in Scenes 1–3**.

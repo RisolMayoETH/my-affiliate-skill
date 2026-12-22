@@ -5,11 +5,11 @@ description: >-
   conversion optimization system in Remotion featuring 5 permanent anti-duplicate studio styles (Style 1 Bright
   Blue Dynamic, Style 2 Editorial Minimalist, Style 3 POV Organik Story, Style 4 Kinetic Pop Flash, Style 5
   Upgrade Check): analyzes raw product screenshots, engineers Muse Single-Shot HD (1 image = 1 full uncropped
-  #87CEEB Sky-Blue angle, 6-8 prompts) for 1:1 fidelity, preps outer-12% feathered studio PNGs, applies Audience Intelligence (6-point brief),
+  #87CEEB Sky-Blue angle, 6-8 prompts) for 1:1 fidelity, converts backdrops into adaptive transparent cutout PNGs (zero moving blue box!), applies Audience Intelligence (6-point brief),
   15-Family Hook Intelligence, 7 natural Indonesian storytelling structures, adaptive pacing tiers (14-35s),
   10-Strategy platform-matched CTA engine (Shopee vs TikTok), 8-axis Creative Variation Engine, and mandatory
   Gate 0 Script QA (10-category rubric) before expressive VO (ElevenLabs Mona + Edge-TTS fallback), builds
-  seamless no-box Remotion compositions (Full Sky-Blue gradients + feathered #87CEEB studio PNGs + safe zone + BT.709
+  seamless no-box Remotion compositions (Full Sky-Blue gradients + transparent RGBA cutout PNGs + safe zone + BT.709
   color & loudness lock), verifies keyframes visually, and renders MP4 or packages portable RenderKit ZIPs.
   Use whenever the user uploads product screenshots, asks for Muse/Gemini product photo prompts, asks to create,
   audit, or revise Shopee/TikTok affiliate product scripts or videos across Styles 1-5, or wants RenderKit ZIPs.
@@ -40,7 +40,7 @@ Before executing each phase, read the corresponding reference manual inside this
 
 ## 5 Permanent Studio Styles Roster (`templates/`)
 
-All 5 user-approved visual styles use **`#87CEEB`-harmonized Full Sky-Blue Gradients + outer-12% feathered Sky-Blue Muse HD PNGs (`prep-single-shots.mjs`)** with real studio contact shadow (ZERO white spotlight circle, ZERO `multiply` blue edge fade, ZERO fake CSS box shadows), **Anti-AI-Pill taste**, and **Shopee `20:9` Safe Zone (`x=135..915`, `y=218..1118`)**:
+All 5 user-approved visual styles use **`#87CEEB`-harmonized Full Sky-Blue Gradients + adaptive transparent cutout PNGs (`prep-single-shots.mjs`)** with silhouette-hugging CSS `drop-shadow` (ZERO white spotlight circle, ZERO moving blue box during transitions, ZERO `multiply` blue edge fade), **Anti-AI-Pill taste**, and **Shopee `20:9` Safe Zone (`x=135..915`, `y=218..1118`)**:
 
 | Style | Template File | Backdrop & Typography | Signature Motion Craft |
 |---|---|---|---|
@@ -62,7 +62,7 @@ Follow [references/02-photo-prompt-guide.md](./references/02-photo-prompt-guide.
 
 ### Phase 2 — Studio Image Cleanup (`prep-single-shots.mjs` Primary / `slice-2x2-grid.mjs` Fallback)
 1. Visually inspect all generated studio shots for 1:1 fidelity, uncropped framing, zero text/watermarks, and sharpness.
-2. Run `node scripts/prep-single-shots.mjs "<input-dir>" "<project>/public/<slug>/studio" 1` *(primary)* or `node scripts/slice-2x2-grid.mjs "<grid.jpg>" "<project>/public/<slug>/studio" 1` *(fallback)*.
+2. **MANDATORY — NEVER skip cutout processing:** Run `node scripts/prep-single-shots.mjs "<input-dir>" "<project>/public/<slug>/studio" 1` *(primary: removes 100% of `#87CEEB` or `#FFFFFF` backdrop into transparent RGBA PNGs so NO blue box moves during transitions)* or `node scripts/slice-2x2-grid.mjs "<grid.jpg>" "<project>/public/<slug>/studio" 1` *(fallback, then run `prep-single-shots.mjs`)*.
 
 ### Phase 3 — Creative Intelligence, Script QA & Expressive VO
 
@@ -96,7 +96,7 @@ Read [04-copywriting-voiceover-audio.md](./references/04-copywriting-voiceover-a
 Follow [references/03-remotion-editing-architecture.md](./references/03-remotion-editing-architecture.md):
 - Canvas: `1080×1920 @ 30fps`; safe zone **`x=135..915`, `y=218..1118`**.
 - Drive `<Sequence>` durations from imported `SCENES`/`TOTAL_FRAMES` for adaptive 3-, 4-, or 5-beat scripts.
-- Render **outer-12% feathered Sky-Blue (`#87CEEB`) Muse HD PNGs** directly over the `#87CEEB`-harmonized Full Sky-Blue Gradient using the real Muse contact shadow (NO white spotlight circle, NO `mixBlendMode: "multiply"`, NO CSS rectangular `drop-shadow`) + clean empty bottom stage in Scenes 1–3 + Anti-AI-Pill hygiene.
+- Render **adaptive transparent cutout PNGs** directly over the `#87CEEB`-harmonized Full Sky-Blue Gradient with silhouette-hugging `drop-shadow` (NO white spotlight circle, NO moving blue box, NO `mixBlendMode: "multiply"`) + clean empty bottom stage in Scenes 1–3 + Anti-AI-Pill hygiene.
 - Decoupled cadence (`1.8–2.6s` product cuts under `3.5–5.0s` headlines) and platform-matched closing CTA.
 
 ### Phase 5 — Visual QC, BT.709 + Loudness Render & Delivery

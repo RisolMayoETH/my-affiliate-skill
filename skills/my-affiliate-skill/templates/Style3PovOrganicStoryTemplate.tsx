@@ -5,7 +5,7 @@
  * Permanent User-Approved Design Signature:
  *  - Breeze/Aqua Sky-Blue Gradient (#6FC0EB -> #87CEEB -> #98D9F4 -> #76C3EC) + Deep Teal + Warm Butter Marker
  *  - ZERO top story progress bar (clean airy top safe zone!)
- *  - ZERO boxed frames, ZERO white spotlight circle (Sky-Blue #87CEEB Muse HD photos + outer-12% edge feathering)
+ *  - ZERO boxed frames, ZERO white spotlight circle, ZERO moving blue box (adaptive transparent cutout PNGs + silhouette drop-shadow)
  *  - ZERO generic SaaS/AI rounded pills or ✓ circle badges!
  *  - Signature Creator Mechanics:
  *      1. Flat authentic follower question reply sticker opener
@@ -162,6 +162,7 @@ const SwipeProduct: React.FC<{
               height: "100%",
               objectFit: "contain",
               display: "block",
+              filter: "drop-shadow(0 20px 22px rgba(15, 61, 62, 0.20))",
             }}
           />
         </div>
@@ -185,6 +186,7 @@ const SwipeProduct: React.FC<{
             height: "100%",
             objectFit: "contain",
             display: "block",
+            filter: "drop-shadow(0 20px 22px rgba(15, 61, 62, 0.20))",
           }}
         />
       </div>
