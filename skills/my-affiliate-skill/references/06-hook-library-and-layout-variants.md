@@ -1,4 +1,4 @@
-# 06 — Hook Intelligence System (15 Families), 10-Strategy CTA Engine & 5-Style Pairing Matrix
+# 06 — Hook Intelligence System (15 Families), 10-Strategy CTA Engine & 6-Style Pairing Matrix
 
 > Goal: Select **hooks and CTAs intelligently based on real product traits, audience stage, narrative structure, and platform** — never by randomly picking from a static list or repeating cliché openers.
 
@@ -201,11 +201,11 @@
 
 ---
 
-## Part 3 — 5 Permanent Studio Styles Pairing Matrix
+## Part 3 — 6 Studio Styles Pairing Matrix
 
 > **Remember:** Visual styles are **only** the visual wrapper. True creative uniqueness requires rotating the **8 Creative Axes** in [08-creative-variation-and-script-qa.md](./08-creative-variation-and-script-qa.md).
 >
-> **Background & shadow method (current, 2026-12-22):** All styles use a plain light-blue video background `#92E0FD` (no sky gradient, no Sky-Blue `#87CEEB` generated background). Generate product shots on a plain green background with the baked-in soft contact shadow, key out only the green with `scripts/chroma-key-green-shadow.py` (shadow preserved semi-transparent), and do NOT add a template `drop-shadow`. QC: zoom under the product — no black/dark artifacts.
+> **Background & shadow method (current, 2026-12-22):** Styles 1–5 use a plain light-blue video background `#92E0FD` (no sky gradient, no Sky-Blue `#87CEEB` generated background). Generate product shots on a plain green background with the baked-in soft contact shadow, key out only the green with `scripts/chroma-key-green-shadow.py` (shadow preserved semi-transparent), and do NOT add a template `drop-shadow`. QC: zoom under the product — no black/dark artifacts.
 
 | Style | Template | Visual Theme | Best-Paired Hook Families | Best-Paired Narrative Structures | Recommended CTA Strategies |
 |---|---|---|---|---|---|

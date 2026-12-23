@@ -1,0 +1,10 @@
+{
+  "style":8, "slug":"contoh", "platform":"shopee",
+  "voice":"contoh/audio/contoh-vo.mp3",
+  "transcript":"Transcript.ts.json",
+  "shots":[
+    {"media":"contoh/01.svg","label":"Uji visual","title":"Perhatikan bentuknya"},
+    {"media":"contoh/02.svg","label":"Detail","title":"Lihat bagian samping"},
+    {"media":"contoh/03.svg","label":"Pilihan","title":"Lihat detail lengkap"}
+  ]
+}

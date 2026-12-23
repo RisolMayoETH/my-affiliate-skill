@@ -1,11 +1,13 @@
 # Affiliate Video Production Preferences (Permanent Rules)
 
+> **v2 scope.** Studio photo instructions use green as the default. For green products substitute magenta #FF00FF throughout the prompt and processing steps. For conflicting colors use a reviewed matte. Presets 7–10 use independent media layouts. In A/B mode change only the declared variable.
+
 Follow these permanent rules strictly for EVERY Shopee Video / TikTok Affiliate script and video project in this workspace:
 
 ## 1. Screenshot-to-Prompt Photo Workflow — Muse Single-Shot HD (PRIMARY)
 - **PRIMARY MODE = Muse Single-Shot HD (`1 image = 1 full uncropped HD product angle`):**
   - Provide **6 to 8 individual Single-Shot HD prompts** (`Shot 1..Shot 8`, vertical **`3:4`**) with **Shot 1 (Clean Hero Anchor)** reused as master reference for Shots 2–8 for 99% 1:1 fidelity.
-  - Process with `python3 scripts/chroma-key-green-shadow.py <input-dir> <output-dir>` (removes only the solid green, preserves the built-in shadow semi-transparent and natural, despill, no green fringe; transparent PNG per input image, same filename). `scripts/prep-single-shots.mjs` is **DEPRECATED** (old pipeline) — never use it for new production. *(Use 2×2 grid prompts + `scripts/slice-2x2-grid.mjs` only when explicitly requested, then chroma-key the slices.)*
+  - Process with `python3 scripts/chroma-key-green-shadow.py <input-dir> <output-dir>` (removes only the solid green, preserves the built-in shadow semi-transparent and natural, despill, no green fringe; transparent PNG per input image, same stem, .png extension). `scripts/prep-single-shots.mjs` is **DEPRECATED** (old pipeline) — never use it for new production. *(Use 2×2 grid prompts + `scripts/slice-2x2-grid.mjs` only when explicitly requested, then chroma-key the slices.)*
 - **Solid Chroma-Key Green Studio Background & Full Uncropped Framing:** Every Muse prompt MUST specify a **solid flat chroma-key green background** (uniform edge-to-edge, zero gradient/vignette, zero rooms/tables/text/props/hands), **color-neutral front softbox lighting** (so white/cream/metallic products keep true colors with ZERO green tint/color cast), the product's **own soft subtle realistic contact shadow directly beneath it (present in the image and preserved through cutout)**, and **20% empty green margin on all 4 sides** — NEVER prompt `"macro close-up"` or cropped edges (use Remotion `detailZoom` instead). Inspect every generated shot before render: if it drifts from the real product, regenerate — never force it.
 - **Mandatory PRODUCT QUALITY CONTROL block (paste verbatim into EVERY generation prompt):**
 
@@ -13,7 +15,7 @@ Follow these permanent rules strictly for EVERY Shopee Video / TikTok Affiliate 
   PRODUCT QUALITY CONTROL: clean, flawless product edges; no black marks, no black patches, no dark artifacts, and no unwanted objects underneath the product; no black outlines and no unnatural dark areas; a soft, subtle, realistic contact shadow directly beneath the product; the entire bottom surface of the product clearly visible; clean studio product photography; preserve the original design, shape, color, and details exactly; the product must not look like it is floating; no excessive dark shadows.
   ```
 
-## 2. 5 Permanent Studio Video Styles (Solid Light-Blue `#92E0FD` Backdrop)
+## 2. 6 Studio Video Styles (blue for Styles 1–5, boutique for Style 6)
 One product can be produced in up to **5 visually distinct styles**, all on a **solid light-blue `#92E0FD` backdrop, seamless in every scene (no gradient)** (Muse photos on solid chroma-key green; **MANDATORY:** run `python3 scripts/chroma-key-green-shadow.py <input-dir> <output-dir>` so only the green becomes transparent while the built-in shadow stays semi-transparent and natural — **NO template `drop-shadow`, ZERO white spotlight circle, ZERO moving box on transitions, ZERO green fringe, ZERO `mixBlendMode: "multiply"`**, safe zone locked, BT.709):
 1. **Style 1 — Bright Sky Studio (`Style1BrightBlueTemplate.tsx` / `AffiliateAdTemplate.tsx`):** Solid light blue `#92E0FD`, `Anton + Plus Jakarta Sans`, opposing `KineticMarquee`, rotating `StudioHalo`, diagonal `SlashWipe`, 4-angle flash hook.
 2. **Style 2 — Editorial Sky & Gold (`Style2EditorialMinimalistTemplate.tsx`):** Solid light blue `#92E0FD`, `Plus Jakarta Sans + Instrument Serif Italic`, Curved SVG Callout Pointers, Jet-Black + Gold `EditorialShutter`, Redacted Ink `Rp ??.???` + Gold Hairline.
@@ -28,7 +30,7 @@ One product can be produced in up to **5 visually distinct styles**, all on a **
 - **Truthfulness & Evidence Lock:** Ground **100%** of claims, specs, materials, variants, prices, and social proof in supplied product screenshots/facts. **NEVER** fabricate personal usage stories (*"aku udah pakai 6 bulan"*), fake comments/testimonials, fake scarcity/urgency, discounts, or unseen specs.
 - **15-Family Hook Intelligence (`references/06`):** Select hooks from product characteristics — NEVER repeat the same hook family consecutively or default to cliché openers (*"Jujur, nyesel baru tahu..."*, *"Sekilas kelihatan kayak..."*, *"Banyak banget yang nanya..."*, *"Stop scroll"*).
 - **7 Natural Indonesian Storytelling Structures (`references/07`):** Sound like a helpful, observant human — never a catalog, marketplace ad, or exaggerated influencer. Prioritize **practical benefits over raw specs**. Prefer punchy **`"Ga percaya?"`** over wordy `"Jangan percaya aku dulu"` / `"Nggak usah percaya aku dulu"`.
-- **True Creative Variation (`references/08`):** Changing colors/fonts/animations alone is NOT uniqueness. Multiple videos for the same product must differ on **≥ 5 of the 8 Creative Axes** (hook angle, narrative structure, USP slice, emotional tone, VO delivery, sequencing, demo method, CTA strategy).
+- **True Creative Variation (`references/08`):** Changing colors/fonts/animations alone is NOT uniqueness. Exploration videos for the same product must differ on **≥ 5 of the 8 Creative Axes** (hook angle, narrative structure, USP slice, emotional tone, VO delivery, sequencing, demo method, CTA strategy).
 - **Mandatory Gate 0 Script QA (`references/08`):** Score every script across 10 categories (`/100`) BEFORE generating VO/TSX: **Total ≥ 80/100**, **Credibility ≥ 9/10** (hard gate), **every category ≥ 7/10**. Never predict numeric CTR%/CVR% without real performance data.
 
 ## 4. Visual Taste Rules — NO Boxes & NO AI-Template SaaS Pills
@@ -46,10 +48,10 @@ One product can be produced in up to **5 visually distinct styles**, all on a **
 ## 6. Technical & Delivery Standards
 - Format: **9:16 Native Vertical ONLY (`1080×1920`, `30 fps`)**.
 - **Unified Safe Zone:** Keep all critical text, callouts, product focus, and CTA inside **`x = 135..915` (`width: 780px`)** and **`y = 218..1118`** *(subtle decorative marks allowed `>= 200`)*.
-- **Broadcast BT.709 & Loudness Lock:** `remotion.config.ts` (`png` + `bt709`) + `scripts/render-bt709.mjs` (`out/_raw_bt709.mp4`, `Concurrency 1x`, FFmpeg `yuv420p` `tv` + VUI + `+3dB` limiter → `~-14.5 dB` mean volume).
+- **Rendering.** Use the generated project commands in RUNBOOK.md and verify metadata, duration, audio and final frames.
 - Portable RenderKit ZIP (`scripts/package-renderkit.mjs`) & upload to Google Drive **`Affiliate Not Render`** when requested.
 
-## 7. Video Backdrop — Solid Light Blue `#92E0FD` (All Styles, All Scenes)
+## 7. Video Backdrop — Solid Light Blue `#92E0FD` (Styles 1–5)
 - The video backdrop is **solid light blue `#92E0FD`, seamless in every scene of Style 1–5 — never a gradient**. Style identity comes from typography, accents, and motion, not from backdrop color cycling.
 - Templates carry **no `drop-shadow`**; the only shadow under the product is the built-in shadow preserved from the green-screen generation.
 

@@ -1,3 +1,10 @@
+import "@fontsource/plus-jakarta-sans/latin-500.css";
+import "@fontsource/plus-jakarta-sans/latin-600.css";
+import "@fontsource/plus-jakarta-sans/latin-700.css";
+import "@fontsource/plus-jakarta-sans/latin-800.css";
+import "@fontsource/instrument-serif/latin-400.css";
+import "@fontsource/instrument-serif/latin-400-italic.css";
+import {StudioTimeline,useMotionFrame} from "./StudioTimeline";
 /**
  * Style2EditorialMinimalistTemplate.tsx
  * STYLE 2 — EDITORIAL MINIMALIST ("Apple / Luxury Gallery Clean")
@@ -26,21 +33,15 @@ import {
   interpolate,
   spring,
   staticFile,
-  useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-// import { TOTAL_FRAMES } from "./<slug>Transcript";
 
 const SLUG = "product_slug";
-const TOTAL_FRAMES = 768; // Replace with imported TOTAL_FRAMES from ./<slug>Transcript
 
 const S1_DUR = 176;
-const S2_START = 176;
 const S2_DUR = 236;
-const S3_START = 412;
 const S3_DUR = 164;
-const S4_START = 576;
-const S4_DUR = Math.max(180, TOTAL_FRAMES - S4_START);
+const S4_DUR = 192;
 
 const C = {
   bg: "#92E0FD", // solid light-blue background, seamless in every scene
@@ -65,7 +66,6 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 const FontLoader: React.FC = () => (
   <style>{`
-    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap');
     * { box-sizing: border-box; }
   `}</style>
 );
@@ -122,7 +122,7 @@ const EditorialProduct: React.FC<{
   mode = "cinematicPull",
   origin = "50% 50%",
 }) => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const { fps } = useVideoConfig();
   const lf = Math.max(0, f - startFrame);
   const enter = spring({ frame: lf, fps, config: { damping: 18, stiffness: 195 } });
@@ -191,7 +191,7 @@ const EditorialShutter: React.FC<{ barColor?: string; edgeColor?: string }> = ({
   barColor = C.ink,
   edgeColor = C.gold,
 }) => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const p = interpolate(f, [0, 12], [0, 1], { ...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1) });
   if (p >= 1) return null;
   const topY = interpolate(p, [0, 1], [0, -1960]);
@@ -204,7 +204,7 @@ const EditorialShutter: React.FC<{ barColor?: string; edgeColor?: string }> = ({
 };
 
 const EditorialLine: React.FC<{ delay: number; children: React.ReactNode }> = ({ delay, children }) => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const { fps } = useVideoConfig();
   const p = spring({ frame: Math.max(0, f - delay), fps, config: { damping: 18, stiffness: 210 } });
   return (
@@ -232,7 +232,7 @@ const CurvedCallout: React.FC<{
   dotY: number;
   align?: "left" | "right";
 }> = ({ label, startFrame, endFrame, labelX, labelY, pathD, dotX, dotY, align = "left" }) => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const { fps } = useVideoConfig();
   if (f < startFrame || f > endFrame + 6) return null;
   const lf = f - startFrame;
@@ -289,7 +289,7 @@ const CurvedCallout: React.FC<{
 };
 
 const Scene1Hook: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const { fps } = useVideoConfig();
   const flashes = ["05-angle.png", "02-angle.png", "08-angle.png"];
   const isFlash = f < 24;
@@ -380,7 +380,7 @@ const Scene1Hook: React.FC = () => {
 };
 
 const Scene2Feature: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const c1 = Math.round(S2_DUR * 0.34);
   const c2 = Math.round(S2_DUR * 0.64);
   const productBeats = [
@@ -422,7 +422,7 @@ const Scene2Feature: React.FC = () => {
 };
 
 const Scene3Craft: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const c1 = Math.round(S3_DUR * 0.30);
   const c2 = Math.round(S3_DUR * 0.56);
   const productBeats = [
@@ -466,7 +466,7 @@ const Scene3Craft: React.FC = () => {
 };
 
 const Scene4PriceShockCTA: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const { fps } = useVideoConfig();
   const b1 = Math.round(S4_DUR * 0.36);
   const idx = f < b1 ? 0 : 1;
@@ -565,20 +565,14 @@ const Scene4PriceShockCTA: React.FC = () => {
 export const Style2EditorialMinimalistTemplate: React.FC = () => (
   <AbsoluteFill style={{ background: C.bg }}>
     <FontLoader />
-    <Sequence from={0} durationInFrames={S1_DUR}><Scene1Hook /></Sequence>
-    <Sequence from={S2_START} durationInFrames={S2_DUR}><Scene2Feature /></Sequence>
-    <Sequence from={S3_START} durationInFrames={S3_DUR}><Scene3Craft /></Sequence>
-    <Sequence from={S4_START} durationInFrames={S4_DUR}><Scene4PriceShockCTA /></Sequence>
-    <Audio
-      src={staticFile(`${SLUG}/audio/bgm.mp3`)}
-      volume={(f) => Math.min(interpolate(f, [0, 14], [0, 0.15], clamp), interpolate(f, [TOTAL_FRAMES - 24, TOTAL_FRAMES], [0.15, 0], clamp))}
-      loop
-    />
-    <Sequence from={8}><Audio src={staticFile(`${SLUG}/audio/${SLUG}-vo.mp3`)} volume={1.0} /></Sequence>
-    <Sequence from={0} durationInFrames={16}><Audio src={staticFile(`${SLUG}/audio/sfx-beat-snap.mp3`)} volume={0.44} /></Sequence>
-    <Sequence from={S2_START - 1} durationInFrames={28}><Audio src={staticFile(`${SLUG}/audio/sfx-whoosh-clean.mp3`)} volume={0.44} /></Sequence>
-    <Sequence from={S3_START - 1} durationInFrames={28}><Audio src={staticFile(`${SLUG}/audio/sfx-whoosh-clean.mp3`)} volume={0.44} /></Sequence>
-    <Sequence from={S4_START - 1} durationInFrames={28}><Audio src={staticFile(`${SLUG}/audio/sfx-whoosh-clean.mp3`)} volume={0.48} /></Sequence>
-    <Sequence from={S4_START + 34} durationInFrames={24}><Audio src={staticFile(`${SLUG}/audio/sfx-pop-ui.mp3`)} volume={0.48} /></Sequence>
+    <StudioTimeline slug={SLUG} scenes={[Scene1Hook, Scene2Feature, Scene3Craft, Scene4PriceShockCTA]}
+      lengths={[176, 236, 164, 192]} bgm="bgm.mp3" level={0.15}
+      effects={[
+        [1, 0, 16, "sfx-beat-snap.mp3", 0.44],
+        [2, 0, 28, "sfx-whoosh-clean.mp3", 0.44],
+        [3, 0, 28, "sfx-whoosh-clean.mp3", 0.44],
+        [4, 0, 28, "sfx-whoosh-clean.mp3", 0.48],
+        [4, 34, 24, "sfx-pop-ui.mp3", 0.48],
+      ]}/>
   </AbsoluteFill>
 );

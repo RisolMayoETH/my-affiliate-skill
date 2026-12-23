@@ -1,5 +1,7 @@
 # 02 — Muse Single-Shot HD Photo Prompt Engineering Manual (PRIMARY — Solid Chroma-Key Green + Preserved Shadow)
 
+> **v2 scope.** Studio photo instructions use green as the default. For green products substitute magenta #FF00FF throughout the prompt and processing steps. For conflicting colors use a reviewed matte. Presets 7–10 use independent media layouts. In A/B mode change only the declared variable.
+
 This guide defines the **exact primary methodology** for turning messy Shopee/marketplace product screenshots into **6 to 8 razor-sharp, 100% faithful, uncropped studio HD photographs on a solid flat chroma-key green background** — **1 single image per prompt (`3:4`)** inside **Muse** (or Gemini/Nano Banana) so every frame has **4× higher native HD resolution** and **exact 1:1 fidelity**. The product's **own soft contact shadow is generated into the image and preserved** through chroma-key cutout, then composited over the **solid light-blue `#92E0FD` video backdrop** with **zero white spotlight circle**, **zero green fringe**, and **no template `drop-shadow`** (approved 2026-12-22).
 
 > **Why Muse Single-Shot HD (`1 image = 1 angle`) Beats 2×2 Grids:**
@@ -34,7 +36,7 @@ Every single prompt MUST explicitly enforce:
 - `"Color-neutral front softbox lighting on the product so WHITE, CREAM, BEIGE, and METALLIC surfaces preserve 100% true original colors with ZERO green tint/color cast, plus the product's own soft subtle realistic contact shadow directly beneath it (this built-in shadow is kept, not removed)"`
 
 > **How the Cutout Works (ZERO Moving Box, Shadow Kept!):**
-> `python3 scripts/chroma-key-green-shadow.py <input-dir> <output-dir>` chroma-keys **only the solid green** away: the product becomes a transparent PNG (same filename as the input) while its **built-in contact shadow is preserved semi-transparent and natural**, with despill and **no green fringe** on the edges. Only the product + its real shadow move during slides, tilts, and swipes over the solid `#92E0FD` backdrop — **zero moving rectangle, zero white circle, zero green color cast**. Templates add **no `drop-shadow`** on top.
+> `python3 scripts/chroma-key-green-shadow.py <input-dir> <output-dir>` chroma-keys **only the solid green** away: the product becomes a transparent PNG (same stem, .png extension as the input) while its **built-in contact shadow is preserved semi-transparent and natural**, with despill and **no green fringe** on the edges. Only the product + its real shadow move during slides, tilts, and swipes over the solid `#92E0FD` backdrop — **zero moving rectangle, zero white circle, zero green color cast**. Templates add **no `drop-shadow`** on top.
 
 ### Rule C — ALWAYS 100% Full Uncropped Product (ZERO Macro / Cropped Prompts!)
 - **NEVER write:** `"macro close-up"`, `"extreme close-up"`, `"close-up detail shot"`, `"tight crop"`, `"cropped front view"`.
@@ -121,10 +123,10 @@ python3 scripts/chroma-key-green-shadow.py <input-dir> <output-dir>
 *(Paths are relative to the skill folder; e.g. `<output-dir>` = `<project>/public/<slug>/studio`.)*
 
 What `chroma-key-green-shadow.py` does:
-- Removes **only the solid flat green** background — nothing else.
+- Estimates alpha from green or magenta dominance. Similar product colors may also be removed. Inspect the result.
 - **Preserves the product's built-in contact shadow semi-transparent and natural**, so the product sits grounded on the solid `#92E0FD` backdrop with no template `drop-shadow` needed (and none may be added — a doubled shadow reads as a black smudge).
 - **Despills** green spill from product edges: **no green fringe**, clean flawless edges.
-- Writes one **transparent PNG per input image, same filename**, into `<output-dir>`, ready for all 5 Remotion templates. Never crop the preserved shadow off when trimming margins.
+- Writes one **transparent PNG per input image, same stem, .png extension**, into `<output-dir>`, ready for all 6 studio templates. Never crop the preserved shadow off when trimming margins.
 - **QC after cutout:** zoom into the area under the product in every PNG — no black marks/patches, soft natural shadow, entire bottom surface visible, clean edges. Regenerate the source shot if it fails; do not patch over it in the template.
 
 > **DEPRECATED — historical only, do NOT use for new production:** the old pipeline (Sky-Blue `#87CEEB` photo background, gradient video backdrop, template CSS `drop-shadow`, `scripts/prep-single-shots.mjs`) was replaced on 2026-12-22 by the green chroma-key + preserved-shadow pipeline described here.

@@ -1,0 +1,117 @@
+# Panduan produksi 2.0.0-rc.1
+
+Jalankan perintah awal dari folder yang berisi SKILL.md. Gunakan Node.js 20 atau
+lebih baru, npm, Python 3.10+, FFmpeg, FFprobe dan Chrome. Di Linux/macOS sediakan
+zip untuk RenderKit. Di Windows gunakan PowerShell dan perintah python. Jika hanya
+tersedia python3 gunakan itu untuk semua perintah Python. Instalasi pertama memerlukan
+internet. Remotion dapat mengunduh browser saat render pertama. Variabel lingkungan
+CHROME_BIN dapat menunjuk ke instalasi Chrome yang kompatibel.
+
+## Uji cepat tanpa API
+
+```sh
+npm ci
+python -m pip install -r requirements.txt
+npm test
+node scripts/check-script.mjs examples/qa.json
+node scripts/analyze-performance.mjs examples/performance.json
+node scripts/generate-vo.mjs examples/scenes.json test.mp3 Transcript.ts --dry-run
+npm run demo
+cd out/demo
+npm run check
+npm run render
+npm run qc
+npm run kit
+```
+
+Demo menggunakan komposisi 15 detik, grafis uji dan nada sintetis. Jangan dipublikasikan.
+Hasil ada di out/video.mp4 dan out/contoh-RenderKit.zip di dalam folder demo.
+Jika out/demo sudah ada, buat demo baru dari direktori skill dengan
+`node scripts/create-project.mjs examples/brief.json out/demo2 --demo`.
+Proyek berdiri sendiri yang dipindah ke tempat lain memerlukan `npm ci` di foldernya.
+
+## Produksi dengan aset sendiri
+
+1. Kembali ke folder skill. Buat folder kerja di luar repositori, misalnya my-job.
+   Contoh di bawah memakai job sebagai nama relatif. Simpan file pribadi di luar Git.
+   Salin examples/scenes.json dan examples/qa.json ke sana. Ganti seluruh contoh
+   dengan naskah 3–5 beat, sumber bukti dan skor nyata sesuai urutan referensi 08.
+   Hapus penanda synthetic. Catat pemeriksaan pertama tanpa suara. Jalankan
+   `node scripts/check-script.mjs job/qa.json`. Perintah ini memvalidasi isian dan
+   ambang skor. Kejujuran klaim memerlukan peninjauan sumber.
+2. Jalankan perintah VO berikut bila siap memakai layanan. Naskah dikirim ke
+   penyedia terpilih. Gunakan --dry-run untuk melihat konfigurasi secara lokal.
+   Untuk ElevenLabs, siapkan ELEVENLABS_API_KEY sebagai variabel lingkungan.
+   Jangan memasukkannya ke file proyek. Pilih salah satu jalur.
+
+```sh
+node scripts/generate-vo.mjs job/scenes.json job/public/tas/audio/tas-vo.mp3 job/Transcript.ts
+```
+
+```sh
+python -m pip install "edge-tts>=7.2.3"
+python scripts/generate-vo-edge.py job/scenes.json job/public/tas/audio/tas-vo.mp3 job/Transcript.ts
+```
+
+Kedua jalur menghasilkan MP3, Transcript.ts, dan Transcript.ts.json. Pembuat proyek
+membaca berkas terakhir. Jangan tambahkan penundaan VO lagi. Periksa durasi akhir
+14–35 detik, tiap beat minimal 30 frame dan bagian CTA minimal 90 frame dengan
+minimal 15 frame setelah ucapan terakhir. Jika gagal, revisi naskah atau tempo.
+
+### Pilihan A · Studio 1–6
+
+Salin examples/studio.json menjadi job/brief.json dan salin template Style yang
+dipilih ke job. Sesuaikan studioSource, style, slug dan platform (shopee atau tiktok).
+Ubah seluruh judul dan klaim contoh dalam TSX. Periksa CTA, palet, urutan bukti,
+ukuran teks dan arah panah. Pertahankan nama ekspor dan penanda product_slug di
+template agar builder menggantinya. Tandai copyReviewed true setelah diperiksa.
+
+```sh
+python scripts/chroma-key-green-shadow.py job/raw job/public/tas/studio --key-color auto
+```
+
+Pilih latar magenta bila produk berwarna hijau. Untuk masker manual tambahkan
+`--mask-dir job/masks` dengan PNG abu-abu bernama sama dan dimensi setara.
+Periksa transparansi dan bayangan secara visual. Batas peringatan warna tersisa
+0,1% bersifat heuristik. Periksa pula bila produk memiliki warna yang mirip layar.
+
+Sesuaikan nama PNG di studio dan MP3 di audio dengan template. Untuk Style 6,
+gunakan 01-angle.png sampai 08-angle.png, bgm-femme.mp3, sfx-whoosh-clean.mp3,
+sfx-chime-brand.mp3 dan tas-vo.mp3. Untuk lima beat, tambahkan proof-b.png dan buat
+teks beat ketiga singkat. Untuk aset tambahan yang dirangkai saat runtime, isi
+extraAssets dengan jalur relatif dari public. Builder mengenali pola nama standar
+studio dan audio. Tinjau semua rujukan kustom sebelum membuat ZIP.
+
+### Pilihan B · Preset 7–10
+
+Salin examples/footage.json menjadi job/brief.json. Sesuaikan media di job/public,
+slug dan voice. Isi satu shot untuk setiap beat. Judul maksimal 48 karakter, label
+26 karakter. start dalam frame 30 fps, bgm opsional. Gunakan MP4/WebM dan evidence
+untuk 7 atau 9. Untuk 8 atau 10 juga dapat memakai PNG, JPG, SVG atau WebP.
+Sediakan rekaman cukup panjang untuk seluruh beat. Lihat referensi 12.
+
+### Bangun dan validasi
+
+```sh
+node scripts/create-project.mjs job/brief.json out/tas-v1
+cd out/tas-v1
+npm run check
+node scripts/validate-production.mjs
+npx remotion still src/index.ts Affiliate preview.png --frame=45
+npm run render
+npm run qc
+npm run kit
+```
+
+Gunakan folder baru pada setiap revisi. Periksa frame yang disarankan oleh
+visualReviewFrames dan bandingkan dengan produk asli. Periksa posisi teks, CTA,
+logo, tepian, frame bergerak, hak musik dan sinkronisasi suara secara manual.
+Hasil QC mencakup berkas manifest, struktur timeline, durasi VO dan klip,
+metadata video dan puncak audio terdekode. Nilai puncak tidak menjamin mutu mix.
+Berkas ZIP memuat transkrip yang dipakai dalam produksi. Tinjau isi sebelum dikirim.
+
+## Setelah publikasi
+
+Gunakan data sendiri seperti pada referensi 10 dan 14. Mode explore dan ab memiliki
+aturan terpisah. Riwayat dipasok secara manual. Simpan laporan per eksperimen dengan
+`node scripts/analyze-performance.mjs job/riwayat.json > job/hasil.json`.

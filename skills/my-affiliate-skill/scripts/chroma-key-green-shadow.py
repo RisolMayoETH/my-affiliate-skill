@@ -1,47 +1,10 @@
 #!/usr/bin/env python3
-"""Chroma-key plain-green product shots, KEEPING the baked-in shadow.
-
-Current production method (approved 2026-12-22):
-  1. Generate each product shot on a PLAIN GREEN background with the
-     product's own soft contact shadow baked into the image.
-  2. Run this script: chroma key removes ONLY the plain green; the
-     baked-in shadow is preserved as semi-transparent dark pixels.
-  3. Composite the transparent PNG over the plain light-blue video
-     background `#92E0FD`. Do NOT add a template `drop-shadow` — the
-     baked-in shadow is the only shadow (stacking both creates a black
-     blotch under the product).
-  4. QC: zoom under the product — no black/dark artifacts, no green
-     fringe, shadow soft and natural.
-
-How it works:
-  - Key color is sampled from the image border (median border color).
-  - Green-dominant pixels connected to the border (plus large enclosed
-    green areas, e.g. inside a strap loop) are keyable background.
-    Small enclosed green details of the product itself (e.g. a light-
-    green button charm) are not border-connected and stay opaque.
-  - In the keyable region, alpha is derived from how far the pixel's
-    green dominance falls below the pure key color: pure green ->
-    alpha 0, shadow (darker green) -> partial alpha with unmixed dark
-    color, product -> alpha 1. A dead zone near pure green keeps
-    background noise fully removed.
-  - Edge/shadow pixels are despilled (green capped near max(r, b)) so
-    no green fringe remains, and alpha is lightly blurred for a clean
-    anti-aliased edge.
-
-Usage:
-  python3 scripts/chroma-key-green-shadow.py <input-dir> <output-dir>
-
-Processes every image (png/jpg/jpeg/webp) in <input-dir> and writes a
-transparent RGBA PNG with the same base name into <output-dir>,
-preserving the original image size (no cropping, scaling, or
-alignment). Prints a per-file summary: size, alpha bounding box,
-semi-transparent shadow pixel count, and remaining strong-green
-visible pixel count (should be ~0 outside genuine green product
-details).
-
-Dependencies: numpy, Pillow, scipy
-  pip install numpy Pillow scipy
+"""Key solid green or magenta while preserving baked-in contact shadows.
+Use --key-color auto (default), green, or magenta. Supply --mask-dir
+with a grayscale <stem>.png matte for each complex shot instead of keying.
+White keeps the foreground, black removes the screen. Include shadows in the matte.
 """
+import argparse
 import os
 import sys
 
@@ -63,23 +26,29 @@ IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
 BIG_ENCLOSED_GREEN_PX = 300
 
 
-def key_image(path):
+def key_image(path, color="auto", mask=None):
     """Return an RGBA PIL Image with plain green keyed out, shadow kept."""
     im = Image.open(path).convert("RGB")
+    if mask:
+        matte = Image.open(mask).convert("L")
+        if matte.size != im.size or matte.getextrema() == (0, 0):
+            raise ValueError("Invalid matte")
+        im.putalpha(matte)
+        return im
     a = np.asarray(im).astype(np.float32)
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
 
     # Key color = median border color.
     border_px = np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]])
     key_col = np.median(border_px, axis=0)
-    d_key = key_col[1] - max(key_col[0], key_col[2])
-    if d_key <= 25:
-        raise ValueError(
-            "border is not plain green (median border RGB %s); "
-            "generate the shot on a plain green background first"
-            % (key_col.astype(int).tolist(),)
-        )
-    dominance = g - np.maximum(r, b)
+    scores = {"green": key_col[1] - max(key_col[0], key_col[2]),
+              "magenta": min(key_col[0], key_col[2]) - key_col[1]}
+    if color == "auto":
+        color = max(scores, key=scores.get)
+    d_key = scores[color]
+    if d_key <= 25 or np.mean(np.max(abs(border_px-key_col), axis=1)<40)<0.85:
+        raise ValueError(f"Expected uniform {color} border, got {key_col.tolist()}")
+    dominance = g - np.maximum(r, b) if color=="green" else np.minimum(r, b)-g
 
     candidate = dominance > 25
     labels, n = ndimage.label(candidate)
@@ -112,42 +81,57 @@ def key_image(path):
         )
     rgb = np.clip(rgb, 0, 255)
 
-    # Despill shadow + edge: cap green at max(r, b) + 8 where keyed or
-    # near the keyed edge, so no green fringe survives.
-    dist = ndimage.distance_transform_edt(~keyable)
-    despill = semi | ((dist <= 4) & (alpha > 0))
-    cap = np.maximum(rgb[..., 0], rgb[..., 2]) + 8
-    rgb[..., 1] = np.where(despill, np.minimum(rgb[..., 1], cap), rgb[..., 1])
-
+    # Spread foreground RGB behind the soft matte to avoid a colored rim.
+    if not np.any(alpha >= 0.90):
+        raise ValueError("No opaque subject. Change key color or supply a matte.")
+    if color == "green":
+        rgb[..., 1][semi] = np.minimum(rgb[..., 1], np.maximum(rgb[..., 0],rgb[..., 2])+8)[semi]
+    else:
+        spill = np.maximum(0, np.minimum(rgb[...,0],rgb[...,2])-rgb[...,1]-8)
+        for c in (0, 2):
+            rgb[...,c][semi] -= spill[semi]
+    edge = (alpha<=0.01) & ndimage.binary_dilation(alpha>0.01, iterations=3)
+    if np.any(edge):
+        ids = ndimage.distance_transform_edt(alpha<=0.01, return_distances=False, return_indices=True)
+        rgb[edge] = rgb[ids[0][edge], ids[1][edge]]
     alpha_img = Image.fromarray((alpha * 255).astype(np.uint8))
     alpha_img = alpha_img.filter(ImageFilter.GaussianBlur(0.8))
     rgba = np.dstack([rgb.astype(np.uint8), np.asarray(alpha_img)])
-    return Image.fromarray(rgba, "RGBA")
+    result = Image.fromarray(rgba)
+    result.info["screen"] = color
+    return result
 
 
 def summarize(name, img):
     arr = np.asarray(img).astype(np.int16)
     alpha = arr[..., 3]
     visible = alpha > 128
-    strong_green = int(
-        (visible & ((arr[..., 1] - np.maximum(arr[..., 0], arr[..., 2])) > 45)).sum()
-    )
+    if img.info.get("screen") == "magenta":
+        score = np.minimum(arr[..., 0], arr[..., 2]) - arr[..., 1]
+    else:
+        score = arr[..., 1] - np.maximum(arr[..., 0], arr[..., 2])
+    spill = int((visible & (score > 45)).sum()) if img.info.get("screen") else 0
+    fraction = spill/max(1, int(visible.sum()))
+    if fraction>0.001:
+        print("REVIEW: residual key color exceeds 0.1% of visible area", file=sys.stderr)
     semi_px = int(((alpha > 12) & (alpha <= 200)).sum())
     print(
-        "%s  size=%dx%d  alpha-bbox=%s  shadow-semi-px=%d  strong-green-visible-px=%d"
+        "%s  size=%dx%d  alpha-bbox=%s  shadow-semi-px=%d  key-color-visible-px=%d"
         % (name, img.width, img.height, img.getchannel("A").getbbox(),
-           semi_px, strong_green)
+           semi_px, spill)
     )
 
 
 def main(argv):
-    if len(argv) != 3:
-        sys.stderr.write(
-            "Usage: python3 scripts/chroma-key-green-shadow.py "
-            "<input-dir> <output-dir>\n"
-        )
-        return 2
-    input_dir, output_dir = argv[1], argv[2]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input_dir")
+    parser.add_argument("output_dir")
+    parser.add_argument("--key-color", choices=["auto", "green", "magenta"], default="auto")
+    parser.add_argument("--mask-dir")
+    args = parser.parse_args(argv[1:])
+    input_dir, output_dir = args.input_dir, args.output_dir
+    if os.path.realpath(input_dir)==os.path.realpath(output_dir):
+        parser.error("Use a separate output directory")
     if not os.path.isdir(input_dir):
         sys.stderr.write("ERROR: input dir not found: %s\n" % input_dir)
         return 2
@@ -163,11 +147,14 @@ def main(argv):
         return 2
     os.makedirs(output_dir, exist_ok=True)
 
+    if len({os.path.splitext(f)[0].casefold() for f in names})!=len(names):
+        parser.error("Duplicate image stem")
     failures = 0
     for name in names:
         out_name = os.path.splitext(name)[0] + ".png"
         try:
-            cut = key_image(os.path.join(input_dir, name))
+            cut = key_image(os.path.join(input_dir, name), args.key_color,
+                            os.path.join(args.mask_dir, out_name) if args.mask_dir else None)
         except Exception as exc:  # keep processing the rest of the batch
             failures += 1
             sys.stderr.write("FAILED %s: %s\n" % (name, exc))

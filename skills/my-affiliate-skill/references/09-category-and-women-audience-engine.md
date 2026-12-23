@@ -1,5 +1,7 @@
 # 09 — Adaptive Category Intelligence Engine, Product Identity Lock & Dedicated Women Mode (`Style 6`)
 
+> **v2 scope.** Studio photo instructions use green as the default. For green products substitute magenta #FF00FF throughout the prompt and processing steps. For conflicting colors use a reviewed matte. Presets 7–10 use independent media layouts. In A/B mode change only the declared variable.
+
 > Purpose: Ensure every product gets a **category-accurate, audience-specific marketing approach** instead of generic templates — including a dedicated **`Women Mode` (`Style 6 — Femme Chic`)** built specifically for women's shoes, apparel, pants/bottoms, bags, and beauty.
 
 ---

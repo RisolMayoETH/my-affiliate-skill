@@ -1,3 +1,10 @@
+import "@fontsource/plus-jakarta-sans/latin-500.css";
+import "@fontsource/plus-jakarta-sans/latin-600.css";
+import "@fontsource/plus-jakarta-sans/latin-700.css";
+import "@fontsource/plus-jakarta-sans/latin-800.css";
+import "@fontsource/instrument-serif/latin-400.css";
+import "@fontsource/instrument-serif/latin-400-italic.css";
+import {StudioTimeline,useMotionFrame} from "./StudioTimeline";
 /**
  * Style6FemmeChicTemplate.tsx
  * STYLE 6 — FEMME CHIC / BOUTIQUE LOOKBOOK (Dedicated Women-Targeted Track)
@@ -16,7 +23,6 @@
  *  - Typography: Instrument Serif Italic + Plus Jakarta Sans (clean proportional luxury lookbook)
  *  - Delicate Hairline Eyebrows + Diamond Occasion Strip + Clean SwatchDots (ZERO generic white bordered pills with checkmarks!)
  *  - Shopee Video 20:9 Safe Zone (x=135..915, y=218..1118), ZERO mid-video bottom bars in Scenes 1-3
- *  - Adaptive Pacing Ready: wire S1..S4 directly from SCENES / TOTAL_FRAMES in ./<slug>Transcript
  *  - Platform CTA note: Shopee uses "keranjang bawah" + bottom-left arrow; swap wording & soften pulse for TikTok "keranjang kuning"
  */
 import React from "react";
@@ -29,13 +35,10 @@ import {
   interpolate,
   spring,
   staticFile,
-  useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-// import { SCENES, TOTAL_FRAMES } from "./<slug>Transcript";
 
 const SLUG = "product_slug";
-const TOTAL_FRAMES = 690; // Replace with imported TOTAL_FRAMES (supports 14-35s adaptive pacing)
 
 // Pick curated feminine palette matching product mood (references/09-category-and-women-audience-engine.md):
 //  - "blush-rose"    : Heels, flatshoes, Mary Jane, dresses, feminine bags, makeup
@@ -102,12 +105,9 @@ const FEMME_PALETTES: Record<FemmePaletteKey, FemmePalette> = {
 const P = FEMME_PALETTES[PALETTE_MODE];
 
 const S1_DUR = 165;
-const S2_START = 165;
 const S2_DUR = 195;
-const S3_START = 360;
 const S3_DUR = 150;
-const S4_START = 510;
-const S4_DUR = Math.max(180, TOTAL_FRAMES - S4_START);
+const S4_DUR = 180;
 
 const FONTS = {
   serif: "'Instrument Serif', Georgia, serif",
@@ -122,7 +122,6 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 const FontLoader: React.FC = () => (
   <style>{`
-    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
     * { box-sizing: border-box; }
   `}</style>
 );
@@ -197,7 +196,7 @@ const LookbookProduct: React.FC<{
   mode = "silkFloat",
   origin = "50% 50%",
 }) => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const { fps } = useVideoConfig();
   const lf = Math.max(0, f - startFrame);
   const enter = spring({ frame: lf, fps, config: { damping: 18, stiffness: 165 } });
@@ -254,7 +253,7 @@ const LookbookProduct: React.FC<{
 };
 
 const SilkWipe: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const p = interpolate(f, [0, 13], [0, 1], { ...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1) });
   if (p >= 1) return null;
   return (
@@ -285,7 +284,7 @@ const SilkWipe: React.FC = () => {
 };
 
 const EditorialEyebrow: React.FC<{ delay?: number; children: React.ReactNode }> = ({ delay = 0, children }) => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const { fps } = useVideoConfig();
   const p = spring({ frame: Math.max(0, f - delay), fps, config: { damping: 18, stiffness: 190 } });
   return (
@@ -318,7 +317,7 @@ const EditorialEyebrow: React.FC<{ delay?: number; children: React.ReactNode }> 
 };
 
 const SoftFadeLine: React.FC<{ delay?: number; children: React.ReactNode }> = ({ delay = 0, children }) => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const { fps } = useVideoConfig();
   const p = spring({ frame: Math.max(0, f - delay), fps, config: { damping: 18, stiffness: 185 } });
   return (
@@ -335,7 +334,7 @@ const SoftFadeLine: React.FC<{ delay?: number; children: React.ReactNode }> = ({
 
 // Scene 1: Graceful Lookbook Opener — 3-angle silk flash (0..18) + Hook Headline -> Hero Reveal
 const Scene1LookbookHook: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const flashes = ["05-angle.png", "02-angle.png", "08-angle.png"];
   const isFlash = f < 18;
   const flashIdx = Math.min(2, Math.floor(f / 6));
@@ -388,7 +387,7 @@ const Scene1LookbookHook: React.FC = () => {
 
 // Scene 2: Craft, Silhouette & Fit Proof (2 calm headlines over 3 snappy visual angles)
 const Scene2SilhouetteProof: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const c1 = Math.round(S2_DUR * 0.36);
   const c2 = Math.round(S2_DUR * 0.68);
   const beats = [
@@ -427,7 +426,7 @@ const Scene2SilhouetteProof: React.FC = () => {
 
 // Scene 3: Mix-and-Match Versatility (customize OccasionStrip ONLY to verified occasions)
 const Scene3MixAndMatch: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const mid = Math.round(S3_DUR * 0.5);
   const occasions = ["NGANTOR", "KULIAH", "HANGOUT"]; // Customize per product!
 
@@ -467,7 +466,7 @@ const Scene3MixAndMatch: React.FC = () => {
 
 // Scene 4: Clean SwatchDots + Early Click-Curiosity CTA (Shopee "keranjang bawah" / TikTok "keranjang kuning")
 const Scene4LookbookCTA: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const { fps } = useVideoConfig();
   const b1 = Math.round(S4_DUR * 0.40);
   const idx = f < b1 ? 0 : 1;
@@ -573,20 +572,13 @@ const Scene4LookbookCTA: React.FC = () => {
 export const Style6FemmeChicTemplate: React.FC = () => (
   <AbsoluteFill style={{ background: P.bg }}>
     <FontLoader />
-    <Sequence from={0} durationInFrames={S1_DUR}><Scene1LookbookHook /></Sequence>
-    <Sequence from={S2_START} durationInFrames={S2_DUR}><Scene2SilhouetteProof /></Sequence>
-    <Sequence from={S3_START} durationInFrames={S3_DUR}><Scene3MixAndMatch /></Sequence>
-    <Sequence from={S4_START} durationInFrames={S4_DUR}><Scene4LookbookCTA /></Sequence>
-
-    <Audio
-      src={staticFile(`${SLUG}/audio/bgm-femme.mp3`)}
-      volume={(f) => Math.min(interpolate(f, [0, 16], [0, 0.14], clamp), interpolate(f, [TOTAL_FRAMES - 24, TOTAL_FRAMES], [0.14, 0], clamp))}
-      loop
-    />
-    <Sequence from={8}><Audio src={staticFile(`${SLUG}/audio/${SLUG}-vo.mp3`)} volume={1.0} /></Sequence>
-    <Sequence from={S2_START - 1} durationInFrames={26}><Audio src={staticFile(`${SLUG}/audio/sfx-whoosh-clean.mp3`)} volume={0.34} /></Sequence>
-    <Sequence from={S3_START - 1} durationInFrames={26}><Audio src={staticFile(`${SLUG}/audio/sfx-whoosh-clean.mp3`)} volume={0.34} /></Sequence>
-    <Sequence from={S4_START - 1} durationInFrames={26}><Audio src={staticFile(`${SLUG}/audio/sfx-whoosh-clean.mp3`)} volume={0.36} /></Sequence>
-    <Sequence from={S4_START + 34} durationInFrames={24}><Audio src={staticFile(`${SLUG}/audio/sfx-chime-brand.mp3`)} volume={0.44} /></Sequence>
+    <StudioTimeline slug={SLUG} scenes={[Scene1LookbookHook, Scene2SilhouetteProof, Scene3MixAndMatch, Scene4LookbookCTA]}
+      lengths={[165, 195, 150, 180]} bgm="bgm-femme.mp3" level={0.14}
+      effects={[
+        [2, 0, 26, "sfx-whoosh-clean.mp3", 0.34],
+        [3, 0, 26, "sfx-whoosh-clean.mp3", 0.34],
+        [4, 0, 26, "sfx-whoosh-clean.mp3", 0.36],
+        [4, 34, 24, "sfx-chime-brand.mp3", 0.44],
+      ]}/>
   </AbsoluteFill>
 );

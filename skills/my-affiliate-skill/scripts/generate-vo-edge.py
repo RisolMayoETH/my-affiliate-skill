@@ -4,7 +4,7 @@ generate-vo-edge.py
 Free expressive Indonesian neural TTS fallback (Microsoft Edge TTS `id-ID-GadisNeural`)
 when ElevenLabs credits are unavailable. Supports per-scene `rate` and `pitch` tuning
 inside `scenes.json`, outputs broadcast-normalized `-15 LUFS` MP3 + exact 30fps word-level
-`<slug>Transcript.ts` compatible with all 5 Remotion Style templates.
+`<slug>Transcript.ts` compatible with the Remotion templates.
 
 Usage:
     python scripts/generate-vo-edge.py scenes.json "<out-vo.mp3>" "<outTranscript.ts>"
@@ -12,6 +12,8 @@ Usage:
 import asyncio
 import json
 import math
+import tempfile
+from pathlib import Path
 import os
 import re
 import subprocess
@@ -20,7 +22,6 @@ import edge_tts
 
 FPS = 30
 VO_DELAY_FRAMES = 8
-GAP_SEC = 0.24
 TAIL_FRAMES = 45
 VOICE = "id-ID-GadisNeural"
 
@@ -60,19 +61,14 @@ def probe_duration(path):
 
 
 async def run(scenes_json, out_mp3, out_ts):
-    with open(scenes_json, "r", encoding="utf-8-sig") as f:
-        scenes = json.load(f)
+    scenes = json.loads(subprocess.check_output(["node", str(Path(__file__).with_name("generate-vo.mjs")), scenes_json, out_mp3, out_ts, "--dry-run"],text=True))
+    os.makedirs(os.path.dirname(os.path.abspath(out_mp3)),exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="vo-") as tmp_dir:
+        await render(scenes, out_mp3, out_ts, tmp_dir)
 
-    tmp_dir = os.path.join(os.path.dirname(os.path.abspath(out_mp3)), "_edge_tmp")
-    os.makedirs(tmp_dir, exist_ok=True)
-    os.makedirs(os.path.dirname(os.path.abspath(out_ts)), exist_ok=True)
 
-    gap_wav = os.path.join(tmp_dir, "gap.wav")
-    subprocess.run(
-        ["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", str(GAP_SEC), gap_wav, "-loglevel", "warning"],
-        check=True,
-    )
-
+async def render(scenes, out_mp3, out_ts, tmp_dir):
+    os.makedirs(os.path.dirname(os.path.abspath(out_ts)),exist_ok=True)
     concat_list = []
     cur_sec = 0.0
     out_scenes = []
@@ -82,6 +78,8 @@ async def run(scenes_json, out_mp3, out_ts):
         wav_path = os.path.join(tmp_dir, f"s{i}.wav")
         print(f"  [{i+1}/{len(scenes)}] Synthesizing {sc['id']} ({VOICE})...")
         words = await synth_scene(sc, raw_mp3)
+        if not words:
+            raise ValueError("No word timing for " + sc["id"])
         # Keep leading timing intact so edge-tts WordBoundary offsets stay frame-accurate;
         # only trim trailing dead silence (matches generate-vo.mjs non-shifting alignment).
         subprocess.run(
@@ -118,14 +116,17 @@ async def run(scenes_json, out_mp3, out_ts):
         })
         concat_list.append(wav_path)
         cur_sec += dur
-        if i < len(scenes) - 1:
+        if i < len(scenes) - 1 and sc["pauseAfterMs"]:
+            gap_wav = os.path.join(tmp_dir, f"gap{i}.wav")
+            gap_sec = sc["pauseAfterMs"] / 1000
+            subprocess.run(["ffmpeg","-v","error","-f","lavfi","-i",f"anullsrc=r=44100:cl=stereo:d={gap_sec}",gap_wav],check=True)
             concat_list.append(gap_wav)
-            cur_sec += GAP_SEC
+            cur_sec += gap_sec
 
     list_file = os.path.join(tmp_dir, "concat.txt")
     with open(list_file, "w", encoding="utf-8") as f:
         for p in concat_list:
-            f.write(f"file '{p.replace(os.sep, '/')}'\n")
+            f.write(f"file '{os.path.basename(p)}'\n")
 
     subprocess.run(
         ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", list_file, "-af", "loudnorm=I=-15:TP=-1.5:LRA=10", "-ar", "44100", "-ac", "2", "-b:a", "192k", out_mp3, "-loglevel", "warning"],
@@ -143,15 +144,8 @@ async def run(scenes_json, out_mp3, out_ts):
     with open(out_ts, "w", encoding="utf-8") as f:
         f.write(ts_content)
 
-    for fn in os.listdir(tmp_dir):
-        try:
-            os.remove(os.path.join(tmp_dir, fn))
-        except OSError:
-            pass
-    try:
-        os.rmdir(tmp_dir)
-    except OSError:
-        pass
+    Path(out_ts+".json").write_text(json.dumps(dict(scenes=out_scenes, fps=FPS,
+        delay=VO_DELAY_FRAMES, totalFrames=total_frames),ensure_ascii=False,indent=2),encoding="utf8")
 
     print(f"DONE! {out_mp3} | {total_frames}f ({total_frames/FPS:.2f}s)")
     for s in out_scenes:

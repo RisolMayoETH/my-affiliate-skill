@@ -1,15 +1,15 @@
-# 03 — Remotion 5-Style Editing & Anti-AI-Pill Motion Architecture
+# 03 — Remotion 6-Style Editing & Anti-AI-Pill Motion Architecture
 
-This manual documents the **5 permanent, user-approved Remotion studio styles (`Style 1..5`)** for producing high-converting, box-free, anti-AI-pill **9:16 vertical Shopee & TikTok Affiliate videos (`1080×1920 @ 30fps`)**.
+This manual documents the **6 Remotion studio styles (`Style 1..6`)** for producing high-converting, box-free, anti-AI-pill **9:16 vertical Shopee & TikTok Affiliate videos (`1080×1920 @ 30fps`)**.
 
 ---
 
-## 1. Universal Architectural Invariants (NEVER Break Across All 5 Styles!)
+## 1. Studio design rules (blue background applies to Styles 1–5)
 
 1. **Solid Light-Blue `#92E0FD` Stage, Seamless in Every Scene (NO Gradient, NO Boxed Frames, NO White Circle):**
    - Every style (`Style 1..5`) uses the **same solid light-blue `#92E0FD` backdrop in every scene** (approved 2026-12-22). Style identity comes from typography, accent colors, and motion — never from backdrop gradients or color cycling. **Muse Single-Shot HD photos are generated on solid flat chroma-key green** and cut out before compositing, so there is **zero white spotlight circle** and **zero rectangular box seam**.
 2. **Green Chroma-Key Transparent Cutout PNGs, Built-In Shadow Only (NO Template `drop-shadow`, NO `mixBlendMode: "multiply"`, NO Moving Box):**
-   - Process Muse green-background renders through `python3 scripts/chroma-key-green-shadow.py <input-dir> <output-dir>` (**mandatory!** — removes **only the solid green**, preserves the product's built-in contact shadow semi-transparent and natural, despills, leaves **no green fringe**; transparent PNG per input image, same filename). Render directly as `<Img>` with **no CSS `filter: drop-shadow(...)`** — the shadow baked into the PNG is the only shadow; stacking a template shadow on it creates a black smudge under the product. **Zero moving box during transitions, zero white spotlight circle.**
+   - Process Muse green-background renders through `python3 scripts/chroma-key-green-shadow.py <input-dir> <output-dir>` (**mandatory!** — removes **only the solid green**, preserves the product's built-in contact shadow semi-transparent and natural, despills, leaves **no green fringe**; transparent PNG per input image, same stem, .png extension). Render directly as `<Img>` with **no CSS `filter: drop-shadow(...)`** — the shadow baked into the PNG is the only shadow; stacking a template shadow on it creates a black smudge under the product. **Zero moving box during transitions, zero white spotlight circle.**
 3. **Generous Portrait `3:4` Studio Container Scale + Built-In Shadow Only:**
    - Portrait `3:4` Muse HD PNGs (`~1080×1446`) carry clean 20% transparent margin around the product (never crop the preserved shadow off). Size the product wrapper generously (`width: 920..960`, `height: 920..940`, `top: 224..268`, `objectFit: "contain"`) so the real product looks bold and commanding on mobile screens, enlarged **+30% in Style 2–5** (Style 1 keeps its original size) without ever covering on-screen text; annotation labels go only in empty space, never over the product. Rely on the photorealistic contact shadow already inside the studio PNG (**NEVER** draw a disconnected fake gray oval/strip underneath, and never add a template `drop-shadow`!).
 4. **Strict Anti-AI-Pill Taste Rule:**
@@ -27,7 +27,7 @@ This manual documents the **5 permanent, user-approved Remotion studio styles (`
 
 ---
 
-## 2. Architecture Breakdown of the 5 Permanent Studio Styles
+## 2. Architecture Breakdown of the 6 Studio Styles
 
 ### Style 1 — Bright Sky Studio (`Style1BrightBlueTemplate.tsx` / `AffiliateAdTemplate.tsx`)
 - **Backdrop:** Solid light blue `#92E0FD`, seamless in every scene (no gradient, no color cycling); no template `drop-shadow` — built-in image shadow only. Product at original size (no +30%).
@@ -98,12 +98,12 @@ This manual documents the **5 permanent, user-approved Remotion studio styles (`
 
 ## 4. Adaptive 3-, 4-, or 5-Beat Pacing & Platform CTA Notes
 
-All 5 templates default to a 4-scene structure for readability, but **should adapt to the product's Pacing Tier** ([07-audience-storytelling-and-pacing.md](./07-audience-storytelling-and-pacing.md)) rather than forcing every product into a fixed `23s` or `28s` duration:
+The six studio templates use a shared transcript-driven timeline. Choose the pacing tier ([07-audience-storytelling-and-pacing.md](./07-audience-storytelling-and-pacing.md)) rather than forcing every product into a fixed `23s` or `28s` duration:
 
-- **Drive `<Sequence>` Boundaries from `Transcript.ts`:** Import `SCENES` and `TOTAL_FRAMES` from `./<slug>Transcript` and compute `S1_DUR`, `S2_START/DUR`, etc. from `SCENES[i].startFrame` / `SCENES[i].endFrame` so audio and visuals stay locked cleanly across any runtime (`14–35s`).
+- **Timing.** The project builder creates Transcript.ts from the VO sidecar. StudioTimeline maps each real beat onto its native animation length. Keep local animation constants unchanged. The CTA beat must be ≥90 frames with ≥15 frames after speech.
 - **3-Beat (Tier A, `14–18s`):** Render `Scene1` (Hook) → `Scene2` (Proof + Variant) → `Scene4` (CTA), omitting `Scene3` so simple products stay tight.
 - **4-Beat (Tier B, `19–26s`):** Use the standard `Scene1 → Scene2 → Scene3 → Scene4` flow.
-- **5-Beat (Tier C, `26–35s`):** Split `Scene2` into two proof/objection `<Sequence>` blocks (`Scene2A` = core feature proof, `Scene2B` = secondary proof or objection handling) before `Scene3` and `Scene4`.
+- **5-Beat (Tier C, `26–35s`):** Supply a concise third beat and `studio/proof-b.png` for the two proof/objection blocks (`Scene2A` = core feature proof, `Scene2B` = secondary proof or objection handling) before `Scene3` and `Scene4`.
 - **Platform CTA Adaptation:**
   - **Shopee Video:** Keep the single-line orange CTA at `top: 996` with the animated bottom-left diagonal arrow (`↙`) aimed at Shopee's bottom-left basket (`4.5–5.8s` hold).
   - **TikTok Shop:** Swap copy to `keranjang kuning` / `cek di keranjang`, soften pulsing animation if desired, and keep CTA concise (`<= 28–32 chars`, `4.0–5.2s` hold) so it never competes with TikTok's bottom caption overlay.

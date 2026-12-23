@@ -1,3 +1,9 @@
+import "@fontsource/plus-jakarta-sans/latin-500.css";
+import "@fontsource/plus-jakarta-sans/latin-600.css";
+import "@fontsource/plus-jakarta-sans/latin-700.css";
+import "@fontsource/plus-jakarta-sans/latin-800.css";
+import "@fontsource/anton/latin-400.css";
+import {StudioTimeline,useMotionFrame} from "./StudioTimeline";
 /**
  * Style1BrightBlueTemplate.tsx
  * Reference Drop-In Seamless Studio Remotion Composition (9:16 Native Vertical, 1080x1920 @ 30fps)
@@ -12,7 +18,6 @@
  *  - Decoupled Cadence: fast product cuts (1.8-2.4s) under calm readable headlines (3.5-4.8s)
  *  - Trigger-Matched Scene 4 visuals (Rp ??.??? mystery tag, + WARNA LAIN Zeigarnik pill, spy/check headers)
  *  - Early-entry single-line Click-Curiosity CTA (~4.8s hold) with bottom-left diagonal arrow (↙) aimed at Shopee's basket
- *  - Adaptive pacing note: defaults to 23s / 690f; swap to imported SCENES/TOTAL_FRAMES for 3–5 beat scripts (14–35s)
  *  - Platform CTA note: Shopee uses "keranjang bawah" / ↙ bottom-left arrow; adapt wording & cue for TikTok "keranjang kuning"
  */
 import React from "react";
@@ -25,13 +30,10 @@ import {
   interpolate,
   spring,
   staticFile,
-  useCurrentFrame,
   useVideoConfig,
 } from "remotion";
 
 // Replace with your generated transcript import:
-// import { TOTAL_FRAMES } from "./<slug>Transcript";
-const TOTAL_FRAMES = 690; // 23.0s @ 30fps (18-24s high-retention Click-Curiosity target)
 
 // Solid light-blue studio background (seamless in every scene); decorative blues stay very light on top of it
 const C = {
@@ -121,7 +123,6 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 const FontLoader: React.FC = () => (
   <style>{`
-    @import url('https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap');
     * { box-sizing: border-box; }
   `}</style>
 );
@@ -140,7 +141,7 @@ const StageCanvas: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 const KineticMarquee: React.FC<{ text: string; top: number; speed?: number }> = ({
   text, top, speed = 2.5,
 }) => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const shift = speed >= 0 ? -((f * speed) % 920) : -920 + ((f * Math.abs(speed)) % 920);
   return (
     <div style={{ position: "absolute", left: 0, right: 0, top, overflow: "hidden", whiteSpace: "nowrap", pointerEvents: "none" }}>
@@ -161,7 +162,7 @@ const KineticMarquee: React.FC<{ text: string; top: number; speed?: number }> = 
 };
 
 const StudioHalo: React.FC<{ cx: number; cy: number; r: number }> = ({ cx, cy, r }) => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   return (
     <div style={{ position: "absolute", left: cx - r, top: cy - r, width: r * 2, height: r * 2, pointerEvents: "none", transform: `rotate(${f * 0.72}deg)` }}>
       <svg width={r * 2} height={r * 2} viewBox={`0 0 ${r * 2} ${r * 2}`}>
@@ -186,7 +187,7 @@ const DynamicProduct: React.FC<{
 }> = ({
   src, top = 420, width = 760, height = 615, startFrame = 0, duration = 64, mode = "popUp", origin = "50% 50%",
 }) => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const { fps } = useVideoConfig();
   const lf = Math.max(0, f - startFrame);
   const enter = spring({ frame: lf, fps, config: { damping: 13, stiffness: 235 } });
@@ -258,7 +259,7 @@ const DynamicProduct: React.FC<{
 };
 
 const MaskedLine: React.FC<{ delay: number; children: React.ReactNode }> = ({ delay, children }) => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const { fps } = useVideoConfig();
   const p = spring({ frame: Math.max(0, f - delay), fps, config: { damping: 16, stiffness: 230 } });
   return (
@@ -274,7 +275,7 @@ const MaskedLine: React.FC<{ delay: number; children: React.ReactNode }> = ({ de
 const PopPill: React.FC<{ delay: number; bg: string; color?: string; children: React.ReactNode }> = ({
   delay, bg, color = "#FFF", children,
 }) => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const { fps } = useVideoConfig();
   const s = spring({ frame: Math.max(0, f - delay), fps, config: { damping: 13, stiffness: 245 } });
   return (
@@ -301,7 +302,7 @@ const PopPill: React.FC<{ delay: number; bg: string; color?: string; children: R
 };
 
 const SlashWipe: React.FC<{ colorA?: string; colorB?: string }> = ({ colorA = C.blue, colorB = C.ink }) => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const p = interpolate(f, [0, 13], [0, 1], { ...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1) });
   if (p >= 1) return null;
   return (
@@ -314,7 +315,7 @@ const SlashWipe: React.FC<{ colorA?: string; colorB?: string }> = ({ colorA = C.
 
 // Scene 1 (0..174f = 5.8s): 4-Angle Rapid Flash (0..24) + 2 Snappy Cuts + Curiosity Open-Loop OR Pain-Slash Hook
 const Scene1Hook: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const { fps } = useVideoConfig();
   const flashes = ["02-side.png", "03-feature.png", "05-alt1.png", "06-alt2.png"];
   const isFlash = f < 24;
@@ -410,7 +411,7 @@ const Scene1Hook: React.FC = () => {
 
 // Scene 2 (192f = 6.4s): Sensory Micro-Proof + Forward Bridge — 3 Snappy Product Cuts (2.1s) + 2 Calm Headlines + Clean Bottom
 const Scene2Feature: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const productBeats = [
     { from: 0, img: "07-front-hd.png", mode: "detailZoom" as MotionMode, origin: "50% 60%" },
     { from: 64, img: "05-alt1.png", mode: "slideLeft" as MotionMode, origin: "50% 50%" },
@@ -451,7 +452,7 @@ const Scene2Feature: React.FC = () => {
 
 // Scene 3 (144f = 4.8s): Identity Mirror & Controlled Mystery — 2 Snappy Cuts (2.4s) + 1 Steady Calm Headline (4.8s)
 const Scene3MultiAngle: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const productBeats = [
     { from: 0, img: "03-feature.png", mode: "popTilt" as MotionMode },
     { from: 72, img: "06-alt2.png", mode: "slideRight" as MotionMode },
@@ -486,7 +487,7 @@ const Scene3MultiAngle: React.FC = () => {
 
 // Scene 4 (180f = 6.0s): Trigger-Matched Visual Accent + Early CTA Entry (4.8s hold) + Bottom-Left Arrow (↙)
 const Scene4CuriosityCTA: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const { fps } = useVideoConfig();
   const beats = [
     { from: 0, img: "04-lineup.png", mode: "panAcross" as MotionMode },
@@ -616,25 +617,18 @@ const Scene4CuriosityCTA: React.FC = () => {
 export const Style1BrightBlueTemplate: React.FC = () => (
   <AbsoluteFill style={{ background: C.bg }}>
     <FontLoader />
-    <Sequence from={0} durationInFrames={174}><Scene1Hook /></Sequence>
-    <Sequence from={174} durationInFrames={192}><Scene2Feature /></Sequence>
-    <Sequence from={366} durationInFrames={144}><Scene3MultiAngle /></Sequence>
-    <Sequence from={510} durationInFrames={Math.max(180, TOTAL_FRAMES - 510)}><Scene4CuriosityCTA /></Sequence>
-
-    <Audio
-      src={staticFile(`${SLUG}/audio/bgm.mp3`)}
-      volume={(f) => Math.min(interpolate(f, [0, 14], [0, 0.16], clamp), interpolate(f, [TOTAL_FRAMES - 24, TOTAL_FRAMES], [0.16, 0], clamp))}
-      loop
-    />
-    <Sequence from={8}><Audio src={staticFile(`${SLUG}/audio/${SLUG}-vo.mp3`)} volume={1.0} /></Sequence>
-    <Sequence from={0} durationInFrames={16}><Audio src={staticFile(`${SLUG}/audio/sfx-beat-snap.mp3`)} volume={0.48} /></Sequence>
-    <Sequence from={12} durationInFrames={14}><Audio src={staticFile(`${SLUG}/audio/sfx-beat-snap.mp3`)} volume={0.36} /></Sequence>
-    <Sequence from={92} durationInFrames={24}><Audio src={staticFile(`${SLUG}/audio/sfx-pop-ui.mp3`)} volume={0.5} /></Sequence>
-    <Sequence from={173} durationInFrames={28}><Audio src={staticFile(`${SLUG}/audio/sfx-whoosh-clean.mp3`)} volume={0.48} /></Sequence>
-    <Sequence from={238} durationInFrames={22}><Audio src={staticFile(`${SLUG}/audio/sfx-pop-ui.mp3`)} volume={0.4} /></Sequence>
-    <Sequence from={365} durationInFrames={28}><Audio src={staticFile(`${SLUG}/audio/sfx-whoosh-clean.mp3`)} volume={0.48} /></Sequence>
-    <Sequence from={438} durationInFrames={22}><Audio src={staticFile(`${SLUG}/audio/sfx-pop-ui.mp3`)} volume={0.4} /></Sequence>
-    <Sequence from={509} durationInFrames={28}><Audio src={staticFile(`${SLUG}/audio/sfx-whoosh-clean.mp3`)} volume={0.5} /></Sequence>
-    <Sequence from={544} durationInFrames={24}><Audio src={staticFile(`${SLUG}/audio/sfx-beat-snap.mp3`)} volume={0.55} /></Sequence>
+    <StudioTimeline slug={SLUG} scenes={[Scene1Hook, Scene2Feature, Scene3MultiAngle, Scene4CuriosityCTA]}
+      lengths={[174, 192, 144, 180]} bgm="bgm.mp3" level={0.16}
+      effects={[
+        [1, 0, 16, "sfx-beat-snap.mp3", 0.48],
+        [1, 12, 14, "sfx-beat-snap.mp3", 0.36],
+        [1, 92, 24, "sfx-pop-ui.mp3", 0.5],
+        [2, 0, 28, "sfx-whoosh-clean.mp3", 0.48],
+        [2, 64, 22, "sfx-pop-ui.mp3", 0.4],
+        [3, 0, 28, "sfx-whoosh-clean.mp3", 0.48],
+        [3, 72, 22, "sfx-pop-ui.mp3", 0.4],
+        [4, 0, 28, "sfx-whoosh-clean.mp3", 0.5],
+        [4, 34, 24, "sfx-beat-snap.mp3", 0.55],
+      ]}/>
   </AbsoluteFill>
 );

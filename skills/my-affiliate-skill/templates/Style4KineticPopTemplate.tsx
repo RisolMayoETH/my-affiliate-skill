@@ -1,3 +1,10 @@
+import "@fontsource/plus-jakarta-sans/latin-500.css";
+import "@fontsource/plus-jakarta-sans/latin-600.css";
+import "@fontsource/plus-jakarta-sans/latin-700.css";
+import "@fontsource/plus-jakarta-sans/latin-800.css";
+import "@fontsource/bricolage-grotesque/latin-700.css";
+import "@fontsource/bricolage-grotesque/latin-800.css";
+import {StudioTimeline,useMotionFrame} from "./StudioTimeline";
 /**
  * Style4KineticPopTemplate.tsx
  * STYLE 4 — KINETIC POP FLASH (v2 — Direct "3 ALASAN" Hook + Bricolage Grotesque 800!)
@@ -7,7 +14,7 @@
  *  - Product photos generated on solid green chroma-key background; ONLY the green is keyed out via
  *    scripts/chroma-key-green-shadow.py so the product's own soft contact shadow is preserved as-is,
  *    then composited on solid #92E0FD with NO template drop-shadow (shadow comes purely from the image) + animated SVG waves in very light blue tints (#7ED6FA / #A8E8FE / #C9F3FE) at low opacity
- *  - ZERO "stop scroll" filler — opens straight into "3 ALASAN [PRODUK] INI / BIKIN LUPA YANG LAMA!"
+ *  - ZERO "stop scroll" filler — opens straight into "3 ALASAN PRODUK INI / BIKIN LUPA YANG LAMA!"
  *  - Attractive proportional display typography: Bricolage Grotesque 800 + Plus Jakarta Sans 700-900
  *  - ZERO boxed frames, ZERO white spotlight circle, ZERO moving blue box
  *  - ZERO AI-template SaaS pills (sharp tilted KineticTape blocks + animated hopping variant underline)
@@ -24,21 +31,15 @@ import {
   interpolate,
   spring,
   staticFile,
-  useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-// import { TOTAL_FRAMES } from "./<slug>Transcript";
 
 const SLUG = "product_slug";
-const TOTAL_FRAMES = 799; // Replace with imported TOTAL_FRAMES
 
 const S1_DUR = 120;
-const S2_START = 120;
 const S2_DUR = 262;
-const S3_START = 382;
 const S3_DUR = 172;
-const S4_START = 554;
-const S4_DUR = Math.max(180, TOTAL_FRAMES - S4_START);
+const S4_DUR = 245;
 
 const C = {
   bg: "#92E0FD", // solid light-blue background, seamless in every scene
@@ -67,7 +68,6 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 const FontLoader: React.FC = () => (
   <style>{`
-    @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap');
     * { box-sizing: border-box; }
   `}</style>
 );
@@ -77,7 +77,7 @@ const PopWaveCanvas: React.FC<{ topColor?: string; bottomColor?: string; childre
   bottomColor = C.waveMid,
   children,
 }) => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const w1 = Math.sin(f * 0.045) * 26;
   const w2 = Math.cos(f * 0.04) * 24;
   return (
@@ -121,7 +121,7 @@ const PopProduct: React.FC<{
   mode = "whipRight",
   origin = "50% 50%",
 }) => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const { fps } = useVideoConfig();
   const lf = Math.max(0, f - startFrame);
   const snap = spring({ frame: lf, fps, config: { damping: 11, stiffness: 255 } });
@@ -190,7 +190,7 @@ const KineticTape: React.FC<{ bg: string; color?: string; tilt?: number; delay: 
   delay,
   children,
 }) => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const { fps } = useVideoConfig();
   const s = spring({ frame: Math.max(0, f - delay), fps, config: { damping: 12, stiffness: 260 } });
   return (
@@ -211,7 +211,7 @@ const KineticTape: React.FC<{ bg: string; color?: string; tilt?: number; delay: 
 };
 
 const Scene1PopHook: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const { fps } = useVideoConfig();
   const flashes = ["06-angle.png", "05-angle.png", "01-angle.png"];
   const isFlash = f < 18;
@@ -258,7 +258,7 @@ const Scene1PopHook: React.FC = () => {
 };
 
 const Scene2FactsOneTwo: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const c1 = Math.round(S2_DUR * 0.35);
   const c2 = Math.round(S2_DUR * 0.63);
   const isFact2 = f >= c2;
@@ -290,7 +290,7 @@ const Scene2FactsOneTwo: React.FC = () => {
 };
 
 const Scene3FactThree: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const mid = Math.round(S3_DUR * 0.58);
   return (
     <PopWaveCanvas topColor={C.waveDeep} bottomColor={C.waveMid}>
@@ -317,7 +317,7 @@ const Scene3FactThree: React.FC = () => {
 };
 
 const Scene4SizePopCTA: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const { fps } = useVideoConfig();
   const b1 = Math.round(S4_DUR * 0.40);
   const idx = f < b1 ? 0 : 1;
@@ -393,20 +393,14 @@ const Scene4SizePopCTA: React.FC = () => {
 export const Style4KineticPopTemplate: React.FC = () => (
   <AbsoluteFill style={{ background: C.bg }}>
     <FontLoader />
-    <Sequence from={0} durationInFrames={S1_DUR}><Scene1PopHook /></Sequence>
-    <Sequence from={S2_START} durationInFrames={S2_DUR}><Scene2FactsOneTwo /></Sequence>
-    <Sequence from={S3_START} durationInFrames={S3_DUR}><Scene3FactThree /></Sequence>
-    <Sequence from={S4_START} durationInFrames={S4_DUR}><Scene4SizePopCTA /></Sequence>
-    <Audio
-      src={staticFile(`${SLUG}/audio/bgm.mp3`)}
-      volume={(f) => Math.min(interpolate(f, [0, 12], [0, 0.16], clamp), interpolate(f, [TOTAL_FRAMES - 24, TOTAL_FRAMES], [0.16, 0], clamp))}
-      loop
-    />
-    <Sequence from={8}><Audio src={staticFile(`${SLUG}/audio/${SLUG}-vo.mp3`)} volume={1.0} /></Sequence>
-    <Sequence from={0} durationInFrames={14}><Audio src={staticFile(`${SLUG}/audio/sfx-beat-snap.mp3`)} volume={0.48} /></Sequence>
-    <Sequence from={12} durationInFrames={14}><Audio src={staticFile(`${SLUG}/audio/sfx-beat-snap.mp3`)} volume={0.44} /></Sequence>
-    <Sequence from={S2_START} durationInFrames={24}><Audio src={staticFile(`${SLUG}/audio/sfx-pop-ui.mp3`)} volume={0.46} /></Sequence>
-    <Sequence from={S3_START} durationInFrames={24}><Audio src={staticFile(`${SLUG}/audio/sfx-whoosh-clean.mp3`)} volume={0.46} /></Sequence>
-    <Sequence from={S4_START} durationInFrames={24}><Audio src={staticFile(`${SLUG}/audio/sfx-pop-ui.mp3`)} volume={0.46} /></Sequence>
+    <StudioTimeline slug={SLUG} scenes={[Scene1PopHook, Scene2FactsOneTwo, Scene3FactThree, Scene4SizePopCTA]}
+      lengths={[120, 262, 172, 245]} bgm="bgm.mp3" level={0.16}
+      effects={[
+        [1, 0, 14, "sfx-beat-snap.mp3", 0.48],
+        [1, 12, 14, "sfx-beat-snap.mp3", 0.44],
+        [2, 0, 24, "sfx-pop-ui.mp3", 0.46],
+        [3, 0, 24, "sfx-whoosh-clean.mp3", 0.46],
+        [4, 0, 24, "sfx-pop-ui.mp3", 0.46],
+      ]}/>
   </AbsoluteFill>
 );

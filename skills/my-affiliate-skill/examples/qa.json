@@ -1,0 +1,12 @@
+{
+  "synthetic":true,
+  "scores":[8,8,8,9,8,9,8,8,8,8],
+  "unsupportedClaims":[],
+  "opening":{
+    "firstFrame":"Tampilkan tas dari depan pada frame 0.",
+    "reveal":"Sorot gesper kecil pada detik 0,5.",
+    "payoff":"Kembali ke tampilan utuh pada detik 1,5 sampai 3.",
+    "readableMuted":true
+  },
+  "proof":[{"claim":"Gesper kecil di tengah","source":"Contoh fiktif, foto depan nomor 1"}]
+}

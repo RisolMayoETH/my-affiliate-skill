@@ -6,7 +6,7 @@
 
 ## Part 1 — Creative Variation Engine (8 True Creative Axes)
 
-The 5 permanent studio styles (`Style 1..5`) handle **Visual Variation**. To prevent audience fatigue and platform repetition, vary videos across these **8 Creative Axes**:
+The 6 studio styles (`Style 1..6`) handle **Visual Variation**. To prevent audience fatigue and platform repetition, vary videos across these **8 Creative Axes**:
 
 | # | Creative Axis | Options / Source | Example Variation on the Same Product |
 |---|---|---|---|
@@ -20,7 +20,7 @@ The 5 permanent studio styles (`Style 1..5`) handle **Visual Variation**. To pre
 | **8** | **CTA Strategy** | 10 CTA Strategies ([06-hook-library-and-layout-variants.md](./06-hook-library-and-layout-variants.md)) | Variant exploration vs Objection removal vs Save-for-later vs Product detail |
 
 ### Multi-Concept Anti-Repetition Rule (1 Product → 3 to 5 Genuinely Distinct Concepts)
-When producing multiple videos for the **same product**:
+For exploration on the **same product** only. A/B experiments use [14](14-experiment-design.md) instead.
 - Every new concept **MUST differ from every other concept on at least 5 of the 8 Creative Axes**.
 - **HARD LOCK:** Never reuse the same Hook Family, primary USP slice, Narrative Structure, and CTA Strategy across two concepts of the same product.
 - Pair distinct creative concepts with distinct visual styles (`Style 1..5`), opening photos, and BGM tracks so **both creative strategy AND visual execution** are genuinely unique.

@@ -11,26 +11,30 @@
  * Usage:
  *   node scripts/generate-vo.mjs "<scenes.json>" "<out-vo.mp3>" "<outTranscript.ts>"
  *
- * scenes.json format:
- * [
- *   { "id": "s1_hook", "text": "Kira-kira ... sebagus ini harganya berapa? Tunggu deh, lihat dulu detailnya sebentar..." },
- *   { "id": "s2_feature", "text": "Bahannya ..., belum selesai, bagian ini juga ...!" },
- *   { "id": "s3_angles", "text": "Pas banget buat kerja, kuliah, sampai jalan santai seharian!" },
- *   { "id": "s4_cta", "text": "Nggak harus beli kok — coba tebak harganya lalu cek di keranjang bawah, dijamin kaget!" }
- * ]
+ * See examples/scenes.json for the input format. Append --dry-run to inspect settings offline.
  */
 
 import { execFileSync } from "child_process";
 import fs from "fs";
+import { resolveScenes } from "./voice-settings.mjs";
 import path from "path";
 
 const [, , scenesJsonPath, outAudioPath, outTranscriptPath] = process.argv;
 
 if (!scenesJsonPath || !outAudioPath || !outTranscriptPath) {
-  console.error('Usage: node scripts/generate-vo.mjs "<scenes.json>" "<out-vo.mp3>" "<outTranscript.ts>"');
+  console.error(
+    'Usage: node scripts/generate-vo.mjs "<scenes.json>" "<out-vo.mp3>" "<outTranscript.ts>"',
+  );
   process.exit(1);
 }
 
+const inputScenes = resolveScenes(
+  JSON.parse(fs.readFileSync(scenesJsonPath, "utf8").replace(/^\uFEFF/, "")),
+);
+if (process.argv.includes("--dry-run")) {
+  console.log(JSON.stringify(inputScenes, null, 2));
+  process.exit(0);
+}
 const API_KEY = process.env.ELEVENLABS_API_KEY;
 if (!API_KEY) {
   console.error("Missing ELEVENLABS_API_KEY environment variable!");
@@ -41,26 +45,19 @@ const VOICE_ID = "zjmMdjff4JG35O3EQJBV"; // Mona - Natural Expressive Indonesian
 const MODEL_ID = "eleven_multilingual_v2";
 const FPS = 30;
 const VO_DELAY = 8; // Start VO at frame 8 (0.27s) right inside the opening 4-angle flash
-const SCENE_GAP_SEC = 0.28; // Natural conversational breath between scenes
-const CTA_TAIL_FRAMES = 45; // 1.5s hold on closing CTA after final word
-
-const VOICE_SETTINGS = {
-  stability: 0.28,
-  similarity_boost: 0.78,
-  style: 0.70,
-  speed: 1.14,
-  use_speaker_boost: true,
-};
-
-const inputScenes = JSON.parse(fs.readFileSync(scenesJsonPath, "utf8"));
-const tmpDir = path.join(path.dirname(outAudioPath), ".tmp-vo");
-fs.mkdirSync(tmpDir, { recursive: true });
-fs.mkdirSync(path.dirname(outAudioPath), { recursive: true });
+const CTA_TAIL_FRAMES = 45;
+const audioDir = path.dirname(path.resolve(outAudioPath));
+fs.mkdirSync(audioDir, { recursive: true });
+const tmpDir = fs.mkdtempSync(path.join(audioDir, ".tmp-vo-"));
 fs.mkdirSync(path.dirname(outTranscriptPath), { recursive: true });
 
 function charsToWords(alignment, offsetSec) {
   if (!alignment?.characters?.length) return [];
-  const { characters, character_start_times_seconds: starts, character_end_times_seconds: ends } = alignment;
+  const {
+    characters,
+    character_start_times_seconds: starts,
+    character_end_times_seconds: ends,
+  } = alignment;
   const words = [];
   let cur = "";
   let wStart = null;
@@ -111,22 +108,28 @@ async function main() {
 
   for (let i = 0; i < inputScenes.length; i++) {
     const sc = inputScenes[i];
-    console.log(`[${i + 1}/${inputScenes.length}] Synthesizing ${sc.id} (Mona expressive)...`);
+    console.log(
+      `[${i + 1}/${inputScenes.length}] Synthesizing ${sc.id} (Mona expressive)...`,
+    );
 
     const body = {
       text: sc.text,
       model_id: MODEL_ID,
-      voice_settings: VOICE_SETTINGS,
+      voice_settings: sc.settings,
     };
     if (i > 0) body.previous_text = inputScenes[i - 1].text;
     if (i < inputScenes.length - 1) body.next_text = inputScenes[i + 1].text;
 
-    const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOICE_ID}/with-timestamps`, {
-      method: "POST",
-      headers: { "xi-api-key": API_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
-    if (!res.ok) throw new Error(`ElevenLabs error (${sc.id}): ${await res.text()}`);
+    const res = await fetch(
+      `https://api.elevenlabs.io/v1/text-to-speech/${VOICE_ID}/with-timestamps`,
+      {
+        method: "POST",
+        headers: { "xi-api-key": API_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      },
+    );
+    if (!res.ok)
+      throw new Error(`ElevenLabs error (${sc.id}): ${await res.text()}`);
 
     const data = await res.json();
     const rawMp3 = path.join(tmpDir, `${sc.id}.raw.mp3`);
@@ -135,18 +138,44 @@ async function main() {
 
     // Normalize per-scene audio cleanly without trimming timestamp reference at start
     execFileSync("ffmpeg", [
-      "-y", "-v", "error", "-i", rawMp3,
-      "-af", "loudnorm=I=-15:TP=-1.5:LRA=10",
-      "-ar", "44100", "-ac", "2", normWav,
+      "-y",
+      "-v",
+      "error",
+      "-i",
+      rawMp3,
+      "-af",
+      "loudnorm=I=-15:TP=-1.5:LRA=10",
+      "-ar",
+      "44100",
+      "-ac",
+      "2",
+      normWav,
     ]);
 
     const dur = parseFloat(
-      execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", normWav], { encoding: "utf8" }).trim()
+      execFileSync(
+        "ffprobe",
+        [
+          "-v",
+          "error",
+          "-show_entries",
+          "format=duration",
+          "-of",
+          "csv=p=0",
+          normWav,
+        ],
+        { encoding: "utf8" },
+      ).trim(),
     );
 
     const words = charsToWords(data.alignment, offsetSec);
-    const startFrame = words.length ? words[0].startFrame : VO_DELAY + Math.round(offsetSec * FPS);
-    const endFrame = words.length ? words[words.length - 1].endFrame : VO_DELAY + Math.round((offsetSec + dur) * FPS);
+    if (!words.length) throw Error("Missing alignment: " + sc.id);
+    const startFrame = words.length
+      ? words[0].startFrame
+      : VO_DELAY + Math.round(offsetSec * FPS);
+    const endFrame = words.length
+      ? words[words.length - 1].endFrame
+      : VO_DELAY + Math.round((offsetSec + dur) * FPS);
 
     transcriptScenes.push({
       id: sc.id,
@@ -159,11 +188,17 @@ async function main() {
     clipFiles.push(normWav);
     offsetSec += dur;
 
-    if (i < inputScenes.length - 1) {
-      const gapWav = path.join(tmpDir, `gap_${i}.wav`);
+    if (i < inputScenes.length - 1 && sc.pauseAfterMs > 0) {
+      const SCENE_GAP_SEC = sc.pauseAfterMs / 1000;
+      const gapWav = path.join(tmpDir, `gap-${i}.wav`);
       execFileSync("ffmpeg", [
-        "-y", "-v", "error", "-f", "lavfi",
-        "-i", `anullsrc=r=44100:cl=stereo:d=${SCENE_GAP_SEC}`,
+        "-y",
+        "-v",
+        "error",
+        "-f",
+        "lavfi",
+        "-i",
+        `anullsrc=r=44100:cl=stereo:d=${SCENE_GAP_SEC}`,
         gapWav,
       ]);
       clipFiles.push(gapWav);
@@ -173,13 +208,31 @@ async function main() {
 
   // Stitch all scene clips + natural breath gaps into one clean MP3
   const concatList = path.join(tmpDir, "list.txt");
-  fs.writeFileSync(concatList, clipFiles.map((f) => `file '${f.replace(/\\/g, "/")}'`).join("\n"), "utf8");
+  fs.writeFileSync(
+    concatList,
+    clipFiles.map((f) => `file '${path.basename(f)}'`).join("\n"),
+    "utf8",
+  );
   execFileSync("ffmpeg", [
-    "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", concatList,
-    "-c:a", "libmp3lame", "-b:a", "192k", "-ar", "44100", "-ac", "2",
+    "-y",
+    "-v",
+    "error",
+    "-f",
+    "concat",
+    "-safe",
+    "0",
+    "-i",
+    concatList,
+    "-c:a",
+    "libmp3lame",
+    "-b:a",
+    "192k",
+    "-ar",
+    "44100",
+    "-ac",
+    "2",
     outAudioPath,
   ]);
-  fs.rmSync(tmpDir, { recursive: true, force: true });
 
   const lastEndFrame = transcriptScenes[transcriptScenes.length - 1].endFrame;
   const totalFrames = lastEndFrame + CTA_TAIL_FRAMES;
@@ -191,16 +244,33 @@ export const TOTAL_FRAMES = ${totalFrames};
 export const SCENES = ${JSON.stringify(transcriptScenes, null, 2)} as const;
 `;
   fs.writeFileSync(outTranscriptPath, tsOut, "utf8");
+  fs.writeFileSync(
+    outTranscriptPath + ".json",
+    JSON.stringify(
+      {
+        scenes: transcriptScenes,
+        fps: FPS,
+        delay: VO_DELAY,
+        totalFrames,
+      },
+      null,
+      2,
+    ),
+  );
 
   console.log(`\nDONE! VO MP3: ${outAudioPath}`);
   console.log(`Transcript : ${outTranscriptPath}`);
-  console.log(`Duration   : ${(totalFrames / FPS).toFixed(2)}s (${totalFrames} frames @ ${FPS}fps)`);
+  console.log(
+    `Duration   : ${(totalFrames / FPS).toFixed(2)}s (${totalFrames} frames @ ${FPS}fps)`,
+  );
   for (const s of transcriptScenes) {
     console.log(`  ${s.id}: frames ${s.startFrame}..${s.endFrame}`);
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+main()
+  .finally(() => fs.rmSync(tmpDir, { recursive: true, force: true }))
+  .catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });

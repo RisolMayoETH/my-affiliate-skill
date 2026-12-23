@@ -38,6 +38,11 @@ Write short, natural spoken clauses meant to be **heard out loud** — NOT stiff
 
 ## 2. Adaptive Indonesian Voice Over Engines & Delivery Profiles
 
+Set `voiceProfile` to `calm`, `warm`, `warm_feminine`, `energetic` (default), or `crisp`.
+Per-scene fields override presets. ElevenLabs uses speed, style and stability. Edge uses
+rate and pitch. Both accept pauseAfterMs (0–3000 between scenes, default 280).
+Read config/voice-profiles.json and examples/scenes.json for executable examples.
+
 Match the voice energy to the **product tone and creative angle** instead of using identical speed/pitch on every video!
 
 ### Option A — PRIMARY: ElevenLabs Mona (`scripts/generate-vo.mjs`)
@@ -51,7 +56,7 @@ node scripts/generate-vo.mjs scenes.json "<project>/public/<slug>/audio/<slug>-v
 ```
 
 ### Option B — FREE NEURAL FALLBACK: Edge-TTS Indonesian (`scripts/generate-vo-edge.py`)
-Supports per-scene `rate` and `pitch` tuning directly inside `scenes.json`, trailing-only silence trim (preserving exact `WordBoundary` sync!), `0.24s` breath gaps, `-15 LUFS` loudnorm, and exact 30fps `Transcript.ts` output compatible with all 5 templates.
+Supports per-scene `rate` and `pitch` tuning directly inside `scenes.json`, trailing-only silence trim (preserving exact `WordBoundary` sync!), `0.28s` breath gaps, `-15 LUFS` loudnorm, and exact 30fps `Transcript.ts` output compatible with all 6 studio templates.
 
 ```bash
 python scripts/generate-vo-edge.py scenes.json "<project>/public/<slug>/audio/<slug>-vo.mp3" "<project>/src/<slug>/<slug>Transcript.ts"

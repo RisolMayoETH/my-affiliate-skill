@@ -1,4 +1,6 @@
-# 01 — Permanent Rules, 5-Style Roster, Anti-AI-Pill Taste, Safe Zones & Solid `#92E0FD` Backdrop
+# 01 — Permanent Rules, 6-Style Roster, Anti-AI-Pill Taste, Safe Zones & Solid `#92E0FD` Backdrop
+
+> **v2 scope.** Studio photo instructions use green as the default. For green products substitute magenta #FF00FF throughout the prompt and processing steps. For conflicting colors use a reviewed matte. Presets 7–10 use independent media layouts. In A/B mode change only the declared variable.
 
 Every agent using `my-affiliate-skill` MUST treat these rules as hard acceptance gates. Violating any rule below requires an immediate fix before delivery.
 
@@ -20,7 +22,7 @@ Every agent using `my-affiliate-skill` MUST treat these rules as hard acceptance
 | **Under-Product QC, Sizing & Labels** | **Zoom into the area under the product in every shot/scene:** no black marks/patches, soft natural built-in shadow, clean edges, no green fringe. Product **+30% in Style 2–5** (Style 1 original size), never covering on-screen text; annotation labels only in empty space. | Never ship black smudges under the product, a doubled (built-in + template) shadow, text hidden behind the enlarged product, or labels placed over the product. |
 | **Closing CTA & Platform Fit** | **10-Strategy Intelligent CTA Engine** ([06-hook-library-and-layout-variants.md](./06-hook-library-and-layout-variants.md)) matched to product, narrative, buyer stage & platform: **Shopee Video** (`keranjang bawah`, animated `↙` bottom-left arrow, **`4.5–5.8s`** hold) vs **TikTok Shop** (`keranjang kuning`, softer non-spammy cue, **`4.0–5.2s`** hold). | Never use hard-sell push (`Beli sekarang`, `Langsung checkout`), repeat the exact same CTA across consecutive videos, show CTA for only 2s, or invent prices/stock/discounts. |
 | **Copywriting & VO** | **Natural Indonesian Storytelling** (7 Narrative Structures + Adaptive VO Profiles in [04](./04-copywriting-voiceover-audio.md) & [07](./07-audience-storytelling-and-pacing.md)) via ElevenLabs **Mona** or free neural fallback **`edge-tts` (`id-ID-GadisNeural`)**. | Never write catalog spec dumps, cliché openers (`"Jujur, nyesel baru tahu..."`), or flat/robotic monotonic TTS. |
-| **Format, Color & Loudness** | **9:16 Native Vertical ONLY (`1080×1920`, `30fps`)**, Shopee `20:9` Safe Zone, **Broadcast BT.709 `yuv420p` VUI color lock** + **`+3dB` broadcast limiter (`~-14.5 dB` mean volume)**. | Never export 16:9 letterboxed affiliate videos, uncalibrated Rec.601 MP4s, or quiet (`< -18 dB`) audio mixes. |
+| **Format and audio** | 1080×1920, 30fps, BT.709 limited range, H.264 yuv420p, AAC. Verify peak and review loudness. | Never deliver clipped speech or unverified colors. |
 
 ---
 
@@ -54,10 +56,10 @@ export const SAFE_BOTTOM = 1118;    // Bottom-most CTA bottom edge: y <= 1118px
 PRODUCT QUALITY CONTROL: clean, flawless product edges; no black marks, no black patches, no dark artifacts, and no unwanted objects underneath the product; no black outlines and no unnatural dark areas; a soft, subtle, realistic contact shadow directly beneath the product; the entire bottom surface of the product clearly visible; clean studio product photography; preserve the original design, shape, color, and details exactly; the product must not look like it is floating; no excessive dark shadows.
 ```
 
-## Video Backdrop — Solid Light Blue `#92E0FD` (All Styles, All Scenes)
+## Video Backdrop — Solid Light Blue `#92E0FD` (Styles 1–5)
 
 - Backdrop is **solid light blue `#92E0FD`, seamless in every scene of Style 1–5 — never a gradient** and never color-cycled per video. Style identity comes from typography, accent colors, and motion craft.
-- Product photos are generated on **solid flat chroma-key green** and cut out with `python3 scripts/chroma-key-green-shadow.py <input-dir> <output-dir>` (transparent PNG per input image, same filename; only the green is removed, the built-in shadow stays semi-transparent and natural, despill, no green fringe).
+- Product photos are generated on **solid flat chroma-key green** and cut out with `python3 scripts/chroma-key-green-shadow.py <input-dir> <output-dir>` (transparent PNG per input image, same stem, .png extension; only the green is removed, the built-in shadow stays semi-transparent and natural, despill, no green fringe).
 - Templates carry **no `drop-shadow`** — do not re-add one; a template shadow stacked on the built-in shadow creates the black smudge under the product that QC must reject.
 
 > **DEPRECATED — historical only, do NOT use for new production:** the old pipeline (Sky-Blue `#87CEEB` photo background, gradient video backdrop, template CSS `drop-shadow`, `scripts/prep-single-shots.mjs`) was replaced on 2026-12-22 by the green chroma-key + preserved-shadow pipeline described here.

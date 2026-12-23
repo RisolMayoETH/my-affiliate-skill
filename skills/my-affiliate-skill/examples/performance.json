@@ -1,0 +1,7 @@
+{
+  "synthetic":true, "mode":"ab","variable":"hook",
+  "rows":[
+    {"id":"A","product":"tas-01","platform":"shopee","window":"7d","traffic":"organic","offer":"normal","hook":"detail","story":"demo","usp":"gesper","emotion":"curious","voice":"warm","sequence":"abc","demo":"closeup","cta":"detail","style":"6","music":"piano","firstShot":"hero","duration":"15s","impressions":1000,"views":600,"held3":300,"clicks":20,"orders":2},
+    {"id":"B","product":"tas-01","platform":"shopee","window":"7d","traffic":"organic","offer":"normal","hook":"question","story":"demo","usp":"gesper","emotion":"curious","voice":"warm","sequence":"abc","demo":"closeup","cta":"detail","style":"6","music":"piano","firstShot":"hero","duration":"15s","impressions":1500,"views":800,"held3":480,"clicks":40,"orders":4}
+  ]
+}

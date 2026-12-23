@@ -1,3 +1,10 @@
+import "@fontsource/caveat/latin-700.css";
+import "@fontsource/outfit/latin-500.css";
+import "@fontsource/outfit/latin-600.css";
+import "@fontsource/outfit/latin-700.css";
+import "@fontsource/outfit/latin-800.css";
+import "@fontsource/outfit/latin-900.css";
+import {StudioTimeline,useMotionFrame} from "./StudioTimeline";
 /**
  * Style3PovOrganicStoryTemplate.tsx
  * STYLE 3 — POV ORGANIK / VIRAL STORY (v2 — ZERO Progress Bar, ZERO AI-Template Pills!)
@@ -27,21 +34,15 @@ import {
   interpolate,
   spring,
   staticFile,
-  useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-// import { TOTAL_FRAMES } from "./<slug>Transcript";
 
 const SLUG = "product_slug";
-const TOTAL_FRAMES = 816; // Replace with imported TOTAL_FRAMES
 
 const S1_DUR = 186;
-const S2_START = 186;
 const S2_DUR = 222;
-const S3_START = 408;
 const S3_DUR = 216;
-const S4_START = 624;
-const S4_DUR = Math.max(180, TOTAL_FRAMES - S4_START);
+const S4_DUR = 192;
 
 const C = {
   bg: "#92E0FD", // solid light-blue background, seamless in every scene
@@ -67,7 +68,6 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 const FontLoader: React.FC = () => (
   <style>{`
-    @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Outfit:wght@500;600;700;800;900&display=swap');
     * { box-sizing: border-box; }
   `}</style>
 );
@@ -106,7 +106,7 @@ const SwipeProduct: React.FC<{
   mode = "swipeIn",
   origin = "50% 50%",
 }) => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const { fps } = useVideoConfig();
   const lf = Math.max(0, f - startFrame);
   const enter = spring({ frame: lf, fps, config: { damping: 16, stiffness: 190 } });
@@ -193,7 +193,7 @@ const SwipeProduct: React.FC<{
 };
 
 const StoryFade: React.FC<{ delay: number; children: React.ReactNode }> = ({ delay, children }) => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const { fps } = useVideoConfig();
   const p = spring({ frame: Math.max(0, f - delay), fps, config: { damping: 16, stiffness: 210 } });
   return (
@@ -213,7 +213,7 @@ const MarkerCreatorNote: React.FC<{
   markerColor?: string;
   arrowDir?: "down-right" | "down-left";
 }> = ({ text, startFrame, endFrame, left, top, tilt = -2.5, markerColor = C.markerYellow, arrowDir = "down-right" }) => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const { fps } = useVideoConfig();
   if (f < startFrame || f > endFrame + 6) return null;
   const lf = f - startFrame;
@@ -248,7 +248,7 @@ const MarkerCreatorNote: React.FC<{
 };
 
 const HandUnderline: React.FC<{ delay: number; width?: number; color?: string }> = ({ delay, width = 280, color = C.sageAccent }) => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const draw = interpolate(f, [delay, delay + 16], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   return (
     <svg width={width} height={14} viewBox={`0 0 ${width} 14`} fill="none" style={{ display: "block", margin: "4px auto 0" }}>
@@ -265,7 +265,7 @@ const HandUnderline: React.FC<{ delay: number; width?: number; color?: string }>
 };
 
 const Scene1OrganicHook: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const { fps } = useVideoConfig();
   const mid = Math.round(S1_DUR * 0.56);
   const bubblePop = spring({ frame: Math.max(0, f - 4), fps, config: { damping: 14, stiffness: 210 } });
@@ -333,7 +333,7 @@ const Scene1OrganicHook: React.FC = () => {
 };
 
 const Scene2DailyProof: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const c1 = Math.round(S2_DUR * 0.36);
   const c2 = Math.round(S2_DUR * 0.66);
   const beats = [
@@ -366,7 +366,7 @@ const Scene2DailyProof: React.FC = () => {
 };
 
 const Scene3FamilyMirror: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const c1 = Math.round(S3_DUR * 0.42);
   const c2 = Math.round(S3_DUR * 0.65);
   const beats = [
@@ -406,7 +406,7 @@ const Scene3FamilyMirror: React.FC = () => {
 };
 
 const Scene4BuyerSpyCTA: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useMotionFrame();
   const { fps } = useVideoConfig();
   const b1 = Math.round(S4_DUR * 0.34);
   const idx = f < b1 ? 0 : 1;
@@ -480,20 +480,14 @@ const Scene4BuyerSpyCTA: React.FC = () => {
 export const Style3PovOrganicStoryTemplate: React.FC = () => (
   <AbsoluteFill style={{ background: C.bg }}>
     <FontLoader />
-    <Sequence from={0} durationInFrames={S1_DUR}><Scene1OrganicHook /></Sequence>
-    <Sequence from={S2_START} durationInFrames={S2_DUR}><Scene2DailyProof /></Sequence>
-    <Sequence from={S3_START} durationInFrames={S3_DUR}><Scene3FamilyMirror /></Sequence>
-    <Sequence from={S4_START} durationInFrames={S4_DUR}><Scene4BuyerSpyCTA /></Sequence>
-    <Audio
-      src={staticFile(`${SLUG}/audio/bgm.mp3`)}
-      volume={(f) => Math.min(interpolate(f, [0, 14], [0, 0.14], clamp), interpolate(f, [TOTAL_FRAMES - 24, TOTAL_FRAMES], [0.14, 0], clamp))}
-      loop
-    />
-    <Sequence from={8}><Audio src={staticFile(`${SLUG}/audio/${SLUG}-vo.mp3`)} volume={1.0} /></Sequence>
-    <Sequence from={4} durationInFrames={20}><Audio src={staticFile(`${SLUG}/audio/sfx-pop-ui.mp3`)} volume={0.44} /></Sequence>
-    <Sequence from={S2_START} durationInFrames={24}><Audio src={staticFile(`${SLUG}/audio/sfx-whoosh-clean.mp3`)} volume={0.38} /></Sequence>
-    <Sequence from={S3_START} durationInFrames={24}><Audio src={staticFile(`${SLUG}/audio/sfx-whoosh-clean.mp3`)} volume={0.38} /></Sequence>
-    <Sequence from={S4_START} durationInFrames={24}><Audio src={staticFile(`${SLUG}/audio/sfx-whoosh-clean.mp3`)} volume={0.40} /></Sequence>
-    <Sequence from={S4_START + 34} durationInFrames={24}><Audio src={staticFile(`${SLUG}/audio/sfx-pop-ui.mp3`)} volume={0.48} /></Sequence>
+    <StudioTimeline slug={SLUG} scenes={[Scene1OrganicHook, Scene2DailyProof, Scene3FamilyMirror, Scene4BuyerSpyCTA]}
+      lengths={[186, 222, 216, 192]} bgm="bgm.mp3" level={0.14}
+      effects={[
+        [1, 4, 20, "sfx-pop-ui.mp3", 0.44],
+        [2, 0, 24, "sfx-whoosh-clean.mp3", 0.38],
+        [3, 0, 24, "sfx-whoosh-clean.mp3", 0.38],
+        [4, 0, 24, "sfx-whoosh-clean.mp3", 0.4],
+        [4, 34, 24, "sfx-pop-ui.mp3", 0.48],
+      ]}/>
   </AbsoluteFill>
 );
