@@ -1,5 +1,7 @@
 # 08 — Creative Variation Engine & Mandatory Script QA System (Gate 0)
 
+> **2.0.0-rc.2** — For new briefs, follow references 15 and 16 in the skill. Use one complete video by default. The selected palette overrides legacy color examples, including CTA colors. Product color, key screen and swatches remain unchanged.
+
 > Core Principle: **Visual uniqueness is NOT creative uniqueness.** Changing background color, font, transition, or opening photo alone still creates repetitive, fatiguing affiliate content.
 
 ---
@@ -34,7 +36,7 @@ For exploration on the **same product** only. A/B experiments use [14](14-experi
 | **Concept D** | Style 4 | Comparison | Old Way vs New Way | Replaces clutter/old habit | Crisp smart-buyer | Lineup `panAcross` | Variant exploration CTA |
 | **Concept E** | Style 1 / 3 | Specific audience | Daily Situation → Benefit | Fits specific routine | Relatable ease | Usage context angle | Specific audience / Save CTA |
 
-> **Women-Mode Multi-Concept Pairing (1 Women's Product → 3 Distinct Videos):** Rotate `Style 6 (Femme Chic — Lookbook/Mix-and-Match)` + `Style 3 (POV Organik — Fit/Doubt Q&A + "Ga percaya?")` + `Style 2 (Editorial — Craft/Detail Zoom)` across **≥ 5 of 8 Creative Axes** ([09-category-and-women-audience-engine.md](./09-category-and-women-audience-engine.md)).
+> Only for requested alternatives. Each concept must resolve its own decision. By default deliver one video.
 
 ---
 

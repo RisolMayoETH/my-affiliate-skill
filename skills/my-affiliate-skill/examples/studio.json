@@ -1,8 +1,8 @@
 {
-  "slug":"tas",
+  "slug":"tas", "category":4, "palette":"auto", "productHex":"#671E36",
   "platform":"shopee",
   "style":6,
-  "transcript":"Transcript.ts.json",
+  "qa":"qa.json", "transcript":"Transcript.ts.json",
   "studioSource":"Style6FemmeChicTemplate.tsx",
   "copyReviewed":false,
   "extraAssets":[]

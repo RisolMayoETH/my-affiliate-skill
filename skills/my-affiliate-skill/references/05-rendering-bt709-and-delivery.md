@@ -1,5 +1,7 @@
 # 05 — Gate 0 Script QA, Visual QC, Windows-Safe BT.709 + Loudness Render, RenderKit ZIP & Drive Delivery
 
+> **2.0.0-rc.2** — For new briefs, follow references 15 and 16 in the skill. Use one complete video by default. The selected palette overrides legacy color examples, including CTA colors. Product color, key screen and swatches remain unchanged.
+
 Shopee Video re-encodes uploaded MP4s aggressively. Every video must clear **Gate 0 (Script Quality)** before VO generation and **Gates 1–4 (Visual & Technical Quality)** before final delivery.
 
 ---
@@ -18,8 +20,8 @@ Before running `generate-vo.mjs` / `generate-vo-edge.py` or authoring a Remotion
 Never ship a video or RenderKit ZIP blind! Always run:
 1. **TypeScript Check:** `npx tsc --noEmit` → MUST exit `0`.
 2. **Extract 6–8 Verification Keyframes** using `npx remotion still` across all active beats + every beat swap.
-3. **Inspect every keyframe. The following blue studio checks apply to Styles 1–5. Style 6 uses its own palette. For presets 7–10 inspect the real media, title size and CTA** visually and verify:
-   - [ ] Green-chroma-key transparent cutout PNGs (`python3 scripts/chroma-key-green-shadow.py <input-dir> <output-dir>`) sit directly on the **solid light-blue `#92E0FD` backdrop (seamless in every scene, no gradient)** with **no template `drop-shadow`** — **verify on mid-transition frames (`swipeIn`, `whipRight`, `popTilt`) that ZERO rectangular box moves with the product, ZERO white spotlight circle appears, and ZERO green fringe/halo/tint washes white/cream product edges**.
+3. **Inspect every keyframe. Check Styles 1–6 against the chosen palette in production.json. For presets 7–10 inspect the real media, title size and CTA** visually and verify:
+   - [ ] Green-chroma-key transparent cutout PNGs (`python3 scripts/chroma-key-green-shadow.py <input-dir> <output-dir>`) sit directly on the **selected solid backdrop (seamless in every scene, no gradient)** with **no template `drop-shadow`** — **verify on mid-transition frames (`swipeIn`, `whipRight`, `popTilt`) that ZERO rectangular box moves with the product, ZERO white spotlight circle appears, and ZERO green fringe/halo/tint washes white/cream product edges**.
    - [ ] **Zoom into the area under the product in EVERY shot/scene:** no black marks, black patches, or dark artifacts underneath; the preserved built-in shadow is soft, subtle, and natural (not excessive, product not floating, not doubled by any template shadow); edges clean and flawless; entire bottom surface clearly visible.
    - [ ] Product fills the center stage cleanly (portrait `3:4` container sized generously at `920–960 × 920–940` for strong mobile impact; **+30% in Style 2–5, original size in Style 1**) with ZERO clipped edges, **never covering on-screen text**; annotation labels only in empty space, never over the product.
    - [ ] **Anti-AI-Pill Taste Audit:** ZERO generic Tailwind/SaaS rounded white pill chips with `✓` circles, ZERO top story progress bars (Style 3), ZERO green benchmark bars or `✕`/red slash overlays (Style 5), ZERO `"Stop scroll"` text (Style 4), and clean proportional display fonts (`Bricolage Grotesque`, `Plus Jakarta Sans`, `Instrument Serif`, `Outfit + Caveat`, `Space Grotesk`, `Anton`).

@@ -28,6 +28,7 @@ export function analyze({ mode, variable, rows }) {
   );
   const controls = ["product", "platform", "window", "traffic", "offer"];
   const fields = [...axes, "style", "music", "firstShot", "duration"];
+  if (rows.some(r => Object.hasOwn(r,"palette"))) fields.push("palette");
   if (mode === "ab")
     check(
       rows.length === 2 && fields.includes(variable),
@@ -66,6 +67,22 @@ export function analyze({ mode, variable, rows }) {
     }
   }
   const summary = rows.map((r) => ({ id: r.id, hook: r.hook, ...rates(r) }));
+  const diagnostics = rows.map((row,i) => {
+    const r = summary[i];
+    const peers = rows.filter(other => other !== row);
+    const baseline = rates(Object.fromEntries(measures.map(k => [k,peers.reduce((n,p)=>n+p[k],0)])));
+    const tests = [
+      ["retention3","firstShot","Buka dengan detail yang menjawab pertanyaan pembeli."],
+      ["ctr","cta","Sebutkan informasi yang bisa diperiksa setelah klik."],
+      ["ordersPerClick","demo","Cocokkan bukti, varian, dan harga dengan halaman produk sebelum menguji demo."]
+    ];
+    if (tests.some(([key]) => r[key] === null || baseline[key] === null))
+      return {id:r.id, variable:null, action:"Data belum lengkap untuk membandingkan seluruh tahap."};
+    const weak = tests.find(([key]) => r[key] < baseline[key]);
+    if (!weak) return {id:r.id, variable:null, action:"Pertahankan sebagai pembanding dan ulangi pengamatan."};
+    const [metric,variable,action] = weak;
+    return {id:r.id,metric,value:r[metric],otherPosts:baseline[metric],variable,action};
+  });
   const usable = rows.every((r) => r.impressions && r.views && r.clicks);
   const order = [...summary].sort((a, b) => b.ordersPer1000 - a.ordersPer1000);
   const top =
@@ -75,6 +92,7 @@ export function analyze({ mode, variable, rows }) {
   return {
     mode,
     summary,
+    diagnostics,
     totals: rates(
       Object.fromEntries(
         measures.map((k) => [k, rows.reduce((n, r) => n + r[k], 0)]),

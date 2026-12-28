@@ -1,3 +1,4 @@
+import { theme } from "./theme";
 import React from "react";
 import {
   AbsoluteFill,
@@ -63,7 +64,8 @@ function Panel({
 }) {
   const f = useCurrentFrame();
   const { style, platform } = brief;
-  const a = art[style as keyof typeof art];
+  const base = art[style as keyof typeof art];
+  const a = theme ? { ...base, background: theme.bg, ink: theme.ink, accent: theme.accent } : base;
   const film = style === 8,
     demo = style === 9,
     social = style === 10;
@@ -78,7 +80,7 @@ function Panel({
     ? String(index + 1).padStart(2, "0") + "   /   " + shot.label
     : shot.label;
   const ctaText =
-    platform === "tiktok" ? "Cek keranjang kuning" : "↙  Cek keranjang bawah";
+    platform === "tiktok" ? "Cek keranjang kuning" : "Cek keranjang bawah";
   const title = shot.title;
   const copy = React.useRef<HTMLDivElement>(null);
   React.useLayoutEffect(() => {
@@ -95,7 +97,7 @@ function Panel({
         style={{
           position: "absolute",
           inset: "0 0 0 0",
-          background: film
+          background: film && !theme
             ? "radial-gradient(ellipse at 50% 42%,#39424c,transparent 65%)"
             : "transparent",
         }}
@@ -190,13 +192,18 @@ function Panel({
             width: 760,
             lineHeight: "92px",
             textAlign: "center",
-            color: a.background,
-            background: a.accent,
+            color: theme?.onCta ?? a.background,
+            background: theme?.cta ?? a.accent,
             fontFamily: "Arial",
             fontWeight: 700,
             fontSize: 42,
           }}
         >
+          {platform === "shopee" && (
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" style={{ verticalAlign: "middle", marginRight: 12 }}>
+              <path d="M19 5 5 19M5 7v12h12" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          )}
           {ctaText}
         </div>
       )}

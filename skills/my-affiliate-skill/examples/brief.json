@@ -1,5 +1,5 @@
 {
-  "style":8, "slug":"contoh", "platform":"shopee",
+  "style":8, "palette":"night-lime", "slug":"contoh", "platform":"shopee",
   "voice":"contoh/audio/contoh-vo.mp3",
   "transcript":"Transcript.ts.json",
   "shots":[

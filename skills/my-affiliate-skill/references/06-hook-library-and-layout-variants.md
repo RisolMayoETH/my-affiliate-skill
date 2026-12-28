@@ -1,5 +1,7 @@
 # 06 — Hook Intelligence System (15 Families), 10-Strategy CTA Engine & 6-Style Pairing Matrix
 
+> **2.0.0-rc.2** — For new briefs, follow references 15 and 16 in the skill. Use one complete video by default. The selected palette overrides legacy color examples, including CTA colors. Product color, key screen and swatches remain unchanged.
+
 > Goal: Select **hooks and CTAs intelligently based on real product traits, audience stage, narrative structure, and platform** — never by randomly picking from a static list or repeating cliché openers.
 
 ---
@@ -194,7 +196,7 @@
 | Dimension | Shopee Video | TikTok Shop |
 |---|---|---|
 | **Basket Term** | `keranjang bawah` / `keranjang oren` | `keranjang kuning` / `cek di keranjang` |
-| **On-Screen Visual Cue** | Single-line orange button at `top: 996` with animated **`↙`** arrow aimed at Shopee's bottom-left basket (`x=135..915`, `y<=1118`). | Keep CTA wording native & subtle (avoid aggressive flashing arrows or clickbait price badges that feel spammy); respect bottom caption area carefully. |
+| **On-Screen Visual Cue** | Single-line palette-matched button at `top: 996` with animated **`↙`** arrow aimed at Shopee's bottom-left basket (`x=135..915`, `y<=1118`). | Keep CTA wording native & subtle (avoid aggressive flashing arrows or clickbait price badges that feel spammy); respect bottom caption area carefully. |
 | **Tone & Moderation Sensitivity** | Clear curiosity/detail/variant/price-check prompts perform smoothly; avoid hard-sell (`Beli sekarang`, `Checkout`). | Stricter against repetitive hard-sell directives and exaggerated clickbait claims (*"dijamin kaget"*, *"murah banget"*); favor **calm informational / practical-need / objection-removal / soft-save** wording. |
 | **Hold Duration** | Enter ~1.0–1.5s into Scene 4, hold **`4.5–5.8s`** cleanly. | Enter naturally as final VO line starts, hold **`4.0–5.2s`** without crowding the bottom UI. |
 | **On-Screen Length** | 1 crisp line (`<= 30–34 chars`), e.g., `↙ CEK DETAIL & UKURANNYA` or `↙ INTIP WARNA LAINNYA` | Short clean line (`<= 28–32 chars`), e.g., `CEK DETAIL DI KERANJANG KUNING` |
@@ -205,15 +207,15 @@
 
 > **Remember:** Visual styles are **only** the visual wrapper. True creative uniqueness requires rotating the **8 Creative Axes** in [08-creative-variation-and-script-qa.md](./08-creative-variation-and-script-qa.md).
 >
-> **Background & shadow method (current, 2026-12-22):** Styles 1–5 use a plain light-blue video background `#92E0FD` (no sky gradient, no Sky-Blue `#87CEEB` generated background). Generate product shots on a plain green background with the baked-in soft contact shadow, key out only the green with `scripts/chroma-key-green-shadow.py` (shadow preserved semi-transparent), and do NOT add a template `drop-shadow`. QC: zoom under the product — no black/dark artifacts.
+> Choose one solid studio color per video from [16](16-palette-guide.md). Preserve the built-in shadow.
 
 | Style | Template | Visual Theme | Best-Paired Hook Families | Best-Paired Narrative Structures | Recommended CTA Strategies |
 |---|---|---|---|---|---|
-| **Style 1 — Bright Sky Studio** | `Style1BrightBlueTemplate.tsx` (`AffiliateAdTemplate.tsx`) | Plain light-blue `#92E0FD` · `Anton + Plus Jakarta Sans` | #1 Problem, #5 Comparison, #9 Price curiosity, #12 Audience | #1 Problem→Demo, #3 Daily Situation, #4 Old vs New | #3 Variant, #4 Price discovery, #5 Practical need |
-| **Style 2 — Editorial Sky & Gold** | `Style2EditorialMinimalistTemplate.tsx` | Plain light-blue `#92E0FD` + Gold `#C6932A` · `Plus Jakarta Sans + Instrument Serif` | #3 Visual curiosity, #9 Price curiosity, #13 Hidden functionality | #2 Curiosity→Explanation→Proof, #5 Detail→Function | #1 Curiosity, #2 Product detail, #4 Price discovery |
-| **Style 3 — POV Organik Breeze Sky** | `Style3PovOrganicStoryTemplate.tsx` | Plain light-blue `#92E0FD` + Deep Teal · `Outfit + Caveat` (NO progress bar) | #7 Personal/Observational, #14 Objection, #15 Situational | #3 Daily Situation, #6 Objection→Demo, #7 Mini Story | #7 Objection-removal, #8 Soft recommendation, #10 Audience |
-| **Style 4 — Kinetic Pop Sky Waves** | `Style4KineticPopTemplate.tsx` | Plain light-blue `#92E0FD` · `Bricolage Grotesque 800` | #2 Unexpected discovery, #10 Demo-first, #5 Comparison | #4 Old vs New, #5 Detail→Function | #3 Variant exploration, #6 Comparison, #10 Audience |
-| **Style 5 — Upgrade Check Cobalt Sky** | `Style5UpgradeCheckTemplate.tsx` | Plain light-blue `#92E0FD` + Cobalt `#1D4ED8` · `Space Grotesk` | #4 Contrarian, #11 Mistake/Misconception, #6 Before-and-after, #14 Objection | #4 Old vs New, #6 Objection→Demo, #1 Problem→Demo | #6 Comparison, #7 Objection-removal, #9 Save-for-later |
+| **Style 1 — Bright Sky Studio** | `Style1BrightBlueTemplate.tsx` (`AffiliateAdTemplate.tsx`) | Selected solid color · `Anton + Plus Jakarta Sans` | #1 Problem, #5 Comparison, #9 Price curiosity, #12 Audience | #1 Problem→Demo, #3 Daily Situation, #4 Old vs New | #3 Variant, #4 Price discovery, #5 Practical need |
+| **Style 2 — Editorial Sky & Gold** | `Style2EditorialMinimalistTemplate.tsx` | Selected solid color + Gold `#C6932A` · `Plus Jakarta Sans + Instrument Serif` | #3 Visual curiosity, #9 Price curiosity, #13 Hidden functionality | #2 Curiosity→Explanation→Proof, #5 Detail→Function | #1 Curiosity, #2 Product detail, #4 Price discovery |
+| **Style 3 — POV Organik Breeze Sky** | `Style3PovOrganicStoryTemplate.tsx` | Selected solid color + Deep Teal · `Outfit + Caveat` (NO progress bar) | #7 Personal/Observational, #14 Objection, #15 Situational | #3 Daily Situation, #6 Objection→Demo, #7 Mini Story | #7 Objection-removal, #8 Soft recommendation, #10 Audience |
+| **Style 4 — Kinetic Pop Sky Waves** | `Style4KineticPopTemplate.tsx` | Selected solid color · `Bricolage Grotesque 800` | #2 Unexpected discovery, #10 Demo-first, #5 Comparison | #4 Old vs New, #5 Detail→Function | #3 Variant exploration, #6 Comparison, #10 Audience |
+| **Style 5 — Upgrade Check Cobalt Sky** | `Style5UpgradeCheckTemplate.tsx` | Selected solid color + Cobalt `#1D4ED8` · `Space Grotesk` | #4 Contrarian, #11 Mistake/Misconception, #6 Before-and-after, #14 Objection | #4 Old vs New, #6 Objection→Demo, #1 Problem→Demo | #6 Comparison, #7 Objection-removal, #9 Save-for-later |
 | **Style 6 — Femme Chic *(Women Mode)*** | `Style6FemmeChicTemplate.tsx` | 4 solid boutique colors (`#FADCE6`, `#F5E9DC`, `#EAE2FB`, `#E2F0E8`), no template `drop-shadow` · `Instrument Serif + Plus Jakarta Sans` | #14 Objection (fit/pegal/nerawang), #3 Visual curiosity, #12 Audience, #15 Situational | #3 Daily Situation, #6 Objection→Demo, #7 Mini Story | #3 Variant (warna), #2 Product detail (size chart), #7 Objection-removal, #9 Save-for-later |
 
 > **Women-Mode Routing Note:** For women's shoes, apparel (baju/blouse/dress/hijab), pants (celana/kulot/rok), bags, and beauty/skincare, read [09-category-and-women-audience-engine.md](./09-category-and-women-audience-engine.md) first to match silhouette/mix-and-match psychology, solid boutique palette, and bestie-curator tone.

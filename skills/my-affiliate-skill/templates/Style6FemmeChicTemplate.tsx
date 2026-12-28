@@ -1,3 +1,4 @@
+import { onCta, overrides, theme } from "./theme";
 import "@fontsource/plus-jakarta-sans/latin-500.css";
 import "@fontsource/plus-jakarta-sans/latin-600.css";
 import "@fontsource/plus-jakarta-sans/latin-700.css";
@@ -102,7 +103,7 @@ const FEMME_PALETTES: Record<FemmePaletteKey, FemmePalette> = {
   },
 };
 
-const P = FEMME_PALETTES[PALETTE_MODE];
+const P = { ...FEMME_PALETTES[PALETTE_MODE], ...overrides };
 
 const S1_DUR = 165;
 const S2_DUR = 195;
@@ -545,7 +546,7 @@ const Scene4LookbookCTA: React.FC = () => {
             padding: "24px 24px",
             borderRadius: 28,
             background: `linear-gradient(135deg, ${P.ctaStart}, ${P.ctaEnd})`,
-            boxShadow: "0 18px 40px rgba(238,77,45,0.34)",
+            boxShadow: theme ? "none" : "0 18px 40px rgba(238,77,45,0.34)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -555,11 +556,11 @@ const Scene4LookbookCTA: React.FC = () => {
             opacity: interpolate(ctaIn, [0, 0.25], [0, 1], clamp),
           }}
         >
-          <div style={{ position: "absolute", top: -40, left: shineX, width: 90, height: 180, background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent)", transform: "skewX(-22deg)" }} />
+          <div style={{ position: "absolute", top: -40, opacity: theme ? 0 : 1, left: shineX, width: 90, height: 180, background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent)", transform: "skewX(-22deg)" }} />
           <svg width={32} height={32} viewBox="0 0 24 24" fill="none" style={{ transform: `translate3d(${-arrowNudge}px, ${arrowNudge}px, 0)`, flexShrink: 0 }}>
-            <path d="M17 7L7 17M7 9v8h8" stroke="#FFF" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M17 7L7 17M7 9v8h8" stroke={onCta} strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          <span style={{ fontFamily: FONTS.sans, fontWeight: 800, fontSize: 30, color: "#FFF", lineHeight: 1.0, letterSpacing: "0.02em", whiteSpace: "nowrap" }}>
+          <span style={{ fontFamily: FONTS.sans, fontWeight: 800, fontSize: 30, color: onCta, lineHeight: 1.0, letterSpacing: "0.02em", whiteSpace: "nowrap" }}>
             INTIP WARNA &amp; SIZE DI BAWAH
           </span>
         </div>

@@ -2,7 +2,7 @@
 name: my-affiliate-skill
 description: >-
   Create, audit or revise Indonesian Shopee Video and TikTok affiliate campaigns.
-  Use for product screenshot analysis, Muse studio prompts, verified product demos,
+  Use for women's shopping decisions, standalone ideas, color pairing, product screenshot analysis, Muse studio prompts, verified product demos,
   hook or CTA writing, voice-over, vertical Remotion ads, RenderKit delivery
   and performance comparisons. Supports six studio templates and four optional media presets.
 compatibility: >-
@@ -10,7 +10,7 @@ compatibility: >-
   Cutouts require Python 3.10+, NumPy, Pillow and SciPy. Online voice requires
   ElevenLabs credentials or an optional Edge TTS installation.
 metadata:
-  version: "2.0.0-rc.1"
+  version: "2.0.0-rc.2"
 ---
 
 # My Affiliate Skill
@@ -23,12 +23,22 @@ For commands and example inputs see [RUNBOOK.md](RUNBOOK.md).
 ## Choose a route
 
 Read [01](references/01-rules-and-preferences.md) for truthfulness and safe zones.
+For ideas, scripts or production, follow [the buyer workflow](references/15-buyer-workflow.md).
+Default to one self-contained video for women, with one concrete purchase decision.
+Use context over stereotypes. Consider alternate ideas and hooks internally. Pick one
+supported by the original SKU. No numbered episodes, cliffhangers or forced series.
+Use product-only AI illustrations or a headless, faceless mannequin where helpful.
+Do not treat generated images as real demonstrations. If the source is missing,
+mark the draft as illustrative and ask only for the evidence needed to proceed.
+
 Read [09](references/09-category-and-women-audience-engine.md) at intake.
 Create a Product Identity Lock Card with visible facts, sources, unknowns, category, audience,
 platform, objections, approved claims, and supporting shots. Never treat generated
 imagery as evidence of real performance. Ask only for missing inputs needed now.
 
-- Studio 1–5 use solid #92E0FD. Style 6 uses its boutique palette for the relevant audience.
+- Apply [16](references/16-palette-guide.md) to every new visual brief. Write
+  `palette: "auto"` with category 1–8 and productHex when known, or choose a named
+  palette. Preserve the actual product color. Legacy colors apply only to old briefs.
   Use [03](references/03-remotion-editing-architecture.md) for the six visual designs.
 - Optional presets 7–10 share FieldVideo.tsx. Use [12](references/12-product-demonstration.md)
   for real footage or a documented product demonstration. Studio cutout rules apply
@@ -60,13 +70,19 @@ the legacy blue-key script. Keep original footage intact for field presets.
 
 ## 3. Write, score and voice
 
-1. Use [07](references/07-audience-storytelling-and-pacing.md) for audience and
+1. For a new concept, assemble evidence and angles from available inputs as in
+   [buyer.json](examples/buyer.json). Use `node scripts/plan-content.mjs buyer.json`
+   when available or follow 15 manually. Improve the draft for natural speech.
+   Keep the question, matching source, decision method and destination in sync.
+   Use [07](references/07-audience-storytelling-and-pacing.md) for audience and
    structure. Pick 3–5 beats in 14–35 seconds at 30 fps.
 2. Choose hook and platform CTA with [06](references/06-hook-library-and-layout-variants.md).
    Plan the [opening](references/11-first-three-seconds.md) and a
    [creator voice](references/13-indonesian-creator-personas.md).
 3. Apply [08](references/08-creative-variation-and-script-qa.md). Record scores, opening,
-   and evidence in qa.json. Run `node scripts/check-script.mjs qa.json` if available.
+   and evidence in qa.json using [qa-buyer.json](examples/qa-buyer.json) for new work.
+   Document one skeptical objection, weak line, revision, click reason and destination.
+   Require a complete standalone answer and a verified CTA for production. Run `node scripts/check-script.mjs qa.json` if available.
    Require total ≥80, credibility ≥9, each category ≥7 and no unsupported claims.
    Rewrite and re-score failures before generating audio.
 4. Read [04](references/04-copywriting-voiceover-audio.md). Choose per-beat VO and
@@ -77,7 +93,8 @@ the legacy blue-key script. Keep original footage intact for field presets.
 
 Use `node scripts/create-project.mjs brief.json out/project` and the runbook.
 For studio, adapt template wording, slug, images, platform CTA and factual labels
-before marking copy reviewed. For presets use one documented shot per beat.
+before marking copy reviewed. Include `"qa":"qa.json"` in new production briefs.
+Copy the reviewed lines into qa.approvedText in beat order, without the synthetic flag. For presets use one documented shot per beat.
 The timeline consumes transcript starts directly, including the voice delay.
 The final beat is always CTA. Three beats omit the third studio scene.
 Five add a second proof using proof-b.png. All music and footage require usage rights.

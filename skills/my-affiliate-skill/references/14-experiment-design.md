@@ -13,3 +13,8 @@ window, traffic dan offer yang sama. Pilih periode dan kondisi distribusi yang s
 Buat log setiap percobaan. Hindari menghentikan pengamatan hanya karena angka awal
 menguntungkan satu versi. Periksa ulang faktor eksternal dan ulangi pengujian.
 Bandingkan dengan [panduan analisis](10-performance-learning.md).
+
+Untuk menguji palet saja, gunakan variable bernilai palette dan isi palette pada
+setiap baris dengan nama palet hasil resolusi di production.json. Gunakan nama
+aktual seperti sage-ink, jangan menulis auto. Kunci semua variabel lain termasuk
+gaya dan foto pertama. Jika satu baris punya palette, semua harus punya.

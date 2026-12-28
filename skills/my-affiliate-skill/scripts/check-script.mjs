@@ -1,6 +1,7 @@
+import { isProof } from "./plan-content.mjs";
 import { read, check } from "./project.mjs";
 import { pathToFileURL } from "node:url";
-export function review({ scores, unsupportedClaims, opening, proof }) {
+export function review({ scores, unsupportedClaims, opening, proof, buyerReview }) {
   check(
     Array.isArray(scores) &&
       scores.length === 10 &&
@@ -25,6 +26,18 @@ export function review({ scores, unsupportedClaims, opening, proof }) {
   if (scores.some((v) => v < 7)) reasons.push("Category below 7");
   if (unsupportedClaims.length) reasons.push("Unverified claims");
   if (opening.readableMuted !== true) reasons.push("Opening unclear on mute");
+  if (buyerReview !== undefined) {
+    const required = ["objection","weakLine","revision","reasonToClick"];
+    if (!required.every(k => typeof buyerReview?.[k] === "string" && buyerReview[k].trim()))
+      reasons.push("Incomplete skeptical buyer review");
+    if (buyerReview?.standalone !== true || buyerReview?.decisionAnswered !== true)
+      reasons.push("Resolve the decision in this video");
+    if (buyerReview?.destinationChecked !== true) reasons.push("Check CTA destination");
+    if (!proof.every(p => isProof({...p, fact:p.claim, claim:p.type})))
+      reasons.push("Claim type or source cannot support this proof");
+  } else if (proof.some(p => p.kind || p.type)) {
+    reasons.push("Typed proof requires buyerReview");
+  }
   return { total, pass: !reasons.length, reasons };
 }
 if (

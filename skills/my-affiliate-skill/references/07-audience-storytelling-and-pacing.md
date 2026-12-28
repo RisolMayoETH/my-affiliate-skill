@@ -1,12 +1,14 @@
 # 07 — Audience Intelligence, Natural Indonesian Storytelling & Adaptive Pacing Engine
 
+> **2.0.0-rc.2** — For new briefs, follow references 15 and 16 in the skill. Use one complete video by default. The selected palette overrides legacy color examples, including CTA colors. Product color, key screen and swatches remain unchanged.
+
 > Purpose: Ensure every affiliate script starts from **real buyer psychology**, explains the product like a helpful human (not a catalog), and adapts **duration and retention pacing** to the product's actual complexity — while remaining 100% truthful and evidence-gated.
 
 ---
 
 ## Part 1 — Audience & Buyer Psychology Intelligence Layer (Pre-Script Brief)
 
-Never jump straight into writing hooks or selecting a template. First fill out the **Product Identity Lock Card** and category profile in [09-category-and-women-audience-engine.md](./09-category-and-women-audience-engine.md) (choosing **`Women Mode`** for women's shoes/apparel/pants/bags/beauty vs **`General #92E0FD Mode`**), then build this concise **6-Point Audience Brief** derived strictly from the supplied product screenshots, title, variants, and description:
+Never jump straight into writing hooks or selecting a template. First fill out the **Product Identity Lock Card** and category profile in [09-category-and-women-audience-engine.md](./09-category-and-women-audience-engine.md) (choosing **`Women Mode`** for women's shoes/apparel/pants/bags/beauty vs **`General Mode`**), then build this concise **6-Point Audience Brief** derived strictly from the supplied product screenshots, title, variants, and description:
 
 | # | Brief Field | What to Identify | Evidence Rule |
 |---|---|---|---|

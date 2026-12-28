@@ -1,0 +1,46 @@
+{
+  "synthetic": true,
+  "scores": [
+    9,
+    8,
+    8,
+    9,
+    8,
+    9,
+    8,
+    9,
+    9,
+    8
+  ],
+  "unsupportedClaims": [],
+  "opening": {
+    "firstFrame": "Kulot utuh, sorot batas bawah. Teks 'Kepanjangan?'",
+    "reveal": "Tunjuk dua titik ukur yang sesuai tabel.",
+    "payoff": "Baris M dan panjangnya terlihat pada detik 2.",
+    "readableMuted": true
+  },
+  "proof": [
+    {
+      "claim": "Panjang ukuran M 96 cm menurut tabel simulasi",
+      "type": "spec",
+      "kind": "listing",
+      "source": "Simulasi tabel penjual, baris M",
+      "shot": "Baris M beserta kolom panjang"
+    }
+  ],
+  "buyerReview": {
+    "objection": "Bagaimana tahu panjangnya kalau tinggi badanku berbeda?",
+    "weakLine": "Panjangnya pas buat ke kantor.",
+    "revision": "Ukur celana yang sudah pas dari pinggang sampai ujung bawah.",
+    "reasonToClick": "Membandingkan panjang setiap ukuran yang ditampilkan penjual.",
+    "decisionAnswered": true,
+    "destinationChecked": true,
+    "standalone": true
+  },
+  "approvedText": [
+    "Takut kulotnya nyapu lantai?",
+    "Di tabel penjual, panjang ukuran M tertulis 96 sentimeter.",
+    "Bandingkan dengan celana yang pas. Ukur dari pinggang sampai ujung bawah.",
+    "Cek tabel ukurannya di keranjang bawah."
+  ]
+}

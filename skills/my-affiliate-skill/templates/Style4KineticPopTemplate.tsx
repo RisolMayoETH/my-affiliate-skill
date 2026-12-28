@@ -1,3 +1,4 @@
+import { onCta, overrides, theme, inverse } from "./theme";
 import "@fontsource/plus-jakarta-sans/latin-500.css";
 import "@fontsource/plus-jakarta-sans/latin-600.css";
 import "@fontsource/plus-jakarta-sans/latin-700.css";
@@ -10,10 +11,10 @@ import {StudioTimeline,useMotionFrame} from "./StudioTimeline";
  * STYLE 4 — KINETIC POP FLASH (v2 — Direct "3 ALASAN" Hook + Bricolage Grotesque 800!)
  *
  * Permanent User-Approved Design Signature:
- *  - Solid light-blue background #92E0FD seamless (NO boxed frames, NO white spotlight circle)
+ *  - Legacy light-blue background #92E0FD seamless (NO boxed frames, NO white spotlight circle)
  *  - Product photos generated on solid green chroma-key background; ONLY the green is keyed out via
  *    scripts/chroma-key-green-shadow.py so the product's own soft contact shadow is preserved as-is,
- *    then composited on solid #92E0FD with NO template drop-shadow (shadow comes purely from the image) + animated SVG waves in very light blue tints (#7ED6FA / #A8E8FE / #C9F3FE) at low opacity
+ *    then composited on the selected solid backdrop with NO template drop-shadow (shadow comes purely from the image) + animated SVG waves in very light blue tints (#7ED6FA / #A8E8FE / #C9F3FE) at low opacity
  *  - ZERO "stop scroll" filler — opens straight into "3 ALASAN PRODUK INI / BIKIN LUPA YANG LAMA!"
  *  - Attractive proportional display typography: Bricolage Grotesque 800 + Plus Jakarta Sans 700-900
  *  - ZERO boxed frames, ZERO white spotlight circle, ZERO moving blue box
@@ -54,6 +55,7 @@ const C = {
   accentDeep: "#1D4ED8",
   orange: "#EE4D2D",
   orangeBright: "#FF6633",
+  ...overrides,
 };
 
 const FONTS = {
@@ -185,7 +187,7 @@ const PopProduct: React.FC<{
 
 const KineticTape: React.FC<{ bg: string; color?: string; tilt?: number; delay: number; children: React.ReactNode }> = ({
   bg,
-  color = "#FFF",
+  color = inverse,
   tilt = -1.6,
   delay,
   children,
@@ -246,7 +248,7 @@ const Scene1PopHook: React.FC = () => {
           3 ALASAN PRODUK INI
         </div>
         <div style={{ marginTop: 12 }}>
-          <KineticTape bg={C.accentDeep} color="#FFF" tilt={-1.6} delay={16}>
+          <KineticTape bg={C.accentDeep} color={inverse} tilt={-1.6} delay={16}>
             <span style={{ fontFamily: FONTS.display, fontWeight: 800, fontSize: 32, letterSpacing: "-0.01em", whiteSpace: "nowrap" }}>
               BIKIN LUPA YANG LAMA!
             </span>
@@ -367,7 +369,7 @@ const Scene4SizePopCTA: React.FC = () => {
             padding: "24px 24px",
             borderRadius: 28,
             background: `linear-gradient(135deg, ${C.orange}, ${C.orangeBright})`,
-            boxShadow: "0 18px 42px rgba(238,77,45,0.40)",
+            boxShadow: theme ? "none" : "0 18px 42px rgba(238,77,45,0.40)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -377,11 +379,11 @@ const Scene4SizePopCTA: React.FC = () => {
             opacity: interpolate(ctaIn, [0, 0.25], [0, 1], clamp),
           }}
         >
-          <div style={{ position: "absolute", top: -40, left: shineX, width: 90, height: 180, background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent)", transform: "skewX(-22deg)" }} />
+          <div style={{ position: "absolute", top: -40, opacity: theme ? 0 : 1, left: shineX, width: 90, height: 180, background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent)", transform: "skewX(-22deg)" }} />
           <svg width={34} height={34} viewBox="0 0 24 24" fill="none" style={{ transform: `translate3d(${-arrowNudge}px, ${arrowNudge}px, 0)`, flexShrink: 0 }}>
-            <path d="M17 7L7 17M7 9v8h8" stroke="#FFF" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M17 7L7 17M7 9v8h8" stroke={onCta} strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          <span style={{ fontFamily: FONTS.display, fontWeight: 800, fontSize: 33, color: "#FFF", lineHeight: 1.0, letterSpacing: "0.01em", whiteSpace: "nowrap" }}>
+          <span style={{ fontFamily: FONTS.display, fontWeight: 800, fontSize: 33, color: onCta, lineHeight: 1.0, letterSpacing: "0.01em", whiteSpace: "nowrap" }}>
             CEK VARIANMU MASIH ADA?
           </span>
         </div>

@@ -1,6 +1,6 @@
 {
-  "slug":"tas","style":9,"platform":"shopee",
-  "transcript":"Transcript.ts.json","voice":"tas/audio/tas-vo.mp3",
+  "slug":"tas","style":9,"palette":"auto","category":4,"platform":"shopee",
+  "qa":"qa.json", "transcript":"Transcript.ts.json","voice":"tas/audio/tas-vo.mp3",
   "shots":[
     {"media":"tas/demo.mp4","label":"Tampilan depan","title":"Suka desain simpel?","start":0,"evidence":"Rekaman produk tampak depan"},
     {"media":"tas/demo.mp4","label":"Detail","title":"Perhatikan gesper kecilnya","start":120,"evidence":"Rekaman asli gesper di tengah"},

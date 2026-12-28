@@ -1,3 +1,5 @@
+import { review } from "./check-script.mjs";
+import { choose } from "./palettes.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -31,6 +33,8 @@ if (demo)
     style === 8 && slug === "contoh" && platform === "shopee",
     "Demo uses the included example only",
   );
+const palette = choose(b);
+if (palette?.checkEdges) console.warn("Inspect product edges on", palette.key);
 const tr = demo
   ? {
       totalFrames: 450,
@@ -55,6 +59,15 @@ const tr = demo
   : read(local(base, b.transcript));
 check(tr.fps === 30 && Number.isInteger(tr.delay), "Missing fps/delay");
 const beats = buildTimeline(tr);
+if (b.qa !== undefined) {
+  const qa = read(local(base,b.qa));
+  check(!qa.synthetic && qa.buyerReview, "Use a real buyer review for this production");
+  const verdict = review(qa);
+  check(verdict.pass, "Buyer review failed: " + verdict.reasons.join(", "));
+  check(Array.isArray(qa.approvedText) && qa.approvedText.length === beats.length &&
+    beats.every((beat,i) => beat.text === qa.approvedText[i]),
+    "The transcript differs from the reviewed script");
+}
 check(!fs.existsSync(dest), "Choose a new directory");
 fs.mkdirSync(path.dirname(dest), { recursive: true });
 const stage = fs.mkdtempSync(dest + "-build-");
@@ -98,6 +111,8 @@ try {
       JSON.stringify(tr.scenes, null, 2) +
       " as const;\n",
   );
+  copy("templates/theme.ts", "src/theme.ts");
+  write("src/theme.json", JSON.stringify(palette, null, 2));
   let imports, component;
   if (style <= 6) {
     check(!demo, "Use the provided style 8 demo");
@@ -111,6 +126,8 @@ try {
         b.copyReviewed === true,
       "Provide a customized, reviewed studio template",
     );
+    if (palette) check(source.includes('from "./theme"') && source.includes("...overrides"),
+      "Use the current studio template for palette support");
     let code = source.replaceAll("product_slug", slug);
     if (platform === "tiktok") {
       code = code
@@ -230,6 +247,7 @@ registerRoot(Root);
         style,
         platform,
         demo,
+        palette,
         voice: b.voice,
         files,
         assets: [...assets],

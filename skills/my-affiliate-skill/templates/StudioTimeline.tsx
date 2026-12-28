@@ -1,3 +1,4 @@
+import { theme } from "./theme";
 import React from "react";
 import {
   AbsoluteFill,
@@ -69,7 +70,7 @@ export function StudioTimeline({
                       width: 730,
                       font: "bold 40px/1.16 Arial",
                       textAlign: "center",
-                      color: "#152533",
+                      color: theme?.ink ?? "#152533",
                     }}
                   >
                     {text}

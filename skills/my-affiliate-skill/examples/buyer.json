@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "product": "kulot",
+  "category": 2,
+  "platform": "shopee",
+  "productHex": "#382F27",
+  "palette": "auto",
+  "audience": "Perempuan yang belanja celana kerja online",
+  "situation": "Mau pakai sepatu datar ke kantor",
+  "decision": "panjang",
+  "identity": "Cek sebelum pilih",
+  "evidence": [
+    {"id":"ukur", "kind":"listing", "claim":"spec", "source":"Simulasi tabel penjual, baris M", "fact":"Di tabel penjual, panjang ukuran M tertulis 96 sentimeter.", "shot":"Tampilkan baris M beserta judul kolom panjang."},
+    {"id":"bentuk", "kind":"photo", "claim":"visual", "source":"Simulasi foto asli penjual, depan", "fact":"Dari depan, potongannya terlihat melebar ke bawah.", "shot":"Tampilkan siluet utuh dari pinggang sampai kelim."},
+    {"id":"look", "kind":"ai", "claim":"illustration", "source":"Ilustrasi AI, manekin tanpa kepala", "fact":"Ide padu padan dengan kemeja putih.", "shot":"Ilustrasi berlabel, tanpa simulasi ukuran."}
+  ],
+  "angles": [
+    {"focus":"panjang", "question":"Takut kulotnya nyapu lantai?", "detail":"Panjang kulot", "evidence":"ukur", "action":"Bandingkan dengan celana yang pas. Ukur dari pinggang sampai ujung bawah.", "check":"tabel ukurannya"},
+    {"focus":"potongan", "question":"Cari kulot yang bawahnya melebar?", "detail":"Bentuk kaki kulot", "evidence":"bentuk", "action":"Coba bandingkan siluetnya dengan celana kantor favoritmu.", "check":"foto depannya"},
+    {"focus":"gaya", "question":"Kulot ini cocok buat ngantor?", "detail":"Padu padan kulot", "evidence":"look", "action":"Coba padukan dengan kemeja.", "check":"pilihan warnanya"}
+  ]
+}

@@ -1,8 +1,10 @@
 # 02 — Muse Single-Shot HD Photo Prompt Engineering Manual (PRIMARY — Solid Chroma-Key Green + Preserved Shadow)
 
+> **2.0.0-rc.2** — For new briefs, follow references 15 and 16 in the skill. Use one complete video by default. The selected palette overrides legacy color examples, including CTA colors. Product color, key screen and swatches remain unchanged.
+
 > **v2 scope.** Studio photo instructions use green as the default. For green products substitute magenta #FF00FF throughout the prompt and processing steps. For conflicting colors use a reviewed matte. Presets 7–10 use independent media layouts. In A/B mode change only the declared variable.
 
-This guide defines the **exact primary methodology** for turning messy Shopee/marketplace product screenshots into **6 to 8 razor-sharp, 100% faithful, uncropped studio HD photographs on a solid flat chroma-key green background** — **1 single image per prompt (`3:4`)** inside **Muse** (or Gemini/Nano Banana) so every frame has **4× higher native HD resolution** and **exact 1:1 fidelity**. The product's **own soft contact shadow is generated into the image and preserved** through chroma-key cutout, then composited over the **solid light-blue `#92E0FD` video backdrop** with **zero white spotlight circle**, **zero green fringe**, and **no template `drop-shadow`** (approved 2026-12-22).
+This guide defines the **exact primary methodology** for turning messy Shopee/marketplace product screenshots into **6 to 8 razor-sharp, 100% faithful, uncropped studio HD photographs on a solid flat chroma-key green background** — **1 single image per prompt (`3:4`)** inside **Muse** (or Gemini/Nano Banana) so every frame has **4× higher native HD resolution** and **exact 1:1 fidelity**. The product's **own soft contact shadow is generated into the image and preserved** through chroma-key cutout, then composited over the **selected solid video backdrop** with **zero white spotlight circle**, **zero green fringe**, and **no template `drop-shadow`** (approved 2026-12-22).
 
 > **Why Muse Single-Shot HD (`1 image = 1 angle`) Beats 2×2 Grids:**
 > Squeezing 4 panels into one image splits the generator's pixels and attention by 4×, causing soft textures, drifted handles/logos, or accidental edge cropping. Generating **1 full uncropped HD angle per prompt** in Muse produces ultra-crisp commercial sharpness, rock-solid 1:1 fidelity to the real Shopee item, and zero grid-slicing artifacts!
@@ -17,7 +19,7 @@ Inspect EVERY screenshot the user provides and extract an exact factual inventor
 3. **Exact Colorways & Variants:** List ONLY colors/sizes actually visible in the screenshots.
 4. **Key Functional Proofs:** What visual angle proves the benefit? (e.g., fried egg sliding on honeycomb pan, anti-slip outsole tread, open bag interior, flat induction heat base, full size/color lineup).
 5. **What to STRIP Out:** Remove all Shopee banners, orange promo frames, price badges, `"COD"`, `"Gratis Ongkir"`, seller watermarks, hands, tables, and busy rooms.
-6. **Fill Out the Product Identity Lock Card:** Lock exact silhouette, Category (`#1–#8`), Visual Track (`Women Mode` vs `General #92E0FD Mode`), verified vs unverified claims, proof shot map, and chroma-key screen (`solid chroma-key green` default; magenta `#FF00FF` only for neon-green products) using [09-category-and-women-audience-engine.md](./09-category-and-women-audience-engine.md).
+6. **Fill Out the Product Identity Lock Card:** Lock exact silhouette, Category (`#1–#8`), Visual Track (`Women Mode` vs `General Mode`), verified vs unverified claims, proof shot map, and chroma-key screen (`solid chroma-key green` default; magenta `#FF00FF` only for neon-green products) using [09-category-and-women-audience-engine.md](./09-category-and-women-audience-engine.md).
 
 ---
 
@@ -36,7 +38,7 @@ Every single prompt MUST explicitly enforce:
 - `"Color-neutral front softbox lighting on the product so WHITE, CREAM, BEIGE, and METALLIC surfaces preserve 100% true original colors with ZERO green tint/color cast, plus the product's own soft subtle realistic contact shadow directly beneath it (this built-in shadow is kept, not removed)"`
 
 > **How the Cutout Works (ZERO Moving Box, Shadow Kept!):**
-> `python3 scripts/chroma-key-green-shadow.py <input-dir> <output-dir>` chroma-keys **only the solid green** away: the product becomes a transparent PNG (same stem, .png extension as the input) while its **built-in contact shadow is preserved semi-transparent and natural**, with despill and **no green fringe** on the edges. Only the product + its real shadow move during slides, tilts, and swipes over the solid `#92E0FD` backdrop — **zero moving rectangle, zero white circle, zero green color cast**. Templates add **no `drop-shadow`** on top.
+> `python3 scripts/chroma-key-green-shadow.py <input-dir> <output-dir>` chroma-keys **only the solid green** away: the product becomes a transparent PNG (same stem, .png extension as the input) while its **built-in contact shadow is preserved semi-transparent and natural**, with despill and **no green fringe** on the edges. Only the product + its real shadow move during slides, tilts, and swipes over the selected solid backdrop — **zero moving rectangle, zero white circle, zero green color cast**. Templates add **no `drop-shadow`** on top.
 
 ### Rule C — ALWAYS 100% Full Uncropped Product (ZERO Macro / Cropped Prompts!)
 - **NEVER write:** `"macro close-up"`, `"extreme close-up"`, `"close-up detail shot"`, `"tight crop"`, `"cropped front view"`.
@@ -124,7 +126,7 @@ python3 scripts/chroma-key-green-shadow.py <input-dir> <output-dir>
 
 What `chroma-key-green-shadow.py` does:
 - Estimates alpha from green or magenta dominance. Similar product colors may also be removed. Inspect the result.
-- **Preserves the product's built-in contact shadow semi-transparent and natural**, so the product sits grounded on the solid `#92E0FD` backdrop with no template `drop-shadow` needed (and none may be added — a doubled shadow reads as a black smudge).
+- **Preserves the product's built-in contact shadow semi-transparent and natural**, so the product sits grounded on the selected solid backdrop with no template `drop-shadow` needed (and none may be added — a doubled shadow reads as a black smudge).
 - **Despills** green spill from product edges: **no green fringe**, clean flawless edges.
 - Writes one **transparent PNG per input image, same stem, .png extension**, into `<output-dir>`, ready for all 6 studio templates. Never crop the preserved shadow off when trimming margins.
 - **QC after cutout:** zoom into the area under the product in every PNG — no black marks/patches, soft natural shadow, entire bottom surface visible, clean edges. Regenerate the source shot if it fails; do not patch over it in the template.

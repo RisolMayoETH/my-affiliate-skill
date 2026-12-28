@@ -1,0 +1,128 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { read } from "../scripts/project.mjs";
+import { review } from "../scripts/check-script.mjs";
+import { analyze } from "../scripts/analyze-performance.mjs";
+import { plan, isProof } from "../scripts/plan-content.mjs";
+import { resolveScenes } from "../scripts/voice-settings.mjs";
+import { choose, palettes, validateColors } from "../scripts/palettes.mjs";
+const input = () => read("examples/buyer.json");
+test("all eight themes pass primary, secondary, accent and CTA contrast", () => {
+  assert.equal(Object.keys(palettes).length,8);
+  for (const p of Object.values(palettes)) validateColors(p);
+  const p=palettes["oat-cherry"];
+  assert.throws(()=>validateColors({...p,ink:p.bg}));
+  assert.throws(()=>validateColors({...p,onCta:p.cta}));
+});
+test("auto, specific and old briefs", () => {
+  assert.equal(choose({}),null);
+  assert.equal(choose(input()).key,"sage-ink");
+  assert.equal(choose({...input(),palette:"ice-cobalt"}).key,"ice-cobalt");
+  assert.ok(["plum-sorbet","night-lime"].includes(choose({...input(),productHex:"#FFFDF7"}).key));
+  assert.ok(choose({palette:"sage-ink",productHex:"#DAEFE4"}).checkEdges);
+  assert.throws(()=>choose({palette:"__proto__"}));
+  assert.throws(()=>choose({...input(),productHex:"invalid"}));
+});
+test("one self-contained script with alternate hooks and a verified decision",()=>{
+  const p=plan(input());
+  assert.equal(p.status,"draft");
+  assert.equal(p.ideas.length,2);
+  assert.equal(p.ideas[0].hooks.length,3);
+  assert.equal(p.rejected.length,1);
+  assert.equal(resolveScenes(p.scenes).length,4);
+  assert.equal(p.scenes[1].text,p.proof.fact);
+  assert.match(p.scenes.at(-1).text,/tabel ukurannya di keranjang bawah/);
+  assert.deepEqual(p.board.map(b=>b.id),p.scenes.map(s=>s.id));
+});
+test("reconsider buyer focus and match TikTok",()=>{
+  const b=input();
+  const p=plan({...b,decision:"potongan", platform:"tiktok"});
+  assert.equal(p.proof.kind,"photo");
+  assert.match(p.scenes.at(-1).text,/foto depannya di keranjang kuning/);
+  assert.throws(()=>plan({...b,identity:"Part 2"}));
+});
+test("no guessed proof or accidental pivot to an unrelated angle",()=>{
+  const b=input();
+  for (const kind of ["photo","ai","footage","unknown"]) {
+    b.evidence[0].kind=kind;
+    assert.equal(plan(b).status,"revise");
+    assert.equal(plan(b).scenes,undefined);
+  }
+  assert.equal(isProof({...b.evidence[0],kind:"footage",claim:"demo"}),true);
+  assert.equal(plan({...input(),decision:"gaya"}).status,"revise");
+  assert.throws(()=>plan({...b,evidence:[b.evidence[0],b.evidence[0]]}));
+});
+test("reject teaser dependency, unsupported proof, missing CTA check and vague review",()=>{
+  const b=input();
+  b.angles[0].action="Tunggu kelanjutannya di part 2";
+  assert.equal(plan(b).status,"revise");
+  const qa=read("examples/qa-buyer.json");
+  assert.ok(review(qa).pass);
+  for (const k of ["standalone","destinationChecked","decisionAnswered","revision"])
+    assert.equal(review({...qa,buyerReview:{...qa.buyerReview,[k]:false}}).pass,false);
+  qa.proof[0].kind="ai";
+  assert.equal(review(qa).pass,false);
+  delete qa.buyerReview;
+  assert.equal(review(qa).pass,false);
+});
+test("isolate palette experiments and describe weak stages without dividing by zero",()=>{
+  const b=read("examples/performance.json");
+  const [a,c]=b.rows;
+  a.palette="sage-ink"; c.palette="night-lime";
+  assert.throws(()=>analyze(b));
+  c.hook=a.hook;
+  b.variable="palette";
+  assert.equal(analyze(b).diagnostics[0].variable,"firstShot");
+  a.held3=400;
+  assert.equal(analyze(b).diagnostics[0].variable,"cta");
+  a.clicks=30;
+  assert.equal(analyze(b).diagnostics[0].variable,"demo");
+  a.orders=a.clicks=0;
+  assert.equal(analyze(b).diagnostics[0].variable,null);
+});
+
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { audit } from "../scripts/project.mjs";
+test("gallery and production use identical color values",()=>{
+  const html=fs.readFileSync("Palet-Affiliate.html","utf8");
+  assert.deepEqual(JSON.parse(html.split('id="colors">')[1].split("</script>")[0]),palettes);
+  assert.throws(()=>choose({palette:"auto",category:0}));
+});
+test("reject synthetic or stale QA, build presets 7–10 and keep review private",t=>{
+  const base=fs.mkdtempSync(path.join(os.tmpdir(),"buyer-review-"));
+  t.after(()=>fs.rmSync(base,{recursive:true,force:true}));
+  const write=(f,v)=>fs.writeFileSync(path.join(base,f),JSON.stringify(v));
+  const brief=read("examples/footage.json");
+  const qa=read("examples/qa-buyer.json");
+  const tr={fps:30,delay:8,totalFrames:450,scenes:qa.approvedText.slice(0,3).map((text,i)=>({
+    text,id:"beat"+i,startFrame:i?150*i:8,endFrame:150*(i+1)-25
+  }))};
+  const build=()=>spawnSync(process.execPath,["scripts/create-project.mjs",path.join(base,"brief.json"),path.join(base,"project"+brief.style)],{encoding:"utf8"});
+  write(brief.transcript,tr);
+  write("brief.json",brief);
+  write(brief.qa,qa);
+  assert.match(build().stderr,/real buyer review/);
+  delete qa.synthetic;
+  write(brief.qa,qa);
+  assert.match(build().stderr,/transcript differs/);
+  qa.approvedText=tr.scenes.map(s=>s.text);
+  write(brief.qa,qa);
+  // File fixtures exercise packaging only. No decoding or real product claims.
+  for (const f of [brief.voice,brief.shots[0].media]){
+    const file=path.join(base,"public",f);
+    fs.mkdirSync(path.dirname(file),{recursive:true});
+    fs.writeFileSync(file,"fixture");
+  }
+  for (const style of [7,8,9,10]){
+    brief.style=style;
+    write("brief.json",brief);
+    const run=build();
+    assert.equal(run.status,0,run.stderr);
+    const m=audit(path.join(base,"project"+style));
+    assert.equal(m.palette.key,"oat-cherry");
+    assert.ok(m.files.includes("src/theme.json") && !m.files.includes(brief.qa));
+  }
+});

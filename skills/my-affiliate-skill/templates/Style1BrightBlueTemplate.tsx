@@ -1,3 +1,4 @@
+import { onCta, overrides, theme, inverse, surface } from "./theme";
 import "@fontsource/plus-jakarta-sans/latin-500.css";
 import "@fontsource/plus-jakarta-sans/latin-600.css";
 import "@fontsource/plus-jakarta-sans/latin-700.css";
@@ -9,10 +10,10 @@ import {StudioTimeline,useMotionFrame} from "./StudioTimeline";
  * Reference Drop-In Seamless Studio Remotion Composition (9:16 Native Vertical, 1080x1920 @ 30fps)
  * Implements 100% of my-affiliate-skill permanent rules + 5 Click-Curiosity Video Upgrades:
  *  - Tight 18-24s high-retention arc (default 23.0s / 690f) so curiosity peaks right at Scene 4
- *  - Solid light-blue background #92E0FD seamless (NO boxed frames, NO white spotlight circle)
+ *  - Legacy light-blue background #92E0FD seamless (NO boxed frames, NO white spotlight circle)
  *  - Product photos generated on solid green chroma-key background; ONLY the green is keyed out via
  *    scripts/chroma-key-green-shadow.py so the product's own soft contact shadow is preserved as-is,
- *    then composited on solid #92E0FD with NO template drop-shadow (shadow comes purely from the image)
+ *    then composited on the selected solid backdrop with NO template drop-shadow (shadow comes purely from the image)
  *  - Shopee Video 20:9 Safe Zone (x=135..915, y=228..1118) & ZERO mid-video bottom bars in Scenes 1-3
  *  - 2 Dynamic Opening Hook Modes: "curiosity-open-loop" OR "pain-slash" (after 0.0-0.8s 4-angle flash)
  *  - Decoupled Cadence: fast product cuts (1.8-2.4s) under calm readable headlines (3.5-4.8s)
@@ -48,6 +49,7 @@ const C = {
   hlBg: "rgba(255,255,255,0.50)",
   orange: "#EE4D2D",
   orangeBright: "#FF6633",
+  ...overrides,
 };
 
 const SLUG = "product_slug"; // Replace with your product asset folder slug
@@ -273,7 +275,7 @@ const MaskedLine: React.FC<{ delay: number; children: React.ReactNode }> = ({ de
 
 // Style 1 solid typographic highlight tag (NOT a white bordered SaaS/Tailwind pill with checkmark icon)
 const PopPill: React.FC<{ delay: number; bg: string; color?: string; children: React.ReactNode }> = ({
-  delay, bg, color = "#FFF", children,
+  delay, bg, color = inverse, children,
 }) => {
   const f = useMotionFrame();
   const { fps } = useVideoConfig();
@@ -359,7 +361,7 @@ const Scene1Hook: React.FC = () => {
                 <div
                   style={{
                     display: "inline-flex", alignItems: "center", gap: 10, marginTop: 10,
-                    background: C.ink, color: "#FFF", padding: "10px 28px", borderRadius: 999,
+                    background: C.ink, color: inverse, padding: "10px 28px", borderRadius: 999,
                     fontFamily: FONTS.body, fontWeight: 900, fontSize: 24,
                     boxShadow: "0 10px 26px rgba(15,23,42,0.22)",
                     transform: `scale(${pulseQ})`,
@@ -378,7 +380,7 @@ const Scene1Hook: React.FC = () => {
               </MaskedLine>
               <MaskedLine delay={16}>
                 <div style={{ position: "relative", display: "inline-block", marginTop: 10 }}>
-                  <div style={{ fontFamily: FONTS.headline, fontSize: 54, lineHeight: 1.04, color: C.crimson, background: "#FFF", padding: "7px 28px", borderRadius: 18, boxShadow: "0 10px 26px rgba(225,29,72,0.18)", whiteSpace: "nowrap" }}>
+                  <div style={{ fontFamily: FONTS.headline, fontSize: 54, lineHeight: 1.04, color: C.crimson, background: surface, padding: "7px 28px", borderRadius: 18, boxShadow: "0 10px 26px rgba(225,29,72,0.18)", whiteSpace: "nowrap" }}>
                     BIKIN RIBET SEHARIAN?
                   </div>
                   <div style={{ position: "absolute", left: 12, top: "49%", height: 9, width: `${slash * 94}%`, background: C.ink, borderRadius: 99, transform: "rotate(-2.6deg)", opacity: slash > 0.02 ? 0.94 : 0 }} />
@@ -535,7 +537,7 @@ const Scene4CuriosityCTA: React.FC = () => {
             style={{
               display: "inline-flex", alignItems: "center", gap: 12, marginTop: 14,
               padding: "10px 28px", borderRadius: 999,
-              background: "#FFF", border: `3px solid ${C.orange}`,
+              background: surface, border: `3px solid ${C.orange}`,
               boxShadow: "0 10px 28px rgba(238,77,45,0.22)",
               transform: `scale(${mysteryPulse})`,
             }}
@@ -558,7 +560,7 @@ const Scene4CuriosityCTA: React.FC = () => {
                 key={sw.lbl}
                 style={{
                   display: "flex", alignItems: "center", gap: 6, padding: "8px 15px", borderRadius: 999,
-                  background: "#FFF", border: "2px solid rgba(11,30,56,0.16)", fontFamily: FONTS.body, fontWeight: 900, fontSize: 16, color: C.ink,
+                  background: surface, border: "2px solid rgba(11,30,56,0.16)", fontFamily: FONTS.body, fontWeight: 900, fontSize: 16, color: C.ink,
                   boxShadow: "0 6px 14px rgba(11,30,56,0.10)",
                   transform: `scale(${1 + 0.12 * Math.sin(interpolate(f, [10 + sIdx * 12, 26 + sIdx * 12], [0, Math.PI], clamp))})`,
                 }}
@@ -571,7 +573,7 @@ const Scene4CuriosityCTA: React.FC = () => {
               <div
                 style={{
                   display: "flex", alignItems: "center", padding: "8px 16px", borderRadius: 999,
-                  background: C.accent, color: "#FFF", fontFamily: FONTS.body, fontWeight: 900, fontSize: 16,
+                  background: C.accent, color: inverse, fontFamily: FONTS.body, fontWeight: 900, fontSize: 16,
                   boxShadow: "0 8px 18px rgba(3,105,161,0.28)",
                   transform: `scale(${mysteryPulse})`,
                 }}
@@ -589,11 +591,11 @@ const Scene4CuriosityCTA: React.FC = () => {
           style={{
             position: "relative", padding: "24px 24px", borderRadius: 28,
             background: `linear-gradient(135deg, ${C.orange}, ${C.orangeBright})`,
-            boxShadow: "0 18px 42px rgba(238,77,45,0.42)", display: "flex", alignItems: "center", justifyContent: "center", gap: 14,
+            boxShadow: theme ? "none" : "0 18px 42px rgba(238,77,45,0.42)", display: "flex", alignItems: "center", justifyContent: "center", gap: 14,
             overflow: "hidden", transform: `translateY(${interpolate(ctaIn, [0, 1], [60, 0])}px) scale(${ctaBeat})`, opacity: interpolate(ctaIn, [0, 0.25], [0, 1], clamp),
           }}
         >
-          <div style={{ position: "absolute", top: -40, left: shineX, width: 90, height: 180, background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent)", transform: "skewX(-22deg)" }} />
+          <div style={{ position: "absolute", top: -40, opacity: theme ? 0 : 1, left: shineX, width: 90, height: 180, background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent)", transform: "skewX(-22deg)" }} />
           {/* Animated bottom-left diagonal arrow (↙) guiding eyes & thumb to Shopee Video's bottom-left orange basket */}
           <svg
             width={34}
@@ -602,9 +604,9 @@ const Scene4CuriosityCTA: React.FC = () => {
             fill="none"
             style={{ transform: `translate3d(${-arrowNudge}px, ${arrowNudge}px, 0)`, flexShrink: 0 }}
           >
-            <path d="M17 7L7 17M7 9v8h8" stroke="#FFF" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M17 7L7 17M7 9v8h8" stroke={onCta} strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          <span style={{ fontFamily: FONTS.headline, fontSize: ctaFontSize, color: "#FFF", lineHeight: 1.0, letterSpacing: "0.02em", whiteSpace: "nowrap" }}>
+          <span style={{ fontFamily: FONTS.headline, fontSize: ctaFontSize, color: onCta, lineHeight: 1.0, letterSpacing: "0.02em", whiteSpace: "nowrap" }}>
             {ACTIVE_TRIGGER.ctaLabel}
           </span>
         </div>

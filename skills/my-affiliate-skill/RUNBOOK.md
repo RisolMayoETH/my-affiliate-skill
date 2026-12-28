@@ -1,4 +1,4 @@
-# Panduan produksi 2.0.0-rc.1
+# Panduan produksi 2.0.0-rc.2
 
 Jalankan perintah awal dari folder yang berisi SKILL.md. Gunakan Node.js 20 atau
 lebih baru, npm, Python 3.10+, FFmpeg, FFprobe dan Chrome. Di Linux/macOS sediakan
@@ -34,7 +34,7 @@ Proyek berdiri sendiri yang dipindah ke tempat lain memerlukan `npm ci` di folde
 
 1. Kembali ke folder skill. Buat folder kerja di luar repositori, misalnya my-job.
    Contoh di bawah memakai job sebagai nama relatif. Simpan file pribadi di luar Git.
-   Salin examples/scenes.json dan examples/qa.json ke sana. Ganti seluruh contoh
+   Salin examples/scenes.json dan examples/qa-buyer.json ke sana. Ganti seluruh contoh
    dengan naskah 3–5 beat, sumber bukti dan skor nyata sesuai urutan referensi 08.
    Hapus penanda synthetic. Catat pemeriksaan pertama tanpa suara. Jalankan
    `node scripts/check-script.mjs job/qa.json`. Perintah ini memvalidasi isian dan
@@ -115,3 +115,18 @@ Berkas ZIP memuat transkrip yang dipakai dalam produksi. Tinjau isi sebelum diki
 Gunakan data sendiri seperti pada referensi 10 dan 14. Mode explore dan ab memiliki
 aturan terpisah. Riwayat dipasok secara manual. Simpan laporan per eksperimen dengan
 `node scripts/analyze-performance.mjs job/riwayat.json > job/hasil.json`.
+
+## Rencanakan satu konten dari pertanyaan pembeli
+
+Untuk pekerjaan baru, pakai [alur pembeli](references/15-buyer-workflow.md) sebelum produksi. Agen dapat mengisi data dari foto asli dan informasi penjual. Gunakan berkas di examples hanya untuk simulasi. Semua perintah berikut dijalankan dari folder SKILL.md dan tidak perlu akses akun.
+
+```sh
+node scripts/plan-content.mjs examples/buyer.json
+node scripts/plan-content.mjs examples/buyer.json --scenes
+node scripts/check-script.mjs examples/qa-buyer.json
+node scripts/analyze-performance.mjs examples/performance.json
+```
+
+Untuk produksi, salin buyer.json dan qa-buyer.json ke job sebagai buyer.json dan qa.json. Ganti seluruh data simulasi serta hapus synthetic. Isi decision agar sama persis dengan focus ide utama. Sediakan setidaknya satu sumber dengan ID yang dirujuk oleh evidence pada ide. Rencana memilih ide pertama yang cocok dan didukung. Jika status revise, perbaiki sumber dahulu. Jika draft, pilih dan sunting hook terbaik. Simpan keluaran --scenes sebagai job/scenes.json dalam UTF-8 dan sesuaikan naskah sebelum mengisi QA. Salin teks final tiap beat ke approvedText dalam urutan VO. Jalankan pemeriksaan pada job/qa.json dan baca bukti asli sebelum VO. Brief studio dan media baru menyertakan "qa":"qa.json". Builder menolak data simulasi, QA gagal, atau transkrip yang berbeda dari approvedText. Bila naskah berubah, ulangi penilaian sebelum membangun proyek. Laporan QA tetap lokal dan tidak masuk RenderKit. Pemeriksa lama masih menerima format lama untuk kompatibilitas.
+
+Isi palette, category dan productHex yang sama pada job/brief.json sebagaimana di job/buyer.json. Gunakan [panduan warna](references/16-palette-guide.md) dan periksa nama palet akhir di production.json. Template lama perlu diperbarui agar bisa memilih palet baru. Berkas tema sudah disertakan builder ke RenderKit.

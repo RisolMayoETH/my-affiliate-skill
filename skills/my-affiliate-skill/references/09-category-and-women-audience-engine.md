@@ -1,5 +1,7 @@
 # 09 — Adaptive Category Intelligence Engine, Product Identity Lock & Dedicated Women Mode (`Style 6`)
 
+> **2.0.0-rc.2** — For new briefs, follow references 15 and 16 in the skill. Use one complete video by default. The selected palette overrides legacy color examples, including CTA colors. Product color, key screen and swatches remain unchanged.
+
 > **v2 scope.** Studio photo instructions use green as the default. For green products substitute magenta #FF00FF throughout the prompt and processing steps. For conflicting colors use a reviewed matte. Presets 7–10 use independent media layouts. In A/B mode change only the declared variable.
 
 > Purpose: Ensure every product gets a **category-accurate, audience-specific marketing approach** instead of generic templates — including a dedicated **`Women Mode` (`Style 6 — Femme Chic`)** built specifically for women's shoes, apparel, pants/bottoms, bags, and beauty.
@@ -14,7 +16,7 @@ Generate this compact lock card immediately after inspecting the user's product 
 ### Product Identity Lock Card
 - **Product Identity:** [Exact item type, silhouette, visible hardware/buttons/sole/strap/collar]
 - **Category (#1–#8):** [e.g., #3 Women's Footwear — Flatshoes Mary Jane 3cm]
-- **Audience & Visual Track:** [`Women Mode` -> Style 6 Femme Chic (`blush-rose`/`warm-cream`/`lavender-mist`/`sage-silk`) or adapted Style 2/3] OR [`General #92E0FD Mode` -> Style 1..5]
+- **Audience & Visual Track:** [situation, objection, style, productHex, palette]
 - **Verified Facts ONLY:** [Materials, sizes, colorways, dimensions, visible functions from screenshots/listing]
 - **Unverified — DO NOT Claim:** [e.g., tidak nerawang (if unverified), anti-air, tahan bertahun-tahun, anti-selip (if sole unseen), harga/diskon/ulasan (if unsupplied)]
 - **Visual Proof Anchors:** [Shot 01..08 mapping each spoken benefit to an exact angle]
@@ -34,18 +36,18 @@ Select the category profile BEFORE choosing hooks, storytelling, visual angles, 
 | **3** | **Women's Footwear** *(Heels, Flatshoes, Loafers, Sandals, Clogs)* | Toe-box slimming look, effortless chic styling, cushioned daily walk comfort | Pegal/lecet di tumit, sol licin, bikin kaki terlihat lebar, ukuran meleset | #14 Objection, #3 Visual curiosity, #1 Problem, #12 Audience | #6 Objection→Demo, #3 Daily Situation, #1 Problem→Demo | 3/4 hero pair, straight heel/arch profile, top-down toe-box angle, insole `detailZoom`, outsole tread | Tier B (`19–25s`) · **Women Mode (`Style 6` / `Style 2` / `Style 3`)** | #3 Variant, #2 Product detail (size chart), #7 Objection-removal |
 | **4** | **Women's Bags & Accessories** | Outfit elevation, neat compact organization, lightweight carry | Kelihatan kecil tapi nggak muat HP/dompet, tali tipis, resleting nyangkut | #2 Unexpected discovery, #13 Hidden functionality, #10 Demo-first | #5 Detail→Function, #2 Curiosity→Explain→Proof | Open interior compartment layout, side depth, strap/clasp `detailZoom`, color lineup | Tier A/B (`16–23s`) · **Women Mode (`Style 6` / `Style 2`)** | #3 Variant, #2 Product detail (dimensi), #1 Curiosity |
 | **5** | **Beauty, Skincare & Personal Care** | Gentle confidence, tidy routine, clean applicator/texture experience | Lengket/berat, ribet dibawa, takut tidak sesuai jenis kulit *(never claim medical results!)* | #3 Visual curiosity, #14 Objection, #12 Audience, #11 Mistake | #5 Detail→Function, #3 Daily Situation, #6 Objection→Demo | Upright hero bottle/tube, pump/applicator `detailZoom`, clean texture view (if verified), back label/variants | Tier A/B (`16–23s`) · **Women Mode (`Style 6` `lavender-mist` / `Style 3`)** | #2 Product detail, #8 Soft recommendation, #9 Save-for-later |
-| **6** | **Kitchen Appliances & Cookware** | Time saved, smaller cleanup effort, daily practicality | Ribet dicuci, boros listrik/nggak cocok kompor, makan tempat di dapur sempit | #1 Problem, #4 Contrarian, #10 Demo-first, #11 Mistake | #1 Problem→Demo, #4 Old vs New | Open/working functional shot, detachable parts, underside heat base, capacity lineup | Tier B/C (`20–30s`) · **General Solid `#92E0FD` (`Style 5` / `Style 1` / `Style 4`)** | #5 Practical need, #6 Comparison, #4 Price discovery |
-| **7** | **Home Essentials, Storage & Bedding** | Calm tidy space, visual transformation, easy fold/setup | Ribet rakit, makan tempat, motif/ukuran nggak sesuai ruang | #6 Before-and-after, #5 Comparison, #1 Problem | #4 Old vs New, #1 Problem→Demo, #3 Daily Situation | Unfolded vs folded state, corner stitch/latch `detailZoom`, motif/size lineup `panAcross` | Tier B (`19–26s`) · **General Solid `#92E0FD` (`Style 4` / `Style 3` / `Style 1`)** | #3 Variant (motif), #6 Comparison (ukuran), #9 Save-for-later |
-| **8** | **Electronic Accessories & Unique Gadgets** | Clever convenience, clutter reduction, neat portability | Engsel/port nggak cocok, ringkih, cuma gimmick / isinya apa aja | #13 Hidden functionality, #2 Unexpected discovery, #11 Mistake, #5 Comparison | #2 Curiosity→Explain→Proof, #5 Detail→Function, #4 Old vs New | Full unfolded unit, ports/hinges/tools `detailZoom`, kit layout `panAcross`, rear build | Tier B/C (`20–32s`) · **General Solid `#92E0FD` (`Style 5` / `Style 2` / `Style 4`)** | #1 Curiosity, #2 Product detail (kompatibilitas), #9 Save-for-later |
+| **6** | **Kitchen Appliances & Cookware** | Time saved, smaller cleanup effort, daily practicality | Ribet dicuci, boros listrik/nggak cocok kompor, makan tempat di dapur sempit | #1 Problem, #4 Contrarian, #10 Demo-first, #11 Mistake | #1 Problem→Demo, #4 Old vs New | Open/working functional shot, detachable parts, underside heat base, capacity lineup | Tier B/C (`20–30s`) · **General Studio (`Style 5` / `Style 1` / `Style 4`)** | #5 Practical need, #6 Comparison, #4 Price discovery |
+| **7** | **Home Essentials, Storage & Bedding** | Calm tidy space, visual transformation, easy fold/setup | Ribet rakit, makan tempat, motif/ukuran nggak sesuai ruang | #6 Before-and-after, #5 Comparison, #1 Problem | #4 Old vs New, #1 Problem→Demo, #3 Daily Situation | Unfolded vs folded state, corner stitch/latch `detailZoom`, motif/size lineup `panAcross` | Tier B (`19–26s`) · **General Studio (`Style 4` / `Style 3` / `Style 1`)** | #3 Variant (motif), #6 Comparison (ukuran), #9 Save-for-later |
+| **8** | **Electronic Accessories & Unique Gadgets** | Clever convenience, clutter reduction, neat portability | Engsel/port nggak cocok, ringkih, cuma gimmick / isinya apa aja | #13 Hidden functionality, #2 Unexpected discovery, #11 Mistake, #5 Comparison | #2 Curiosity→Explain→Proof, #5 Detail→Function, #4 Old vs New | Full unfolded unit, ports/hinges/tools `detailZoom`, kit layout `panAcross`, rear build | Tier B/C (`20–32s`) · **General Studio (`Style 5` / `Style 2` / `Style 4`)** | #1 Curiosity, #2 Product detail (kompatibilitas), #9 Save-for-later |
 
 ---
 
 ## Part 3 — Dedicated Women-Targeted System (`Women Mode`)
 
-When the Product Identity Lock Card marks **`Women Mode`** (sepatu wanita, baju/blouse/outerwear/dress/hijab, celana/kulot/rok, tas wanita, beauty/skincare), **switch visual style, psychology, copy tone, and VO mood** so the video feels like a curated feminine boutique lookbook — **NOT** a loud utility gadget ad!
+Use the buyer situation to choose the tone and style. Style 6 suits a lookbook. Select another design when it makes the evidence clearer.
 
 ### 3.1 Visual Identity — `Style 6 — Femme Chic` (`Style6FemmeChicTemplate.tsx`)
-Uses the exact same **`python3 scripts/chroma-key-green-shadow.py` transparent PNGs** (only the solid green removed, product's own soft contact shadow preserved, **NO template CSS `drop-shadow`**, zero white circle, zero boxes), paired with **4 solid seamless feminine boutique colors** (set `PALETTE_MODE`):
+Uses the exact same **`python3 scripts/chroma-key-green-shadow.py` transparent PNGs** (only the solid green removed, product's own soft contact shadow preserved, **NO template CSS `drop-shadow`**, zero white circle, zero boxes), paired with the palette from the brief. The following four colors are available in legacy mode only (set `PALETTE_MODE`):
 
 | Palette Key | Solid Backdrop Color | Primary Ink / Accent | Best Product Fit |
 |---|---|---|---|
@@ -54,7 +56,7 @@ Uses the exact same **`python3 scripts/chroma-key-green-shadow.py` transparent P
 | **`lavender-mist`** | `#EAE2FB` | Deep Plum `#2E1E4A` · Soft Violet `#7858BA` | Skincare, haircare, beauty tools, pastel accessories |
 | **`sage-silk`** | `#E2F0E8` | Deep Botanical `#1B3B33` · Warm Champagne `#B38E58` | Daily casual wear, modest fashion, clean beauty, linen sets |
 
-> **Design Note:** `Style 1..5` (solid `#92E0FD` light-blue backdrop) remain **100% preserved** for General/Unisex/Kitchen/Home/Tech products. `Style 6` adds a dedicated feminine visual track for Women-Targeted products.
+> Use [16](16-palette-guide.md) for all new projects. Palette choice is independent of gender.
 
 ### 3.2 Women's Buyer Psychology (5 Honest Conversion Levers)
 1. **Silhouette & Proportion:** Highlight how the cut/shape frames posture, waist, or feet (*"potongannya jatuh rapi"*, *"ujungnya rapi, nggak bikin kaki terlihat lebar"* — strictly supported by visible silhouette).

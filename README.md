@@ -1,62 +1,50 @@
-# my-affiliate-skill · 2.0.0-rc.1
+# my-affiliate-skill · 2.0.0-rc.2
 
-Skill produksi video affiliate Shopee dan TikTok dalam bahasa Indonesia. Paket ini
-mengembangkan snapshot GitHub `f1340da` dan mempertahankan enam desain studio.
-Empat preset tambahan berbagi komponen media. Output MP4 vertikal 1080×1920, 30 fps.
+Skill untuk membuat satu video affiliate Shopee atau TikTok yang membantu pembeli mengambil keputusan. Fokus awalnya perempuan. Setiap video menyelesaikan satu pertanyaan. Tidak perlu membuat serial.
 
-[Instruksi agen](skills/my-affiliate-skill/SKILL.md) · [Panduan instalasi, demo dan produksi](skills/my-affiliate-skill/RUNBOOK.md) · [Aturan proyek](rules/affiliate-video-preferences.md)
+[Instruksi agen](skills/my-affiliate-skill/SKILL.md) · [Panduan produksi](skills/my-affiliate-skill/RUNBOOK.md) · [Alur 10 modul](skills/my-affiliate-skill/references/15-buyer-workflow.md) · [Panduan warna](skills/my-affiliate-skill/references/16-palette-guide.md) · [Pengujian](TESTING.md)
 
-## Mulai dari salinan lokal
+## Coba langsung
 
-Salin seluruh folder `skills/my-affiliate-skill` ke direktori skill yang dipakai
-agen, misalnya `.agents/skills/my-affiliate-skill`. Simpan cadangan versi lama.
-Gunakan folder hasil ekstraksi untuk menguji kandidat rilis sebelum dipasang.
-Perintah yang mengunduh GitHub main masih mengambil versi publik hingga perubahan
-ini digabungkan. Aturan proyek bersifat opsional dan harus mengikuti versi skill.
+Buka [Palet-Affiliate.html](skills/my-affiliate-skill/Palet-Affiliate.html) setelah diekstrak. Ubah judul, coba foto produk transparan dan buka detail warna. Foto hanya diproses di perangkat. Gunakan nama palet pilihan pada brief, misalnya `"palette":"sage-ink"`. Mode auto memilih palet berdasarkan kategori dan warna produk. Palet lama tetap tersedia untuk proyek terdahulu.
+
+Untuk menggunakan skill, salin seluruh folder `skills/my-affiliate-skill` ke lokasi skill agenmu. Contoh tujuan adalah `.agents/skills/my-affiliate-skill`. Simpan salinan versi terdahulu. [Aturan proyek](rules/affiliate-video-preferences.md) bersifat opsional. Paket ini berbasis commit `42299fa1afbb9a5c9b30d32372836390039a1a45`.
+
+Contoh permintaan setelah pemasangan
+
+> Ini foto kulot dan tabel ukurannya. Buat satu konten Shopee untuk perempuan yang sering salah pilih panjang celana. Pilih palet otomatis. Tampilkan hook, urutan gambar, narasi dan alasan untuk klik. Kritik dari sudut pembeli sebelum memberi versi akhir.
+
+## Yang berubah
+
+- Agen memilih situasi belanja, menimbang ide, menulis alternatif hook, lalu menyusun satu cerita utuh.
+- Bukti dipisahkan menurut sumber. Ilustrasi AI boleh untuk penataan gaya. Spesifikasi harus punya sumber penjual dan demonstrasi memerlukan rekaman asli.
+- Perencanaan mencakup perubahan informasi per adegan, identitas konten yang bisa dipakai ulang, serta ajakan yang sesuai tujuan.
+- Pemeriksaan baru mencatat keberatan pembeli dan membandingkan naskah yang disetujui dengan transkrip. Laporan evaluasi mengusulkan satu variabel untuk diperiksa.
+- Delapan pilihan latar, teks dan tombol berlaku untuk enam gaya studio dan empat preset media. Foto produk dan warna asli varian tetap utuh.
+
+## Uji tanpa akun
+
+Dari root repositori dengan Node 20 atau lebih baru, jalankan perintah berikut. Contoh memakai data fiktif.
 
 ```sh
 cd skills/my-affiliate-skill
+node scripts/plan-content.mjs examples/buyer.json
+node scripts/check-script.mjs examples/qa-buyer.json
+node scripts/analyze-performance.mjs examples/performance.json
+```
+
+Untuk pengujian media, sediakan Python 3.10+, FFmpeg, FFprobe, npm, Chrome serta zip atau PowerShell. Ikuti RUNBOOK untuk VO, penggantian materi dan pemeriksaan render.
+
+```sh
 npm ci
 python -m pip install -r requirements.txt
 npm test
 npm run demo
 cd out/demo
+npm run check
 npm run render
 npm run qc
 npm run kit
 ```
 
-Gunakan Node 20+, Python 3.10+, FFmpeg, FFprobe dan Chrome. Pengemasan menggunakan
-zip pada Linux/macOS atau PowerShell di Windows. Demo memakai nada uji dan grafis
-geometris. Untuk audio berbayar atau Edge TTS, ikuti panduan produksi.
-
-## Perubahan utama
-
-| Prioritas | Implementasi |
-|---|---|
-| P0 | Metadata ringkas, timeline 3–5 beat bersama, layar hijau/magenta, matte manual, manifest RenderKit, folder sementara per pekerjaan |
-| P1 | Profil VO per beat, skor Gate 0, tiga detik pembuka, QC teknis, analisis metrik deskriptif dan eksperimen satu variabel |
-| P2 | Panduan demonstrasi dan persona Indonesia, preset 7 UGC, 8 Cinematic, 9 Demo, 10 Social Review |
-
-## Migrasi
-
-Template studio kini memerlukan StudioTimeline.tsx, timeline.mjs dan transkrip.
-Gunakan create-project.mjs sesuai RUNBOOK.md agar semua modul ikut tersedia.
-AffiliateAdTemplate.tsx mengekspor ulang Style 1. RenderKit v2 memakai production.json
-dan perintah npm run kit dalam proyek baru. Arsip lama tetap dapat memakai skrip
-lamanya. Warna ekspor tidak diberi tambahan saturasi. Font studio dipasang lokal
-lewat npm. Folder node_modules, media produk, kredensial dan data akun tidak disertakan.
-
-Pengujian dengan aset sintetis tidak membuktikan performa penjualan atau kecocokan
-semua produk. Periksa bukti, materi berizin, audio dan tampilan sebelum publikasi.
-
-## Menerapkan perubahan melalui Git
-
-Jika sudah memakai commit dasar f1340da, gunakan patch terpisah dari root repo
-yang bersih. Pilih salah satu cara instalasi, ZIP atau patch. Buat branch kerja,
-jalankan `git apply --check my-affiliate-skill-v2.0.0-rc.1.patch`, lalu
-`git apply my-affiliate-skill-v2.0.0-rc.1.patch` jika pemeriksaan berhasil.
-Bila cabang utama berubah, selesaikan konflik terlebih dahulu. Perubahan ini
-tidak mengirim commit ke GitHub.
-
-Lihat [hasil verifikasi](TESTING.md) untuk cakupan uji dan batasannya.
+Pemeriksaan otomatis tidak memverifikasi isi sumber dan tidak memprediksi penjualan. Cocokkan gambar, ukuran, izin aset, tujuan CTA dan tampilan pada ponsel sebelum publikasi.

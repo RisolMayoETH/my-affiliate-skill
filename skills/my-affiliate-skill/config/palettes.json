@@ -1,0 +1,10 @@
+{
+  "oat-cherry":   {"name":"Oat & Cherry",   "bg":"#FFF1DA","ink":"#3D1927","muted":"#744650","accent":"#A32148","cta":"#96163B","onCta":"#FFF8EF"},
+  "sage-ink":     {"name":"Sage & Ink",     "bg":"#DAEFE4","ink":"#102F31","muted":"#385C53","accent":"#036455","cta":"#125446","onCta":"#F6FFF4"},
+  "lilac-berry":  {"name":"Lilac & Berry",  "bg":"#EDE7FF","ink":"#2C194C","muted":"#584777","accent":"#912858","cta":"#5F328B","onCta":"#FFFAFF"},
+  "ice-cobalt":   {"name":"Ice & Cobalt",   "bg":"#DBF1FF","ink":"#122849","muted":"#435677","accent":"#1349B0","cta":"#173E9C","onCta":"#FFFFFF"},
+  "peach-cocoa":  {"name":"Peach & Cocoa",  "bg":"#FFDFCB","ink":"#411F1A","muted":"#754133","accent":"#9B3420","cta":"#69271C","onCta":"#FFFAF0"},
+  "butter-teal":  {"name":"Butter & Teal",  "bg":"#FFF2AC","ink":"#103A39","muted":"#455849","accent":"#00605C","cta":"#00514F","onCta":"#FFF9CB"},
+  "plum-sorbet":  {"name":"Plum & Sorbet",  "bg":"#381831","ink":"#FFF2DF","muted":"#E7BBCF","accent":"#FFAC98","cta":"#FFB69E","onCta":"#3B1329"},
+  "night-lime":   {"name":"Night & Lime",   "bg":"#122537","ink":"#FCF7E8","muted":"#BCD3E3","accent":"#D4F795","cta":"#C5F477","onCta":"#122537"}
+}

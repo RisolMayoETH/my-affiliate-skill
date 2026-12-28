@@ -16,3 +16,12 @@ kecocokan frame pembuka dengan hook. Bila klik banyak dan pesanan sedikit, cek k
 varian, halaman produk, harga dan penawaran. Tinjau sumber lalu lintas dan jumlah sampel.
 Rekomendasi bersifat deskriptif. Tidak ada akses otomatis ke akun, pelatihan model,
 atau kesimpulan kausal. Simpan temuan bersama tanggal, perubahan berikutnya dan ID video.
+
+## Membaca diagnostics
+
+Setiap baris dibandingkan dengan rasio gabungan semua posting lain yang sekelompok.
+Tahap pertama yang lebih rendah menjadi bahan pemeriksaan. Jika penyebut tidak
+tersedia, tidak ada usulan variabel untuk baris itu. Hasil ini sensitif terhadap
+sampel kecil. Periksa jumlah dan periode sebelum mengambil tindakan. nextTest
+membahas pengulangan eksperimen awal. Gunakan diagnostics sebagai hipotesis untuk
+eksperimen terpisah. Jangan mengubah keduanya sekaligus.
