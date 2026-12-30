@@ -1,4 +1,4 @@
-# Panduan produksi 2.0.0-rc.2
+# Panduan produksi 2.0.0-rc.3
 
 Jalankan perintah awal dari folder yang berisi SKILL.md. Gunakan Node.js 20 atau
 lebih baru, npm, Python 3.10+, FFmpeg, FFprobe dan Chrome. Di Linux/macOS sediakan

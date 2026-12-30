@@ -1,6 +1,6 @@
 # 09 — Adaptive Category Intelligence Engine, Product Identity Lock & Dedicated Women Mode (`Style 6`)
 
-> **2.0.0-rc.2** — For new briefs, follow references 15 and 16 in the skill. Use one complete video by default. The selected palette overrides legacy color examples, including CTA colors. Product color, key screen and swatches remain unchanged.
+> **2.0.0-rc.3** — For new briefs, follow references 15 and 16 in the skill. Use one complete video by default. The selected palette overrides legacy color examples, including CTA colors. Product color, key screen and swatches remain unchanged.
 
 > **v2 scope.** Studio photo instructions use green as the default. For green products substitute magenta #FF00FF throughout the prompt and processing steps. For conflicting colors use a reviewed matte. Presets 7–10 use independent media layouts. In A/B mode change only the declared variable.
 

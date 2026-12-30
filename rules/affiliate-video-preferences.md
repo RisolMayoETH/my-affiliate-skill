@@ -1,6 +1,6 @@
 # Affiliate Video Production Preferences (Permanent Rules)
 
-> **2.0.0-rc.2** — For new briefs, follow references 15 and 16 in the skill. Use one complete video by default. The selected palette overrides legacy color examples, including CTA colors. Product color, key screen and swatches remain unchanged.
+> **2.0.0-rc.3** — For new briefs, follow references 15 and 16 in the skill. Use one complete video by default. The selected palette overrides legacy color examples, including CTA colors. Product color, key screen and swatches remain unchanged.
 
 > **v2 scope.** Studio photo instructions use green as the default. For green products substitute magenta #FF00FF throughout the prompt and processing steps. For conflicting colors use a reviewed matte. Presets 7–10 use independent media layouts. In A/B mode change only the declared variable.
 
@@ -19,7 +19,7 @@ Follow these permanent rules strictly for EVERY Shopee Video / TikTok Affiliate 
 
 ## 2. 6 Studio Video Styles (one selected palette per project)
 Pick one of six studio designs on a **selected solid backdrop, seamless in every scene (no gradient)** (Muse photos on solid chroma-key green; **MANDATORY:** run `python3 scripts/chroma-key-green-shadow.py <input-dir> <output-dir>` so only the green becomes transparent while the built-in shadow stays semi-transparent and natural — **NO template `drop-shadow`, ZERO white spotlight circle, ZERO moving box on transitions, ZERO green fringe, ZERO `mixBlendMode: "multiply"`**, safe zone locked, BT.709):
-1. **Style 1 — Bright Sky Studio (`Style1BrightBlueTemplate.tsx` / `AffiliateAdTemplate.tsx`):** Selected solid color, `Anton + Plus Jakarta Sans`, opposing `KineticMarquee`, rotating `StudioHalo`, diagonal `SlashWipe`, 4-angle flash hook.
+1. **Style 1 — Bright Sky Studio (`Style1BrightBlueTemplate.tsx` / `AffiliateAdTemplate.tsx`):** Selected solid color, `Anton + Plus Jakarta Sans`, opposing `KineticMarquee`, rotating `StudioHalo`, diagonal `SlashWipe`, 4-angle flash hook. Default stage lower 10% (192px) without resizing; verify platform UI before delivery.
 2. **Style 2 — Editorial Sky & Gold (`Style2EditorialMinimalistTemplate.tsx`):** Selected solid color, `Plus Jakarta Sans + Instrument Serif Italic`, Curved SVG Callout Pointers, Jet-Black + Gold `EditorialShutter`, Redacted Ink `Rp ??.???` + Gold Hairline.
 3. **Style 3 — POV Organik Breeze Sky (`Style3PovOrganicStoryTemplate.tsx`):** Selected solid color, Deep Teal + Warm Butter marker, **NO top progress bar**, truthful question sticker (NO fake follower comments!), Mobile Gallery Swipe, `Outfit + Caveat`, Brushed Highlighter Marker Tape + Hand-Drawn SVG Doodle Arrows/Squiggles.
 4. **Style 4 — Kinetic Pop Sky Waves (`Style4KineticPopTemplate.tsx`):** Selected solid color framed by decorative blue SVG waves (`#3EA3E8 / #5BB8F0` — **ZERO clashing mint or peach waves**), `Bricolage Grotesque 800`, **NO `"Stop scroll"` filler**, sharp tilted `01 / 02 / 03` `KineticTape`, Whip-Pan cuts, hopping variant underline.
@@ -49,7 +49,7 @@ Pick one of six studio designs on a **selected solid backdrop, seamless in every
 
 ## 6. Technical & Delivery Standards
 - Format: **9:16 Native Vertical ONLY (`1080×1920`, `30 fps`)**.
-- **Unified Safe Zone:** Keep all critical text, callouts, product focus, and CTA inside **`x = 135..915` (`width: 780px`)** and **`y = 218..1118`** *(subtle decorative marks allowed `>= 200`)*.
+- **Safe Zone:** Keep critical content inside **`x = 135..915`** and the conservative unshifted **`y = 218..1118`**. Style 1 applies `STYLE1_OFFSET_Y = 192` by default, moving all content together; its CTA starts at y=1188. Check live mobile UI; reduce the offset or set it to zero if the CTA is obscured. Other styles retain their original layout.
 - **Rendering.** Use the generated project commands in RUNBOOK.md and verify metadata, duration, audio and final frames.
 - Portable RenderKit ZIP (`scripts/package-renderkit.mjs`) & upload to Google Drive **`Affiliate Not Render`** when requested.
 

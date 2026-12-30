@@ -1,4 +1,5 @@
 import { test } from "node:test";
+import vm from "node:vm";
 import assert from "node:assert/strict";
 import { read } from "../scripts/project.mjs";
 import { review } from "../scripts/check-script.mjs";
@@ -7,8 +8,8 @@ import { plan, isProof } from "../scripts/plan-content.mjs";
 import { resolveScenes } from "../scripts/voice-settings.mjs";
 import { choose, palettes, validateColors } from "../scripts/palettes.mjs";
 const input = () => read("examples/buyer.json");
-test("all eight themes pass primary, secondary, accent and CTA contrast", () => {
-  assert.equal(Object.keys(palettes).length,8);
+test("all thirteen themes pass primary, secondary, accent and CTA contrast", () => {
+  assert.equal(Object.keys(palettes).length,13);
   for (const p of Object.values(palettes)) validateColors(p);
   const p=palettes["oat-cherry"];
   assert.throws(()=>validateColors({...p,ink:p.bg}));
@@ -86,10 +87,47 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { audit } from "../scripts/project.mjs";
+test("ten approved preview choices have stable IDs, colors and contrast",()=>{
+  const expected=[
+    ["oat-cherry","#FFF1DA"],["ice-cobalt","#DBF1FF"],["sage-ink","#DAEFE4"],
+    ["lilac-berry","#EDE7FF"],["butter-teal","#FFF2AC"],["dusty-rose","#F6D9E3"],
+    ["urban-mist","#E6E9ED"],["aqua-turquoise","#9ADCE0"],["denim-blue","#B5CDE5"],["pistachio","#DEE8B0"]
+  ];
+  for (const [id,bg] of expected) {
+    const p=choose({palette:id,productHex:"#393632"});
+    assert.equal(p.bg,bg);
+    assert.equal(p.key,id);
+    assert.equal(p.checkEdges,false);
+  }
+});
 test("gallery and production use identical color values",()=>{
   const html=fs.readFileSync("Palet-Affiliate.html","utf8");
   assert.deepEqual(JSON.parse(html.split('id="colors">')[1].split("</script>")[0]),palettes);
   assert.throws(()=>choose({palette:"auto",category:0}));
+});
+test("gallery displays ten preview choices first and keeps three original extras",()=>{
+  const html=fs.readFileSync("Palet-Affiliate.html","utf8");
+  const colors=html.split('id="colors">')[1].split("</script>")[0];
+  const script=html.split("<script>")[1].split("</script>")[0];
+  const cards=[];
+  const count={textContent:""};
+  const copy={value:"",addEventListener(){}};
+  const nodes={
+    "#colors":{textContent:colors},"#paletteCount":count,
+    "#photo":{},"#copy":copy,"#reset":{},"section":{appendChild(card){cards.push(card)}}
+  };
+  const document={
+    querySelector(selector){return nodes[selector]},
+    createElement(){return {style:{setProperty(){}},querySelector(){return {textContent:""}}}}
+  };
+  vm.runInNewContext(script,{document,URL});
+  assert.equal(count.textContent,"13");
+  assert.equal(cards.length,13);
+  const order=["oat-cherry","ice-cobalt","sage-ink","lilac-berry","butter-teal","dusty-rose","urban-mist","aqua-turquoise","denim-blue","pistachio","peach-cocoa","plum-sorbet","night-lime"];
+  for (const [i,key] of order.entries()) {
+    assert.ok(cards[i].innerHTML.includes(String(i+1).padStart(2,'0')+' &nbsp; / &nbsp; '+key));
+    assert.ok(!cards[i].innerHTML.includes("undefined"));
+  }
 });
 test("reject synthetic or stale QA, build presets 7–10 and keep review private",t=>{
   const base=fs.mkdtempSync(path.join(os.tmpdir(),"buyer-review-"));

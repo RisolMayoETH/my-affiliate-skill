@@ -30,7 +30,7 @@ img{display:none}.hasImg img{display:block;width:100%;height:230px;object-fit:co
 @media print{.bar{display:none}article{break-inside:avoid;print-color-adjust:exact}}
 </style>
 <main>
-<header><b>My Affiliate Skill</b><small>Studio warna &nbsp; / &nbsp; 08</small></header>
+<header><b>My Affiliate Skill</b><small>Studio warna &nbsp; / &nbsp; <span id="paletteCount"></span></small></header>
 <h1>Warna yang <i>berpadu.</i></h1>
 <p id="guide">Ubah judul atau coba foto produk transparan. Foto diproses di perangkatmu. Ketuk kode warna untuk melihat detail.</p>
 <div class="bar">
@@ -39,29 +39,53 @@ img{display:none}.hasImg img{display:block;width:100%;height:230px;object-fit:co
 <button id="reset">Atur ulang</button>
 </div>
 <section id="gallery"></section>
-<footer><span>MY AFFILIATE SKILL &nbsp; / &nbsp; 2.0.0-rc.2</span><span>Kolom warna menunjukkan latar dan teks utama.</span></footer>
+<footer><span>MY AFFILIATE SKILL &nbsp; / &nbsp; 2.0.0-rc.3</span><span>Kolom warna menunjukkan latar dan teks utama.</span></footer>
 </main>
 <script type="application/json" id="colors">{
-  "oat-cherry":   {"name":"Oat & Cherry",   "bg":"#FFF1DA","ink":"#3D1927","muted":"#744650","accent":"#A32148","cta":"#96163B","onCta":"#FFF8EF"},
-  "sage-ink":     {"name":"Sage & Ink",     "bg":"#DAEFE4","ink":"#102F31","muted":"#385C53","accent":"#036455","cta":"#125446","onCta":"#F6FFF4"},
-  "lilac-berry":  {"name":"Lilac & Berry",  "bg":"#EDE7FF","ink":"#2C194C","muted":"#584777","accent":"#912858","cta":"#5F328B","onCta":"#FFFAFF"},
-  "ice-cobalt":   {"name":"Ice & Cobalt",   "bg":"#DBF1FF","ink":"#122849","muted":"#435677","accent":"#1349B0","cta":"#173E9C","onCta":"#FFFFFF"},
-  "peach-cocoa":  {"name":"Peach & Cocoa",  "bg":"#FFDFCB","ink":"#411F1A","muted":"#754133","accent":"#9B3420","cta":"#69271C","onCta":"#FFFAF0"},
-  "butter-teal":  {"name":"Butter & Teal",  "bg":"#FFF2AC","ink":"#103A39","muted":"#455849","accent":"#00605C","cta":"#00514F","onCta":"#FFF9CB"},
-  "plum-sorbet":  {"name":"Plum & Sorbet",  "bg":"#381831","ink":"#FFF2DF","muted":"#E7BBCF","accent":"#FFAC98","cta":"#FFB69E","onCta":"#3B1329"},
-  "night-lime":   {"name":"Night & Lime",   "bg":"#122537","ink":"#FCF7E8","muted":"#BCD3E3","accent":"#D4F795","cta":"#C5F477","onCta":"#122537"}
+  "oat-cherry": {"name":"Oat & Cherry","bg":"#FFF1DA","ink":"#3D1927","muted":"#744650","accent":"#A32148","cta":"#96163B","onCta":"#FFF8EF"},
+  "sage-ink": {"name":"Sage & Ink","bg":"#DAEFE4","ink":"#102F31","muted":"#385C53","accent":"#036455","cta":"#125446","onCta":"#F6FFF4"},
+  "lilac-berry": {"name":"Lilac & Berry","bg":"#EDE7FF","ink":"#2C194C","muted":"#584777","accent":"#912858","cta":"#5F328B","onCta":"#FFFAFF"},
+  "ice-cobalt": {"name":"Ice & Cobalt","bg":"#DBF1FF","ink":"#122849","muted":"#435677","accent":"#1349B0","cta":"#173E9C","onCta":"#FFFFFF"},
+  "peach-cocoa": {"name":"Peach & Cocoa","bg":"#FFDFCB","ink":"#411F1A","muted":"#754133","accent":"#9B3420","cta":"#69271C","onCta":"#FFFAF0"},
+  "butter-teal": {"name":"Butter & Teal","bg":"#FFF2AC","ink":"#103A39","muted":"#455849","accent":"#00605C","cta":"#00514F","onCta":"#FFF9CB"},
+  "plum-sorbet": {"name":"Plum & Sorbet","bg":"#381831","ink":"#FFF2DF","muted":"#E7BBCF","accent":"#FFAC98","cta":"#FFB69E","onCta":"#3B1329"},
+  "night-lime": {"name":"Night & Lime","bg":"#122537","ink":"#FCF7E8","muted":"#BCD3E3","accent":"#D4F795","cta":"#C5F477","onCta":"#122537"},
+  "dusty-rose": {"name":"Dusty Rose","bg":"#F6D9E3","ink":"#442338","muted":"#674652","accent":"#8E3D5C","cta":"#702644","onCta":"#FFFFFF"},
+  "urban-mist": {"name":"Urban Mist","bg":"#E6E9ED","ink":"#202A35","muted":"#4C5C6D","accent":"#465972","cta":"#30465E","onCta":"#FFFFFF"},
+  "aqua-turquoise": {"name":"Aqua Turquoise","bg":"#9ADCE0","ink":"#123B44","muted":"#245F66","accent":"#135F6F","cta":"#164D5B","onCta":"#FFFFFF"},
+  "denim-blue": {"name":"Denim Blue","bg":"#B5CDE5","ink":"#162F4B","muted":"#30465E","accent":"#28558B","cta":"#234975","onCta":"#FFFFFF"},
+  "pistachio": {"name":"Pistachio","bg":"#DEE8B0","ink":"#29381C","muted":"#47552B","accent":"#4B671E","cta":"#36551C","onCta":"#F8FFEC"}
 }
 </script>
 <script>
 const colors=JSON.parse(document.querySelector('#colors').textContent);
 const labels={bg:'Latar',ink:'Judul',muted:'Pendukung',accent:'Aksen',cta:'Tombol',onCta:'Teks tombol'};
-const hints=['Tas kulit gelap dan aksesori emas','Kulot cokelat dan busana bernuansa bumi','Kosmetik dan aksesori ungu tua','Denim dan perangkat elektronik','Sepatu gelap dan tas cokelat','Peralatan dapur dan perlengkapan rumah','Perhiasan dan busana krem','Produk putih dan aksesori perak'];
+// Ten approved preview choices, in the same order as the comparison photos.
+const previewOrder=['oat-cherry','ice-cobalt','sage-ink','lilac-berry','butter-teal','dusty-rose','urban-mist','aqua-turquoise','denim-blue','pistachio'];
+const orderedKeys=[...previewOrder,...Object.keys(colors).filter(key=>!previewOrder.includes(key))];
+const hints={
+ 'oat-cherry':'Oat Cream · Tas kulit gelap dan aksesori emas',
+ 'ice-cobalt':'Ice Blue · Denim, sandal cokelat, dan produk gelap',
+ 'sage-ink':'Sage Green · Kulot cokelat dan busana bernuansa bumi',
+ 'lilac-berry':'Lavender · Kosmetik dan aksesori ungu tua',
+ 'butter-teal':'Butter Yellow · Peralatan dapur dan perlengkapan rumah',
+ 'dusty-rose':'Dusty Rose · Aksesori atau produk gelap',
+ 'urban-mist':'Urban Mist · Sepatu gelap dan barang bernuansa netral',
+ 'aqua-turquoise':'Aqua Turquoise · Produk cokelat hangat dan gadget gelap',
+ 'denim-blue':'Denim Blue · Sandal, aksesori kulit dan produk gelap',
+ 'pistachio':'Pistachio · Produk gelap dan barang bernuansa natural',
+ 'peach-cocoa':'Palet awal · Sepatu gelap dan tas cokelat',
+ 'plum-sorbet':'Perhiasan dan busana krem',
+ 'night-lime':'Produk putih dan aksesori perak'
+};
+document.querySelector('#paletteCount').textContent=String(orderedKeys.length).padStart(2,'0');
 const photo=document.querySelector('#photo'),copy=document.querySelector('#copy');
-Object.entries(colors).forEach(([key,p],i)=>{
+orderedKeys.forEach((key,i)=>{
+ const p=colors[key];
  const card=document.createElement('article');
  Object.keys(labels).forEach(k=>card.style.setProperty('--'+k,p[k]));
- card.innerHTML='<div class="index">0'+(i+1)+' &nbsp; / &nbsp; '+key+'</div><div class="dots">'+['ink','muted','accent','cta'].map(k=>'<span style="background:'+p[k]+'"></span>').join('')+'</div>'+
- '<h2></h2><p>'+hints[i]+'</p><img alt="Foto produk pilihanmu">'+
+ card.innerHTML='<div class="index">'+String(i+1).padStart(2,'0')+' &nbsp; / &nbsp; '+key+'</div><div class="dots">'+['ink','muted','accent','cta'].map(k=>'<span style="background:'+p[k]+'"></span>').join('')+'</div>'+
+ '<h2></h2><p>'+hints[key]+'</p><img alt="Foto produk pilihanmu">'+
  '<span class="cta"><svg viewBox="0 0 20 20"><path d="M17 3L3 17M3 5v12h12" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Cek detail produk</span>'+
  '<details><summary>'+p.bg+' &nbsp; / &nbsp; '+p.ink+'</summary><div>'+Object.entries(labels).map(([k,v])=>'<span>'+v+' '+p[k]+'</span>').join('')+'</div><code>"palette":"'+key+'"</code></details>';
  const title=card.querySelector('h2');title.textContent=p.name;

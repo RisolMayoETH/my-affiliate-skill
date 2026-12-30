@@ -1,3 +1,19 @@
+# Verifikasi 2.0.0-rc.3
+
+Basis pembaruan rc.3: `e85f34de1649114b88891a0368bac8a0fafe1682`. Pengujian lokal di Linux dengan Node 24, Python, FFmpeg dan Remotion 4.0.551.
+
+| Pemeriksaan | Hasil |
+|---|---|
+| npm test | 23 tes Node, 4 tes Python dan kompilasi TypeScript lulus |
+| Palet | 13 palet lulus lima pemeriksaan rasio kontras; 10 pilihan preview memakai ID dan latar yang disetujui; mode auto serta legacy tetap bekerja |
+| Galeri | JSON galeri identik dengan konfigurasi; uji eksekusi skrip galeri memverifikasi 13 kartu dan urutan 01–10, diikuti tiga palet terdahulu |
+| Template Style 1 | Builder menghasilkan dua proyek fixture dengan offset 192 dan 0. Render tiga frame (pembuka, proof tambahan, CTA) pada skala 0,5. Perbandingan piksel membuktikan pergeseran 96px pada skala uji (192px pada Full HD), warna latar tetap, tanpa perubahan posisi relatif atau skala |
+| Layout lain | Template Style 2–6 dan preset media 7–10 tidak diubah |
+
+Uji frame memakai aset geometri sintetis dan audio diam, tidak merender video penuh. Perlu memeriksa overlay aplikasi Shopee/TikTok pada ponsel sebelum publikasi; lokasi CTA Style 1 yang diturunkan adalah preferensi desain, bukan batas aman platform yang terverifikasi. Pemeriksaan `quick_validate.py` bawaan Codex melaporkan field `compatibility` pada frontmatter yang sudah ada di rc.2; field tersebut dipertahankan agar perubahan ini tetap fokus.
+
+---
+
 # Verifikasi 2.0.0-rc.2
 
 Basis GitHub `42299fa1afbb9a5c9b30d32372836390039a1a45`. Pengujian dilakukan di Linux dengan Node 24, Python, FFmpeg, Remotion 4.0.551 dan Chromium headless.

@@ -1,6 +1,6 @@
 # 01 — Permanent Rules, 6-Style Roster, Anti-AI-Pill Taste, Safe Zones & Adaptive Palette
 
-> **2.0.0-rc.2** — For new briefs, follow references 15 and 16 in the skill. Use one complete video by default. The selected palette overrides legacy color examples, including CTA colors. Product color, key screen and swatches remain unchanged.
+> **2.0.0-rc.3** — For new briefs, follow references 15 and 16 in the skill. Use one complete video by default. The selected palette overrides legacy color examples, including CTA colors. Product color, key screen and swatches remain unchanged.
 
 > **v2 scope.** Studio photo instructions use green as the default. For green products substitute magenta #FF00FF throughout the prompt and processing steps. For conflicting colors use a reviewed matte. Presets 7–10 use independent media layouts. In A/B mode change only the declared variable.
 
@@ -32,7 +32,7 @@ Every agent using `my-affiliate-skill` MUST treat these rules as hard acceptance
 
 Shopee Video mobile feeds crop the outer left/right margins on narrow `20:9` screens and overlay heavy UI chrome (top header tabs, right-side like/comment/share buttons, bottom product anchor card, caption & username).
 
-Keep **100% of critical headlines, callouts, hero product focus, specs, and the CTA button** inside this exact box:
+Use this conservative reference box for critical headlines, callouts, hero product focus, specs and CTA in Styles 2–6 and for Style 1 when its offset is reset to zero:
 
 ```ts
 export const CANVAS_W = 1080;
@@ -44,11 +44,13 @@ export const SAFE_TOP = 218;        // Unified top safe boundary: y = 218..228px
 export const SAFE_BOTTOM = 1118;    // Bottom-most CTA bottom edge: y <= 1118px
 ```
 
-### Vertical Band Map (Inside Safe Zone)
+### Vertical Band Map (Unshifted Local Coordinates)
 - `y = 218..395`: Top Headlines, Editorial Callout Labels, Highlighter Marker Notes, Active Split Feature Strips, or Redacted `Rp ??.???` Header.
 - `y = 240..1120` (Visual Product Body centered around `y = 430..960`): Central Hero Product Stage directly on the **selected solid backdrop** (green-chroma-key transparent cutout PNG with preserved built-in shadow, wrapper sized generously at `width: 920..960`, `height: 920..940`, `top: 224..268` with `objectFit: "contain"`, **no template `drop-shadow`**, zero white glow circle, zero moving box; product +30% in Style 2–5, Style 1 original size).
 - `y = 996..1105`: **Scene 4 ONLY** — Closing CTA Button (`top: 996`, height `~90px` → ends cleanly around `y = 1086`, well above `1118`). Keep this band **100% empty** in Scenes 1–3!
-- `y = 1118..1920`: Intentionally clear of critical text/CTA so Shopee's bottom product anchor card, caption, and buttons never cover any text.
+- `y = 1118..1920`: Keep clear of critical content in the unshifted layout to reduce interference from mobile UI.
+
+**Style 1 exception — default lower layout:** `STYLE1_OFFSET_Y = 192` (10% of the 1920px canvas). Shift the complete visual stage together (headline, product, marquee, halo, optional second proof and CTA), without scaling the product or altering timing. The CTA local top 996 becomes y=1188. This extends beyond the conservative vertical safe zone above; it is a layout preference, not a verified platform-safe area. Check the actual Shopee/TikTok mobile preview. If UI obscures critical content, reduce the offset or set it to 0 in the copied Style 1 template before rendering. Styles 2–6 and media presets remain unchanged. Horizontal safety and clean-bottom rules still apply.
 
 ---
 

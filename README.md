@@ -1,4 +1,4 @@
-# my-affiliate-skill · 2.0.0-rc.2
+# my-affiliate-skill · 2.0.0-rc.3
 
 Skill untuk membuat satu video affiliate Shopee atau TikTok yang membantu pembeli mengambil keputusan. Fokus awalnya perempuan. Setiap video menyelesaikan satu pertanyaan. Tidak perlu membuat serial.
 
@@ -8,7 +8,7 @@ Skill untuk membuat satu video affiliate Shopee atau TikTok yang membantu pembel
 
 Buka [Palet-Affiliate.html](skills/my-affiliate-skill/Palet-Affiliate.html) setelah diekstrak. Ubah judul, coba foto produk transparan dan buka detail warna. Foto hanya diproses di perangkat. Gunakan nama palet pilihan pada brief, misalnya `"palette":"sage-ink"`. Mode auto memilih palet berdasarkan kategori dan warna produk. Palet lama tetap tersedia untuk proyek terdahulu.
 
-Untuk menggunakan skill, salin seluruh folder `skills/my-affiliate-skill` ke lokasi skill agenmu. Contoh tujuan adalah `.agents/skills/my-affiliate-skill`. Simpan salinan versi terdahulu. [Aturan proyek](rules/affiliate-video-preferences.md) bersifat opsional. Paket ini berbasis commit `42299fa1afbb9a5c9b30d32372836390039a1a45`.
+Untuk menggunakan skill, salin seluruh folder `skills/my-affiliate-skill` ke lokasi skill agenmu. Contoh tujuan adalah `.agents/skills/my-affiliate-skill`. Simpan salinan versi terdahulu. [Aturan proyek](rules/affiliate-video-preferences.md) bersifat opsional. Pembaruan ini meneruskan versi rc.2 dengan palet dan penempatan Style 1 yang baru.
 
 Contoh permintaan setelah pemasangan
 
@@ -20,7 +20,8 @@ Contoh permintaan setelah pemasangan
 - Bukti dipisahkan menurut sumber. Ilustrasi AI boleh untuk penataan gaya. Spesifikasi harus punya sumber penjual dan demonstrasi memerlukan rekaman asli.
 - Perencanaan mencakup perubahan informasi per adegan, identitas konten yang bisa dipakai ulang, serta ajakan yang sesuai tujuan.
 - Pemeriksaan baru mencatat keberatan pembeli dan membandingkan naskah yang disetujui dengan transkrip. Laporan evaluasi mengusulkan satu variabel untuk diperiksa.
-- Delapan pilihan latar, teks dan tombol berlaku untuk enam gaya studio dan empat preset media. Foto produk dan warna asli varian tetap utuh.
+- Tiga belas palet tersedia, termasuk 10 kombinasi preview terpilih (lima palet lama dan lima baru). Galeri menampilkan pilihan 01–10 terlebih dahulu. Foto produk dan warna asli varian tetap utuh.
+- Style 1: posisi keseluruhan teks, produk dan CTA turun 10% (192px) tanpa mengubah ukuran atau animasi. Cek overlay aplikasi; jika tertutup, perkecil offset atau set 0.
 
 ## Uji tanpa akun
 

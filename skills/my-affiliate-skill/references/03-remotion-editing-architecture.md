@@ -1,6 +1,6 @@
 # 03 — Remotion 6-Style Editing & Anti-AI-Pill Motion Architecture
 
-> **2.0.0-rc.2** — For new briefs, follow references 15 and 16 in the skill. Use one complete video by default. The selected palette overrides legacy color examples, including CTA colors. Product color, key screen and swatches remain unchanged.
+> **2.0.0-rc.3** — For new briefs, follow references 15 and 16 in the skill. Use one complete video by default. The selected palette overrides legacy color examples, including CTA colors. Product color, key screen and swatches remain unchanged.
 
 This manual documents the **6 Remotion studio styles (`Style 1..6`)** for producing high-converting, box-free, anti-AI-pill **9:16 vertical Shopee & TikTok Affiliate videos (`1080×1920 @ 30fps`)**.
 
@@ -16,9 +16,9 @@ This manual documents the **6 Remotion studio styles (`Style 1..6`)** for produc
    - Portrait `3:4` Muse HD PNGs (`~1080×1446`) carry clean 20% transparent margin around the product (never crop the preserved shadow off). Size the product wrapper generously (`width: 920..960`, `height: 920..940`, `top: 224..268`, `objectFit: "contain"`) so the real product looks bold and commanding on mobile screens, enlarged **+30% in Style 2–5** (Style 1 keeps its original size) without ever covering on-screen text; annotation labels go only in empty space, never over the product. Rely on the photorealistic contact shadow already inside the studio PNG (**NEVER** draw a disconnected fake gray oval/strip underneath, and never add a template `drop-shadow`!).
 4. **Strict Anti-AI-Pill Taste Rule:**
    - **FORBIDDEN:** Generic Tailwind/SaaS rounded white pill chips (`borderRadius: 999`, thin border, soft shadow, `✓` circle icons), fake top story progress bars, generic green benchmark/progress bars, red `✕` + diagonal slash overlays in Style 5, `"Stop scroll"` filler text, and wide stretched fonts like `Syne`.
-5. **Shopee `20:9` Safe Zone (`x = 135..915`, `y = 218..1118`) & Clean Bottom Stage:**
+5. **Shopee `20:9` Safe Zone (`x = 135..915`, unshifted `y = 218..1118`) & Clean Bottom Stage:**
    - **NEVER** put any bottom caption/HUD bar underneath the product during Scenes 1–3.
-   - Only Scene 4 displays the single-line palette-matched Click-Curiosity CTA at `top: 996` with an animated **bottom-left diagonal arrow (`↙`)** aimed straight at Shopee Video's real bottom-left orange basket (held **`~4.5–5.8s`**).
+   - Only the last scene displays the single-line palette-matched Click-Curiosity CTA at local `top: 996` with an animated **bottom-left diagonal arrow (`↙`)** aimed straight at Shopee Video's real bottom-left orange basket (held **`~4.5–5.8s`**).
 6. **Decoupled Cadence (Fast Product Cuts + Calm Readable Headlines):**
    - Switch product angles / camera moves every **`1.8–2.6 seconds`** using all 6–8 HD studio images (`detailZoom`, `panAcross`, `pullOut`, slides/swipes/whip-pans).
    - Hold top headlines calmly for **`3.5–5.0 seconds`** (max 1–2 headlines per scene, synced to full VO clauses).
@@ -33,6 +33,7 @@ This manual documents the **6 Remotion studio styles (`Style 1..6`)** for produc
 
 ### Style 1 — Bright Sky Studio (`Style1BrightBlueTemplate.tsx` / `AffiliateAdTemplate.tsx`)
 - **Backdrop:** Selected solid color, seamless in every scene (no gradient, no color cycling); no template `drop-shadow` — built-in image shadow only. Product at original size (no +30%).
+- **Vertical placement:** default `STYLE1_OFFSET_Y = 192` shifts the entire visual stage 10% down, including CTA and optional second proof, without resizing or retiming. Keep the background stationary. The CTA top becomes 1188; check actual mobile overlays and reduce the offset (0 restores the conservative zone) if needed. Other styles are unchanged.
 - **Typography:** `'Anton'` display headlines + `'Plus Jakarta Sans'` body.
 - **Signature Elements:** Dual opposing `KineticMarquee` (`146px`, low alpha `0.08`, curiosity-safe copy only — NEVER `"LANGSUNG CHECKOUT"`), rotating thin dual-ring `StudioHalo`, rapid 4-angle `0.0–0.8s` opening beat-flash, diagonal `SlashWipe` transitions, Curiosity Open-Loop OR Pain-Slash opener.
 - **Best For:** Hero launches, everyday gadgets, footwear, bags, broad Shopee audience.
@@ -107,6 +108,6 @@ The six studio templates use a shared transcript-driven timeline. Choose the pac
 - **4-Beat (Tier B, `19–26s`):** Use the standard `Scene1 → Scene2 → Scene3 → Scene4` flow.
 - **5-Beat (Tier C, `26–35s`):** Supply a concise third beat and `studio/proof-b.png` for the two proof/objection blocks (`Scene2A` = core feature proof, `Scene2B` = secondary proof or objection handling) before `Scene3` and `Scene4`.
 - **Platform CTA Adaptation:**
-  - **Shopee Video:** Keep the single-line palette-matched CTA at `top: 996` with the animated bottom-left diagonal arrow (`↙`) aimed at Shopee's bottom-left basket (`4.5–5.8s` hold).
+  - **Shopee Video:** Keep the single-line palette-matched CTA at local `top: 996` (Style 1 defaults to y=1188 after its offset; check actual app overlay) with the animated bottom-left diagonal arrow (`↙`) aimed at Shopee's bottom-left basket (`4.5–5.8s` hold).
   - **TikTok Shop:** Swap copy to `keranjang kuning` / `cek di keranjang`, soften pulsing animation if desired, and keep CTA concise (`<= 28–32 chars`, `4.0–5.2s` hold) so it never competes with TikTok's bottom caption overlay.
 

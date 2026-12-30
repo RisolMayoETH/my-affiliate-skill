@@ -1,6 +1,6 @@
 # 07 — Audience Intelligence, Natural Indonesian Storytelling & Adaptive Pacing Engine
 
-> **2.0.0-rc.2** — For new briefs, follow references 15 and 16 in the skill. Use one complete video by default. The selected palette overrides legacy color examples, including CTA colors. Product color, key screen and swatches remain unchanged.
+> **2.0.0-rc.3** — For new briefs, follow references 15 and 16 in the skill. Use one complete video by default. The selected palette overrides legacy color examples, including CTA colors. Product color, key screen and swatches remain unchanged.
 
 > Purpose: Ensure every affiliate script starts from **real buyer psychology**, explains the product like a helpful human (not a catalog), and adapts **duration and retention pacing** to the product's actual complexity — while remaining 100% truthful and evidence-gated.
 

@@ -14,7 +14,7 @@ import {StudioTimeline,useMotionFrame} from "./StudioTimeline";
  *  - Product photos generated on solid green chroma-key background; ONLY the green is keyed out via
  *    scripts/chroma-key-green-shadow.py so the product's own soft contact shadow is preserved as-is,
  *    then composited on the selected solid backdrop with NO template drop-shadow (shadow comes purely from the image)
- *  - Shopee Video 20:9 Safe Zone (x=135..915, y=228..1118) & ZERO mid-video bottom bars in Scenes 1-3
+ *  - Horizontal safe zone (x=135..915); Style 1 stage lowered 192px, verify app overlay & ZERO mid-video bottom bars in Scenes 1-3
  *  - 2 Dynamic Opening Hook Modes: "curiosity-open-loop" OR "pain-slash" (after 0.0-0.8s 4-angle flash)
  *  - Decoupled Cadence: fast product cuts (1.8-2.4s) under calm readable headlines (3.5-4.8s)
  *  - Trigger-Matched Scene 4 visuals (Rp ??.??? mystery tag, + WARNA LAIN Zeigarnik pill, spy/check headers)
@@ -117,10 +117,12 @@ const FONTS = {
   body: "'Plus Jakarta Sans', 'Segoe UI', sans-serif",
 };
 
-// Shopee Video 20:9 Safe Zone Lock (NEVER place critical UI outside x=135..915, y=228..1118)
+// Local layout coordinates. Style 1 stage applies STYLE1_OFFSET_Y after layout; check app overlays.
 const SAFE_L = 135;
 const SAFE_W = 780;
 const SAFE_CX = SAFE_L + SAFE_W / 2; // 525
+// Default approved Style 1 layout: 10% of 1920px. Set to 0 in a copied project if platform UI obscures the CTA.
+const STYLE1_OFFSET_Y = 192;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 const FontLoader: React.FC = () => (
@@ -617,9 +619,11 @@ const Scene4CuriosityCTA: React.FC = () => {
 };
 
 export const Style1BrightBlueTemplate: React.FC = () => (
-  <AbsoluteFill style={{ background: C.bg }}>
+  <AbsoluteFill style={{ background: C.bg, overflow: "hidden" }}>
     <FontLoader />
-    <StudioTimeline slug={SLUG} scenes={[Scene1Hook, Scene2Feature, Scene3MultiAngle, Scene4CuriosityCTA]}
+    {/* One offset for all scenes, including the optional fifth proof beat. */}
+    <AbsoluteFill style={{ transform: `translateY(${STYLE1_OFFSET_Y}px)` }}>
+      <StudioTimeline slug={SLUG} scenes={[Scene1Hook, Scene2Feature, Scene3MultiAngle, Scene4CuriosityCTA]}
       lengths={[174, 192, 144, 180]} bgm="bgm.mp3" level={0.16}
       effects={[
         [1, 0, 16, "sfx-beat-snap.mp3", 0.48],
@@ -632,5 +636,6 @@ export const Style1BrightBlueTemplate: React.FC = () => (
         [4, 0, 28, "sfx-whoosh-clean.mp3", 0.5],
         [4, 34, 24, "sfx-beat-snap.mp3", 0.55],
       ]}/>
+    </AbsoluteFill>
   </AbsoluteFill>
 );

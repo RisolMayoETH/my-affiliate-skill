@@ -18,5 +18,30 @@ Sumber warna ada di [palettes.json](../config/palettes.json). Buka [Palet-Affili
 | butter-teal | #FFF2AC | #103A39 | #455849 | #00605C | #00514F | #FFF9CB |
 | plum-sorbet | #381831 | #FFF2DF | #E7BBCF | #FFAC98 | #FFB69E | #3B1329 |
 | night-lime | #122537 | #FCF7E8 | #BCD3E3 | #D4F795 | #C5F477 | #122537 |
+| dusty-rose | #F6D9E3 | #442338 | #674652 | #8E3D5C | #702644 | #FFFFFF |
+| urban-mist | #E6E9ED | #202A35 | #4C5C6D | #465972 | #30465E | #FFFFFF |
+| aqua-turquoise | #9ADCE0 | #123B44 | #245F66 | #135F6F | #164D5B | #FFFFFF |
+| denim-blue | #B5CDE5 | #162F4B | #30465E | #28558B | #234975 | #FFFFFF |
+| pistachio | #DEE8B0 | #29381C | #47552B | #4B671E | #36551C | #F8FFEC |
 
 Coba Oat & Cherry untuk tas gelap, Sage & Ink untuk kulot cokelat, Lilac & Berry untuk kemasan ungu tua, dan Plum & Sorbet untuk produk krem. Night & Lime bisa memisahkan produk putih dari latar. Jangan memilih pastel semata-mata karena targetnya perempuan.
+
+
+## Sepuluh pilihan di foto perbandingan
+
+Galeri menampilkan pilihan ini sebagai 01–10, lalu tiga palet tambahan yang sudah ada sebelumnya. ID lama tidak diganti supaya brief terdahulu tetap bekerja.
+
+| No. | Nama preview | ID untuk brief |
+|---|---|---|
+| 01 | Oat Cream | `oat-cherry` |
+| 02 | Ice Blue | `ice-cobalt` |
+| 03 | Sage Green | `sage-ink` |
+| 04 | Lavender | `lilac-berry` |
+| 05 | Butter Yellow | `butter-teal` |
+| 06 | Dusty Rose | `dusty-rose` |
+| 07 | Urban Mist | `urban-mist` |
+| 08 | Aqua Turquoise | `aqua-turquoise` |
+| 09 | Denim Blue | `denim-blue` |
+| 10 | Pistachio | `pistachio` |
+
+Untuk produk berwarna cokelat, hitam, dan abu-abu, coba Ice Blue, Urban Mist, atau Denim Blue terlebih dahulu. Jika pengguna meminta pilihan warna saja, tampilkan perbandingan foto dengan produk, posisi dan ukuran yang sama tanpa render video. Jika belum ada pilihan, tetap gunakan mode auto.

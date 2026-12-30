@@ -1,6 +1,6 @@
 # 08 — Creative Variation Engine & Mandatory Script QA System (Gate 0)
 
-> **2.0.0-rc.2** — For new briefs, follow references 15 and 16 in the skill. Use one complete video by default. The selected palette overrides legacy color examples, including CTA colors. Product color, key screen and swatches remain unchanged.
+> **2.0.0-rc.3** — For new briefs, follow references 15 and 16 in the skill. Use one complete video by default. The selected palette overrides legacy color examples, including CTA colors. Product color, key screen and swatches remain unchanged.
 
 > Core Principle: **Visual uniqueness is NOT creative uniqueness.** Changing background color, font, transition, or opening photo alone still creates repetitive, fatiguing affiliate content.
 

@@ -1,6 +1,6 @@
 # 06 — Hook Intelligence System (15 Families), 10-Strategy CTA Engine & 6-Style Pairing Matrix
 
-> **2.0.0-rc.2** — For new briefs, follow references 15 and 16 in the skill. Use one complete video by default. The selected palette overrides legacy color examples, including CTA colors. Product color, key screen and swatches remain unchanged.
+> **2.0.0-rc.3** — For new briefs, follow references 15 and 16 in the skill. Use one complete video by default. The selected palette overrides legacy color examples, including CTA colors. Product color, key screen and swatches remain unchanged.
 
 > Goal: Select **hooks and CTAs intelligently based on real product traits, audience stage, narrative structure, and platform** — never by randomly picking from a static list or repeating cliché openers.
 
@@ -196,7 +196,7 @@
 | Dimension | Shopee Video | TikTok Shop |
 |---|---|---|
 | **Basket Term** | `keranjang bawah` / `keranjang oren` | `keranjang kuning` / `cek di keranjang` |
-| **On-Screen Visual Cue** | Single-line palette-matched button at `top: 996` with animated **`↙`** arrow aimed at Shopee's bottom-left basket (`x=135..915`, `y<=1118`). | Keep CTA wording native & subtle (avoid aggressive flashing arrows or clickbait price badges that feel spammy); respect bottom caption area carefully. |
+| **On-Screen Visual Cue** | Single-line palette-matched button at local `top: 996` with animated **`↙`** arrow aimed at Shopee's bottom-left basket (`x=135..915`, unshifted `y<=1118`). Style 1 adds 192px by default; verify app overlays and reduce offset if needed. | Keep CTA wording native & subtle (avoid aggressive flashing arrows or clickbait price badges that feel spammy); respect bottom caption area carefully. |
 | **Tone & Moderation Sensitivity** | Clear curiosity/detail/variant/price-check prompts perform smoothly; avoid hard-sell (`Beli sekarang`, `Checkout`). | Stricter against repetitive hard-sell directives and exaggerated clickbait claims (*"dijamin kaget"*, *"murah banget"*); favor **calm informational / practical-need / objection-removal / soft-save** wording. |
 | **Hold Duration** | Enter ~1.0–1.5s into Scene 4, hold **`4.5–5.8s`** cleanly. | Enter naturally as final VO line starts, hold **`4.0–5.2s`** without crowding the bottom UI. |
 | **On-Screen Length** | 1 crisp line (`<= 30–34 chars`), e.g., `↙ CEK DETAIL & UKURANNYA` or `↙ INTIP WARNA LAINNYA` | Short clean line (`<= 28–32 chars`), e.g., `CEK DETAIL DI KERANJANG KUNING` |
