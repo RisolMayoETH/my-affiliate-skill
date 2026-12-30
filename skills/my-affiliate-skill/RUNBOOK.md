@@ -58,10 +58,21 @@ membaca berkas terakhir. Jangan tambahkan penundaan VO lagi. Periksa durasi akhi
 14–35 detik, tiap beat minimal 30 frame dan bagian CTA minimal 90 frame dengan
 minimal 15 frame setelah ucapan terakhir. Jika gagal, revisi naskah atau tempo.
 
+### Undi tampilan
+
+Salin examples/studio.json menjadi job/brief.json (examples/footage.json bila memakai
+rekaman). Sesuaikan slug, platform, category dan productHex, lalu jalankan sekali:
+
+```sh
+node scripts/pick-look.mjs job/brief.json
+```
+
+Skrip mengisi style, palette dan studioSource. Tambahkan --footage bila ada rekaman
+asli. Hasil 1–6 memakai Pilihan A, 7–10 memakai Pilihan B. Lihat [panduan agent](PANDUAN-AGENT.md).
+
 ### Pilihan A · Studio 1–6
 
-Salin examples/studio.json menjadi job/brief.json dan salin template Style yang
-dipilih ke job. Sesuaikan studioSource, style, slug dan platform (shopee atau tiktok).
+Salin template yang tertulis di studioSource ke job. Periksa slug dan platform (shopee atau tiktok).
 Ubah seluruh judul dan klaim contoh dalam TSX. Periksa CTA, palet, urutan bukti,
 ukuran teks dan arah panah. Pertahankan nama ekspor dan penanda product_slug di
 template agar builder menggantinya. Tandai copyReviewed true setelah diperiksa.
@@ -84,7 +95,7 @@ studio dan audio. Tinjau semua rujukan kustom sebelum membuat ZIP.
 
 ### Pilihan B · Preset 7–10
 
-Salin examples/footage.json menjadi job/brief.json. Sesuaikan media di job/public,
+Lengkapi job/brief.json dengan voice, bgm dan shots seperti pada examples/footage.json. Sesuaikan media di job/public,
 slug dan voice. Isi satu shot untuk setiap beat. Judul maksimal 48 karakter, label
 26 karakter. start dalam frame 30 fps, bgm opsional. Gunakan MP4/WebM dan evidence
 untuk 7 atau 9. Untuk 8 atau 10 juga dapat memakai PNG, JPG, SVG atau WebP.

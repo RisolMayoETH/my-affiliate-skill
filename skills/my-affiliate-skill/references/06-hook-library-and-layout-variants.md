@@ -207,7 +207,7 @@
 
 > **Remember:** Visual styles are **only** the visual wrapper. True creative uniqueness requires rotating the **8 Creative Axes** in [08-creative-variation-and-script-qa.md](./08-creative-variation-and-script-qa.md).
 >
-> Choose one solid studio color per video from [16](16-palette-guide.md). Preserve the built-in shadow.
+> The style and color are drawn by `scripts/pick-look.mjs` (see [PANDUAN-AGENT](../PANDUAN-AGENT.md)). Use this table to match the hook, story and CTA to the drawn style, not to choose the style. Preserve the built-in shadow.
 
 | Style | Template | Visual Theme | Best-Paired Hook Families | Best-Paired Narrative Structures | Recommended CTA Strategies |
 |---|---|---|---|---|---|

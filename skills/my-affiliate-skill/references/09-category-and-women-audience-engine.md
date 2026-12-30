@@ -27,6 +27,8 @@ Generate this compact lock card immediately after inspecting the user's product 
 
 ## Part 2 — Adaptive 8-Category Intelligence Matrix
 
+> **Style names in this file are examples.** The actual style and palette come from `scripts/pick-look.mjs` (see [PANDUAN-AGENT](../PANDUAN-AGENT.md)).
+
 Select the category profile BEFORE choosing hooks, storytelling, visual angles, or CTAs. Never recycle a kitchen-tool pitch structure onto women's shoes or skincare:
 
 | # | Category | Core Buyer Psychology Drivers | Top Deal-Breaker Objections (Proof Angle) | Best Hook Families (`06`) | Best Structures (`07`) | Visual Demo Focus (Muse + Remotion) | Pacing Tier & Track | Best CTA Strategies (`06`) |
@@ -44,7 +46,7 @@ Select the category profile BEFORE choosing hooks, storytelling, visual angles, 
 
 ## Part 3 — Dedicated Women-Targeted System (`Women Mode`)
 
-Use the buyer situation to choose the tone and style. Style 6 suits a lookbook. Select another design when it makes the evidence clearer.
+Use the buyer situation to choose the tone. Women's products may use any drawn style, not only Style 6.
 
 ### 3.1 Visual Identity — `Style 6 — Femme Chic` (`Style6FemmeChicTemplate.tsx`)
 Uses the exact same **`python3 scripts/chroma-key-green-shadow.py` transparent PNGs** (only the solid green removed, product's own soft contact shadow preserved, **NO template CSS `drop-shadow`**, zero white circle, zero boxes), paired with the palette from the brief. The following four colors are available in legacy mode only (set `PALETTE_MODE`):

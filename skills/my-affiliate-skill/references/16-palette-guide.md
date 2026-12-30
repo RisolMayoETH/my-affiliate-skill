@@ -3,8 +3,8 @@
 Sumber warna ada di [palettes.json](../config/palettes.json). Buka [Palet-Affiliate.html](../Palet-Affiliate.html) untuk membandingkan latar, judul, teks pendukung, aksen dan tombol.
 
 1. Mulai dengan warna produk dari foto asli. Gunakan warna dominan di tepi produk jika ada beberapa warna. Jangan menebak kode presisi dari foto berfilter.
-2. Untuk brief baru gunakan `"palette":"auto"`, `"category":2` dan, bila diketahui, `"productHex":"#382F27"`. Angka kategori mengikuti referensi 09. Tanpa kode produk, pemilihan mengikuti kategori dan tetap perlu pemeriksaan tepi.
-3. Untuk pilihan manual ganti auto dengan satu ID di bawah. Gunakan satu palet sampai akhir. Jangan mengganti warna SKU, logo, foto, atau titik varian. Layar hijau atau magenta khusus untuk pemotongan gambar.
+2. Untuk brief baru isi `"category":2` dan, bila diketahui, `"productHex":"#382F27"`, lalu jalankan `node scripts/pick-look.mjs job/brief.json`. Skrip mengundi style dan palet, mengingat pilihan sebelumnya, dan menyisihkan latar yang terlalu mirip produk. Mode `auto` tetap didukung untuk brief lama, tetapi tidak acak.
+3. Bila pengguna menyebut warna, tambahkan `--palette` dengan satu ID di bawah. Gunakan satu palet sampai akhir. Jangan mengganti warna SKU, logo, foto, atau titik varian. Layar hijau atau magenta khusus untuk pemotongan gambar.
 4. Builder memeriksa rasio warna dasar minimal 4,5 banding 1 untuk judul, pendukung, aksen dan tombol. Mode otomatis mengutamakan palet kategori bila kontras produk dengan latar minimal 3 banding 1. Jika lebih rendah, sistem mencari pemisahan lebih kuat. Ini hanya perkiraan dari satu warna. Periksa setiap siluet, bayangan, tepi transparan, layar kecil, transisi dan frame setelah kompresi.
 5. Studio memakai warna latar solid. Preset media menerapkan warna pada bidang dan teks di atas media, tanpa mengubah piksel produk asli. Brief lama tanpa palette atau dengan legacy mempertahankan warna bawaan. Untuk memakai palet baru, salin ulang template studio versi ini dan pindahkan naskah khususnya.
 
@@ -24,7 +24,7 @@ Sumber warna ada di [palettes.json](../config/palettes.json). Buka [Palet-Affili
 | denim-blue | #B5CDE5 | #162F4B | #30465E | #28558B | #234975 | #FFFFFF |
 | pistachio | #DEE8B0 | #29381C | #47552B | #4B671E | #36551C | #F8FFEC |
 
-Coba Oat & Cherry untuk tas gelap, Sage & Ink untuk kulot cokelat, Lilac & Berry untuk kemasan ungu tua, dan Plum & Sorbet untuk produk krem. Night & Lime bisa memisahkan produk putih dari latar. Jangan memilih pastel semata-mata karena targetnya perempuan.
+Contoh pasangan bila pengguna meminta saran warna (bukan untuk menggantikan undian): Oat & Cherry untuk tas gelap, Sage & Ink untuk kulot cokelat, Lilac & Berry untuk kemasan ungu tua, dan Plum & Sorbet untuk produk krem. Night & Lime bisa memisahkan produk putih dari latar. Jangan memilih pastel semata-mata karena targetnya perempuan.
 
 
 ## Sepuluh pilihan di foto perbandingan
@@ -44,4 +44,4 @@ Galeri menampilkan pilihan ini sebagai 01–10, lalu tiga palet tambahan yang su
 | 09 | Denim Blue | `denim-blue` |
 | 10 | Pistachio | `pistachio` |
 
-Untuk produk berwarna cokelat, hitam, dan abu-abu, coba Ice Blue, Urban Mist, atau Denim Blue terlebih dahulu. Jika pengguna meminta pilihan warna saja, tampilkan perbandingan foto dengan produk, posisi dan ukuran yang sama tanpa render video. Jika belum ada pilihan, tetap gunakan mode auto.
+Jika pengguna meminta pilihan warna saja, tampilkan perbandingan foto dengan produk, posisi dan ukuran yang sama tanpa render video. Jika belum ada pilihan, undi dengan `pick-look.mjs`.

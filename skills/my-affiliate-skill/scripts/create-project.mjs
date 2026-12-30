@@ -17,6 +17,7 @@ const base = path.dirname(path.resolve(input)),
 const b = read(input),
   demo = flag === "--demo",
   { slug, style, platform } = b;
+check(b.palette, "Brief belum punya palet. Jalankan: node scripts/pick-look.mjs " + input);
 check(
   /^[a-zA-Z0-9_-]+$/.test(slug) && slug && slug !== "product_slug",
   "Use a real product slug",

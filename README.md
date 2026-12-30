@@ -2,17 +2,17 @@
 
 Skill untuk membuat satu video affiliate Shopee atau TikTok yang membantu pembeli mengambil keputusan. Fokus awalnya perempuan. Setiap video menyelesaikan satu pertanyaan. Tidak perlu membuat serial.
 
-[Instruksi agen](skills/my-affiliate-skill/SKILL.md) · [Panduan produksi](skills/my-affiliate-skill/RUNBOOK.md) · [Alur 10 modul](skills/my-affiliate-skill/references/15-buyer-workflow.md) · [Panduan warna](skills/my-affiliate-skill/references/16-palette-guide.md) · [Pengujian](TESTING.md)
+**[Panduan agent: mulai di sini](skills/my-affiliate-skill/PANDUAN-AGENT.md)** · [Instruksi agen](skills/my-affiliate-skill/SKILL.md) · [Panduan produksi](skills/my-affiliate-skill/RUNBOOK.md) · [Alur 10 modul](skills/my-affiliate-skill/references/15-buyer-workflow.md) · [Panduan warna](skills/my-affiliate-skill/references/16-palette-guide.md) · [Pengujian](TESTING.md)
 
 ## Coba langsung
 
-Buka [Palet-Affiliate.html](skills/my-affiliate-skill/Palet-Affiliate.html) setelah diekstrak. Ubah judul, coba foto produk transparan dan buka detail warna. Foto hanya diproses di perangkat. Gunakan nama palet pilihan pada brief, misalnya `"palette":"sage-ink"`. Mode auto memilih palet berdasarkan kategori dan warna produk. Palet lama tetap tersedia untuk proyek terdahulu.
+Buka [Palet-Affiliate.html](skills/my-affiliate-skill/Palet-Affiliate.html) setelah diekstrak. Ubah judul, coba foto produk transparan dan buka detail warna. Foto hanya diproses di perangkat. Gunakan nama palet pilihan pada brief, misalnya `"palette":"sage-ink"`. Untuk video baru, `scripts/pick-look.mjs` mengundi style dan palet supaya tampilan tidak selalu sama. Palet lama tetap tersedia untuk proyek terdahulu.
 
 Untuk menggunakan skill, salin seluruh folder `skills/my-affiliate-skill` ke lokasi skill agenmu. Contoh tujuan adalah `.agents/skills/my-affiliate-skill`. Simpan salinan versi terdahulu. [Aturan proyek](rules/affiliate-video-preferences.md) bersifat opsional. Pembaruan ini meneruskan rc.3: Style 1 tetap, lalu posisi, ukuran dan font Style 2–10 mengikuti preview yang telah disetujui.
 
 Contoh permintaan setelah pemasangan
 
-> Ini foto kulot dan tabel ukurannya. Buat satu konten Shopee untuk perempuan yang sering salah pilih panjang celana. Pilih palet otomatis. Tampilkan hook, urutan gambar, narasi dan alasan untuk klik. Kritik dari sudut pembeli sebelum memberi versi akhir.
+> Ini foto kulot dan tabel ukurannya. Buat satu konten Shopee untuk perempuan yang sering salah pilih panjang celana. Undi style dan warnanya. Tampilkan hook, urutan gambar, narasi dan alasan untuk klik. Kritik dari sudut pembeli sebelum memberi versi akhir.
 
 ## Yang berubah
 

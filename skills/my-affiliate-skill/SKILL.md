@@ -15,6 +15,10 @@ metadata:
 
 # My Affiliate Skill
 
+**Before any visual or video work, read [PANDUAN-AGENT.md](PANDUAN-AGENT.md) and follow its order.**
+It overrides every other file on choosing a style and palette: both are drawn by
+`node scripts/pick-look.mjs job/brief.json`, never picked by you, and never the legacy blue.
+
 Respond in the user's language. Produce Indonesian consumer copy by default.
 Start at the requested phase and stop at the requested deliverable. A script request
 does not require images or a render. Resolve paths from the skill directory.
@@ -36,9 +40,9 @@ Create a Product Identity Lock Card with visible facts, sources, unknowns, categ
 platform, objections, approved claims, and supporting shots. Never treat generated
 imagery as evidence of real performance. Ask only for missing inputs needed now.
 
-- Apply [16](references/16-palette-guide.md) to every new visual brief. Write
-  `palette: "auto"` with category 1–8 and productHex when known, or choose a named
-  palette. Preserve the actual product color. Legacy colors apply only to old briefs.
+- Apply [16](references/16-palette-guide.md) to every new visual brief. Run
+  `node scripts/pick-look.mjs job/brief.json` once per video. It writes a random style and
+  a named palette into the brief. Use a specific style or palette only if the user asks. Preserve the actual product color. Legacy colors apply only to old briefs.
   Use [03](references/03-remotion-editing-architecture.md) for the six visual designs.
   Use [17](references/17-approved-layouts.md) for the approved Style 1–10 typography, framing, sizes and vertical offsets. Verify actual mobile overlays and adapt offsets or framing if needed.
   The palette guide and local gallery map the ten preview choices to stable IDs.
@@ -93,7 +97,8 @@ the legacy blue-key script. Keep original footage intact for field presets.
 
 ## 4. Build the composition
 
-Use `node scripts/create-project.mjs brief.json out/project` and the runbook.
+Use `node scripts/create-project.mjs brief.json out/project` and the runbook. It rejects
+a brief without a palette. Never assemble a Remotion project by hand.
 For studio, adapt template wording, slug, images, platform CTA and factual labels
 before marking copy reviewed. Include `"qa":"qa.json"` in new production briefs.
 Copy the reviewed lines into qa.approvedText in beat order, without the synthetic flag. For presets use one documented shot per beat.

@@ -6,7 +6,8 @@ import { review } from "../scripts/check-script.mjs";
 import { analyze } from "../scripts/analyze-performance.mjs";
 import { plan, isProof } from "../scripts/plan-content.mjs";
 import { resolveScenes } from "../scripts/voice-settings.mjs";
-import { choose, palettes, validateColors } from "../scripts/palettes.mjs";
+import { choose, contrast, palettes, validateColors } from "../scripts/palettes.mjs";
+import { approved, draw, palettePool, stylePool } from "../scripts/pick-look.mjs";
 const input = () => read("examples/buyer.json");
 test("all thirteen themes pass primary, secondary, accent and CTA contrast", () => {
   assert.equal(Object.keys(palettes).length,13);
@@ -163,4 +164,31 @@ test("reject synthetic or stale QA, build presets 7–10 and keep review private
     assert.equal(m.palette.key,"oat-cherry");
     assert.ok(m.files.includes("src/theme.json") && !m.files.includes(brief.qa));
   }
+});
+
+test("looks are drawn from the full pool without repeats",()=>{
+  const used=[];
+  for(let i=0;i<10;i++)used.push(draw(approved,used));
+  assert.equal(new Set(used).size,10);
+  for(let i=0;i<200;i++){const x=draw(approved,used);assert.notEqual(x,used.at(-1));used.push(x);}
+  assert.ok(!stylePool(false).some(s=>s===7||s===9) && stylePool(true).length===10);
+  assert.ok(palettePool("#1a1a1a").every(id=>contrast("#1a1a1a",palettes[id].bg)>=3));
+  assert.ok(palettePool("#f5f5f5").length>=5);
+});
+test("pick-look locks one look per brief and the builder refuses a missing palette",t=>{
+  const base=fs.mkdtempSync(path.join(os.tmpdir(),"look "));
+  t.after(()=>fs.rmSync(base,{recursive:true,force:true}));
+  const run=(...a)=>spawnSync(process.execPath,a,{encoding:"utf8"});
+  const file=path.join(base,"job","brief.json");
+  fs.mkdirSync(path.dirname(file));
+  fs.writeFileSync(file,JSON.stringify({slug:"tas",platform:"shopee",category:4}));
+  assert.match(run("scripts/create-project.mjs",file,path.join(base,"out")).stderr,/belum punya palet/);
+  assert.equal(run("scripts/pick-look.mjs",file).status,0);
+  const b=read(file);
+  assert.ok(approved.includes(b.palette) && b.slug==="tas" && b.style!==7 && b.style!==9);
+  assert.equal(read(path.join(base,"job","theme.json")).bg,palettes[b.palette].bg);
+  assert.match(run("scripts/pick-look.mjs",file).stderr,/sudah diundi/);
+  assert.equal(run("scripts/pick-look.mjs",file,"--reroll","--style","3","--palette","sage-ink").status,0);
+  assert.equal(read(file).studioSource,"Style3PovOrganicStoryTemplate.tsx");
+  assert.equal(read(path.join(base,"riwayat-tampilan.json")).length,2);
 });
