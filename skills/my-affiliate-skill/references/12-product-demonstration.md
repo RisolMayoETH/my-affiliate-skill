@@ -14,7 +14,7 @@ Untuk 7 dan 9 tulis sumber di evidence per shot. Periksa izin penggunaan, produk
 varian, dan durasi. Kolom ini mencatat sumber yang sudah ditinjau manusia. Program
 tidak dapat membuktikan keaslian video. Audio klip dibisukan agar tidak bertabrakan
 dengan VO. Setiap shot memakai start dalam frame pada timeline 30 fps, biarkan nol
-untuk mulai dari awal. Pratinjau posisi subjek sebelum menetapkan teks.
+untuk mulai dari awal. Pratinjau posisi subjek sebelum menetapkan teks. Posisi dan skala terbaru di [referensi 17](17-approved-layouts.md); foto mockup Style 7/9 hanya untuk memeriksa layout, bukan pengganti rekaman asli.
 
 - Tas dan sepatu. Tunjukkan kompartemen atau pemakaian nyata. Jangan menyimpulkan
   kapasitas maupun kenyamanan dari ukuran foto.

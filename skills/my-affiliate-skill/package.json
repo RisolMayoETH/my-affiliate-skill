@@ -1,6 +1,6 @@
 {
   "name": "my-affiliate-skill",
-  "version": "2.0.0-rc.3",
+  "version": "2.0.0-rc.4",
   "private": true,
   "scripts": {
     "test": "node --test tests/core.test.mjs tests/creative.test.mjs && node tests/run-python.mjs && tsc --noEmit",

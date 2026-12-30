@@ -29,7 +29,7 @@ Coba Oat & Cherry untuk tas gelap, Sage & Ink untuk kulot cokelat, Lilac & Berry
 
 ## Sepuluh pilihan di foto perbandingan
 
-Galeri menampilkan pilihan ini sebagai 01–10, lalu tiga palet tambahan yang sudah ada sebelumnya. ID lama tidak diganti supaya brief terdahulu tetap bekerja.
+Galeri menampilkan pilihan ini sebagai 01–10, lalu tiga palet tambahan yang sudah ada sebelumnya. Seluruh pilihan telah dipratinjau untuk Style 2–10 dengan font dan tata letak masing-masing; lihat [layout final](17-approved-layouts.md). ID lama tidak diganti supaya brief terdahulu tetap bekerja.
 
 | No. | Nama preview | ID untuk brief |
 |---|---|---|

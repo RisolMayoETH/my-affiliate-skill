@@ -1,3 +1,4 @@
+import { STUDIO_STAGE_OFFSET_Y } from "./layout.mjs";
 import { onCta, overrides, theme } from "./theme";
 import "@fontsource/plus-jakarta-sans/latin-500.css";
 import "@fontsource/plus-jakarta-sans/latin-600.css";
@@ -14,13 +15,13 @@ import {StudioTimeline,useMotionFrame} from "./StudioTimeline";
  *  - Legacy light-blue background #92E0FD seamless (NO boxed frames, NO white spotlight circle)
  *  - Product photos generated on solid green chroma-key background; ONLY the green is keyed out via
  *    scripts/chroma-key-green-shadow.py so the product's own soft contact shadow is preserved as-is,
- *    then composited on the selected solid backdrop with NO template drop-shadow (shadow comes purely from the image) + Champagne Gold (#C6932A)
+ *    then composited on the selected solid backdrop with NO template drop-shadow (shadow comes purely from the image) + Champagne Gold (#B98922)
  *  - ZERO boxed frames, ZERO white spotlight circle, ZERO moving blue box
  *  - ZERO generic AI/SaaS rounded pills (uses Editorial Typography + Curved SVG Callouts + Jet-Black Ink Redacted Price)
  *  - Typography: Plus Jakarta Sans 700-900 + Instrument Serif Italic
  *  - Signature Transitions: Jet-Black + Metallic Gold EditorialShutter wipe
  *  - Scene 4: Editorial Redacted Ink Block (`Rp ??.???` + Gold hairline) + Clean tracked spec line + Early bottom-left CTA (`↙`)
- *  - 100% Shopee Video 20:9 Safe Zone (x=135..915, y=228..1118), ZERO mid-video bottom bars in Scenes 1-3
+ *  - Horizontal safe zone (x=135..915); stage lowered 192px by default, check app overlays, ZERO mid-video bottom bars in Scenes 1-3
  *
  * Customize: replace `SLUG`, image filenames, copy strings, callout coordinates, and scene frame numbers from `<slug>Transcript.ts`.
  */
@@ -49,11 +50,11 @@ const C = {
   white: "#FFFFFF",
   ink: "#111111",
   inkSoft: "#334155",
-  gold: "#C6932A",
   goldSoft: "rgba(198,147,42,0.20)",
   orange: "#EE4D2D",
   orangeBright: "#FF6633",
   ...overrides,
+  gold: "#B98922", // decorative metallic hairline; readable text uses the selected palette
 };
 
 const FONTS = {
@@ -91,7 +92,9 @@ const EditorialCanvas: React.FC<{ children: React.ReactNode }> = ({ children }) 
         pointerEvents: "none",
       }}
     />
-    {children}
+    <AbsoluteFill style={{ transform: `translateY(${STUDIO_STAGE_OFFSET_Y}px)` }}>
+      {children}
+    </AbsoluteFill>
   </AbsoluteFill>
 );
 
@@ -116,9 +119,9 @@ const EditorialProduct: React.FC<{
   origin?: string;
 }> = ({
   src,
-  top = 240,
-  width = 930,
-  height = 930,
+  top = 414,
+  width = 900,
+  height = 610,
   startFrame = 0,
   duration = 70,
   mode = "cinematicPull",
@@ -146,9 +149,9 @@ const EditorialProduct: React.FC<{
     scale = interpolate(lf, [0, duration], [0.94, 1.05], { ...clamp, easing: Easing.out(Easing.cubic) });
   } else if (mode === "detailZoom") {
     ty = interpolate(enter, [0, 1], [20, 0]);
-    scale = interpolate(lf, [0, duration], [1.03, 1.28], { ...clamp, easing: Easing.out(Easing.cubic) });
+    scale = interpolate(lf, [0, duration], [1.03, 1.15], { ...clamp, easing: Easing.out(Easing.cubic) });
   } else if (mode === "glideSlide") {
-    tx = interpolate(enter, [0, 1], [110, 0]);
+    tx = interpolate(enter, [0, 1], [38, 0]);
     rot = interpolate(enter, [0, 1], [3, 0]);
     scale = interpolate(lf, [0, duration], [0.98, 1.1], { ...clamp, easing: Easing.out(Easing.cubic) });
   } else if (mode === "gentleSpin") {
@@ -156,8 +159,8 @@ const EditorialProduct: React.FC<{
     rot = interpolate(lf, [0, duration], [-6, 5], { ...clamp, easing: Easing.inOut(Easing.sin) });
     scale = interpolate(lf, [0, duration], [0.95, 1.03], { ...clamp, easing: Easing.out(Easing.cubic) });
   } else if (mode === "panAcross") {
-    tx = interpolate(lf, [0, duration], [88, -88], { ...clamp, easing: Easing.inOut(Easing.sin) });
-    scale = interpolate(enter, [0, 1], [1.14, 1.2]);
+    tx = interpolate(lf, [0, duration], [35, -35], { ...clamp, easing: Easing.inOut(Easing.sin) });
+    scale = interpolate(enter, [0, 1], [1.04, 1.09]);
   } else if (mode === "pullOut") {
     ty = interpolate(enter, [0, 1], [24, 0]);
     scale = interpolate(lf, [0, duration], [1.13, 1.0], { ...clamp, easing: Easing.out(Easing.cubic) });
@@ -173,7 +176,7 @@ const EditorialProduct: React.FC<{
         height,
         transformOrigin: origin,
         transform: `translate3d(${tx}px, ${ty + floatY}px, 0) scale(${scale}) rotate(${rot}deg)`,
-        opacity: mode === "apertureFlash" ? 1 : interpolate(enter, [0, 0.22], [0, 1], clamp),
+        opacity: 1,
       }}
     >
       <Img
@@ -198,7 +201,7 @@ const EditorialShutter: React.FC<{ barColor?: string; edgeColor?: string }> = ({
   if (p >= 1) return null;
   const topY = interpolate(p, [0, 1], [0, -1960]);
   return (
-    <AbsoluteFill style={{ pointerEvents: "none", overflow: "hidden" }}>
+    <AbsoluteFill style={{ pointerEvents: "none", overflow: "hidden", transform: `translateY(-${STUDIO_STAGE_OFFSET_Y}px)` }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: topY, height: 1920, background: barColor }} />
       <div style={{ position: "absolute", left: 0, right: 0, top: topY + 1914, height: 8, background: edgeColor }} />
     </AbsoluteFill>
@@ -296,7 +299,7 @@ const Scene1Hook: React.FC = () => {
   const flashes = ["05-angle.png", "02-angle.png", "08-angle.png"];
   const isFlash = f < 24;
   const flashIdx = Math.min(2, Math.floor(f / 8));
-  const mid = Math.round(S1_DUR * 0.72);
+  const mid = Math.round(S1_DUR * 0.56);
   const underlineW = interpolate(f, [mid - 42, mid - 16], [0, 100], { ...clamp, easing: Easing.out(Easing.cubic) });
   const swapOut = interpolate(f, [mid - 6, mid + 5], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   const waitIn = spring({ frame: Math.max(0, f - mid), fps, config: { damping: 15, stiffness: 220 } });
@@ -325,12 +328,12 @@ const Scene1Hook: React.FC = () => {
             opacity: interpolate(swapOut, [0, 0.85], [1, 0], clamp),
           }}
         >
-          <EditorialLine delay={8}>
-            <div style={{ fontFamily: FONTS.display, fontWeight: 700, fontSize: 22, letterSpacing: "0.22em", color: C.gold }}>
+          <EditorialLine delay={0}>
+            <div style={{ fontFamily: FONTS.display, fontWeight: 700, fontSize: 22, letterSpacing: "0.22em", color: C.inkSoft }}>
               SEKILAS KELIHATAN
             </div>
           </EditorialLine>
-          <EditorialLine delay={26}>
+          <EditorialLine delay={4}>
             <div style={{ fontFamily: FONTS.display, fontWeight: 900, fontSize: 58, lineHeight: 1.04, letterSpacing: "-0.03em", color: C.ink, marginTop: 6, whiteSpace: "nowrap" }}>
               PRODUK{" "}
               <span style={{ fontFamily: FONTS.serif, fontStyle: "italic", fontWeight: 400, fontSize: 68 }}>
@@ -356,7 +359,7 @@ const Scene1Hook: React.FC = () => {
             opacity: interpolate(waitIn, [0, 0.3], [0, 1], clamp),
           }}
         >
-          <div style={{ fontFamily: FONTS.display, fontWeight: 900, fontSize: 64, lineHeight: 1.0, letterSpacing: "-0.03em", color: C.ink, whiteSpace: "nowrap" }}>
+          <div style={{ fontFamily: FONTS.display, fontWeight: 900, fontSize: 59, lineHeight: 1.0, letterSpacing: "-0.03em", color: C.ink, whiteSpace: "nowrap" }}>
             TAPI TUNGGU DULU...
           </div>
           <div
@@ -409,10 +412,10 @@ const Scene2Feature: React.FC = () => {
       <CurvedCallout label="TERBUKTI PRAKTIS" startFrame={c1 + 12} endFrame={c2 - 4} labelX={565} labelY={426} pathD="M 680 468 Q 640 595 550 755" dotX={550} dotY={755} />
       <div key={`s2-hdr-${hIdx}`} style={{ position: "absolute", left: SAFE_L, width: SAFE_W, top: 228, textAlign: "center" }}>
         <EditorialLine delay={h.from + 2}>
-          <div style={{ fontFamily: FONTS.display, fontWeight: 800, fontSize: 20, letterSpacing: "0.22em", color: C.gold }}>{h.eyebrow}</div>
+          <div style={{ fontFamily: FONTS.display, fontWeight: 800, fontSize: 20, letterSpacing: "0.22em", color: C.inkSoft }}>{h.eyebrow}</div>
         </EditorialLine>
         <EditorialLine delay={h.from + 7}>
-          <div style={{ fontFamily: FONTS.display, fontWeight: 900, fontSize: 56, lineHeight: 1.02, letterSpacing: "-0.03em", color: C.ink, marginTop: 4, whiteSpace: "nowrap" }}>{h.title}</div>
+          <div style={{ fontFamily: FONTS.display, fontWeight: 900, fontSize: 48, lineHeight: 1.02, letterSpacing: "-0.03em", color: C.ink, marginTop: 4, whiteSpace: "nowrap" }}>{h.title}</div>
         </EditorialLine>
         <EditorialLine delay={h.from + 12}>
           <div style={{ fontFamily: FONTS.serif, fontStyle: "italic", fontSize: 36, color: C.inkSoft, marginTop: 2 }}>{h.sub}</div>
@@ -442,14 +445,14 @@ const Scene3Craft: React.FC = () => {
       <EditorialProduct key={`s3-p-${pIdx}`} src={`${SLUG}/studio/${b.img}`} startFrame={b.from} duration={nextFrom - b.from} mode={b.mode} origin={b.origin} />
       <div style={{ position: "absolute", left: SAFE_L, width: SAFE_W, top: 228, textAlign: "center" }}>
         <EditorialLine delay={2}>
-          <div style={{ fontFamily: FONTS.display, fontWeight: 800, fontSize: 20, letterSpacing: "0.22em", color: C.gold }}>
+          <div style={{ fontFamily: FONTS.display, fontWeight: 800, fontSize: 20, letterSpacing: "0.22em", color: C.inkSoft }}>
             02 • KOKOH & SERBAGUNA
           </div>
         </EditorialLine>
         <EditorialLine delay={7}>
-          <div style={{ fontFamily: FONTS.display, fontWeight: 900, fontSize: 56, lineHeight: 1.02, letterSpacing: "-0.03em", color: C.ink, marginTop: 4, whiteSpace: "nowrap" }}>
+          <div style={{ fontFamily: FONTS.display, fontWeight: 900, fontSize: 48, lineHeight: 1.02, letterSpacing: "-0.03em", color: C.ink, marginTop: 4, whiteSpace: "nowrap" }}>
             TAMPILAN{" "}
-            <span style={{ fontFamily: FONTS.serif, fontStyle: "italic", fontWeight: 400, fontSize: 66 }}>
+            <span style={{ fontFamily: FONTS.serif, fontStyle: "italic", fontWeight: 400, fontSize: 66, marginLeft: 8 }}>
               Elegan
             </span>
           </div>
@@ -472,7 +475,7 @@ const Scene4PriceShockCTA: React.FC = () => {
   const { fps } = useVideoConfig();
   const b1 = Math.round(S4_DUR * 0.36);
   const idx = f < b1 ? 0 : 1;
-  const ctaDelay = 34;
+  const ctaDelay = 12;
   const ctaIn = spring({ frame: Math.max(0, f - ctaDelay), fps, config: { damping: 14, stiffness: 215 } });
   const ctaBeat = f > ctaDelay + 14 ? 1 + 0.028 * Math.sin((f - (ctaDelay + 14)) * 0.23) : 1;
   const shineX = interpolate(Math.max(0, f - ctaDelay) % 54, [0, 27], [-220, 820], clamp);
@@ -485,9 +488,9 @@ const Scene4PriceShockCTA: React.FC = () => {
       <EditorialProduct
         key={`s4-p-${idx}`}
         src={`${SLUG}/studio/04-angle.png`}
-        top={225}
-        width={960}
-        height={930}
+        top={402}
+        width={880}
+        height={555}
         startFrame={idx === 0 ? 0 : b1}
         duration={idx === 0 ? b1 : S4_DUR - b1}
         mode={idx === 0 ? "panAcross" : "pullOut"}
@@ -553,7 +556,7 @@ const Scene4PriceShockCTA: React.FC = () => {
           <svg width={34} height={34} viewBox="0 0 24 24" fill="none" style={{ transform: `translate3d(${-arrowNudge}px, ${arrowNudge}px, 0)`, flexShrink: 0 }}>
             <path d="M17 7L7 17M7 9v8h8" stroke={onCta} strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          <span style={{ fontFamily: FONTS.display, fontWeight: 900, fontSize: 31, color: onCta, lineHeight: 1.0, letterSpacing: "0.01em", whiteSpace: "nowrap" }}>
+          <span style={{ fontFamily: FONTS.display, fontWeight: 900, fontSize: 29, color: onCta, lineHeight: 1.0, letterSpacing: "0.01em", whiteSpace: "nowrap" }}>
             TEBAK HARGANYA? CEK DI BAWAH
           </span>
         </div>
@@ -567,14 +570,14 @@ const Scene4PriceShockCTA: React.FC = () => {
 export const Style2EditorialMinimalistTemplate: React.FC = () => (
   <AbsoluteFill style={{ background: C.bg }}>
     <FontLoader />
-    <StudioTimeline slug={SLUG} scenes={[Scene1Hook, Scene2Feature, Scene3Craft, Scene4PriceShockCTA]}
+    <StudioTimeline slug={SLUG} proofOffset={STUDIO_STAGE_OFFSET_Y} scenes={[Scene1Hook, Scene2Feature, Scene3Craft, Scene4PriceShockCTA]}
       lengths={[176, 236, 164, 192]} bgm="bgm.mp3" level={0.15}
       effects={[
         [1, 0, 16, "sfx-beat-snap.mp3", 0.44],
         [2, 0, 28, "sfx-whoosh-clean.mp3", 0.44],
         [3, 0, 28, "sfx-whoosh-clean.mp3", 0.44],
         [4, 0, 28, "sfx-whoosh-clean.mp3", 0.48],
-        [4, 34, 24, "sfx-pop-ui.mp3", 0.48],
+        [4, 12, 24, "sfx-pop-ui.mp3", 0.48],
       ]}/>
   </AbsoluteFill>
 );

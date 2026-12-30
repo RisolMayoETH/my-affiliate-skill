@@ -10,7 +10,7 @@ compatibility: >-
   Cutouts require Python 3.10+, NumPy, Pillow and SciPy. Online voice requires
   ElevenLabs credentials or an optional Edge TTS installation.
 metadata:
-  version: "2.0.0-rc.3"
+  version: "2.0.0-rc.4"
 ---
 
 # My Affiliate Skill
@@ -40,7 +40,7 @@ imagery as evidence of real performance. Ask only for missing inputs needed now.
   `palette: "auto"` with category 1–8 and productHex when known, or choose a named
   palette. Preserve the actual product color. Legacy colors apply only to old briefs.
   Use [03](references/03-remotion-editing-architecture.md) for the six visual designs.
-  Style 1 defaults to a 192px lower visual stage; verify mobile overlays and reduce the offset if needed.
+  Use [17](references/17-approved-layouts.md) for the approved Style 1–10 typography, framing, sizes and vertical offsets. Verify actual mobile overlays and adapt offsets or framing if needed.
   The palette guide and local gallery map the ten preview choices to stable IDs.
 - Optional presets 7–10 share FieldVideo.tsx. Use [12](references/12-product-demonstration.md)
   for real footage or a documented product demonstration. Studio cutout rules apply

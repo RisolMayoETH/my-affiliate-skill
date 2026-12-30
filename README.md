@@ -1,4 +1,4 @@
-# my-affiliate-skill · 2.0.0-rc.3
+# my-affiliate-skill · 2.0.0-rc.4
 
 Skill untuk membuat satu video affiliate Shopee atau TikTok yang membantu pembeli mengambil keputusan. Fokus awalnya perempuan. Setiap video menyelesaikan satu pertanyaan. Tidak perlu membuat serial.
 
@@ -8,7 +8,7 @@ Skill untuk membuat satu video affiliate Shopee atau TikTok yang membantu pembel
 
 Buka [Palet-Affiliate.html](skills/my-affiliate-skill/Palet-Affiliate.html) setelah diekstrak. Ubah judul, coba foto produk transparan dan buka detail warna. Foto hanya diproses di perangkat. Gunakan nama palet pilihan pada brief, misalnya `"palette":"sage-ink"`. Mode auto memilih palet berdasarkan kategori dan warna produk. Palet lama tetap tersedia untuk proyek terdahulu.
 
-Untuk menggunakan skill, salin seluruh folder `skills/my-affiliate-skill` ke lokasi skill agenmu. Contoh tujuan adalah `.agents/skills/my-affiliate-skill`. Simpan salinan versi terdahulu. [Aturan proyek](rules/affiliate-video-preferences.md) bersifat opsional. Pembaruan ini meneruskan versi rc.2 dengan palet dan penempatan Style 1 yang baru.
+Untuk menggunakan skill, salin seluruh folder `skills/my-affiliate-skill` ke lokasi skill agenmu. Contoh tujuan adalah `.agents/skills/my-affiliate-skill`. Simpan salinan versi terdahulu. [Aturan proyek](rules/affiliate-video-preferences.md) bersifat opsional. Pembaruan ini meneruskan rc.3: Style 1 tetap, lalu posisi, ukuran dan font Style 2–10 mengikuti preview yang telah disetujui.
 
 Contoh permintaan setelah pemasangan
 
@@ -21,7 +21,7 @@ Contoh permintaan setelah pemasangan
 - Perencanaan mencakup perubahan informasi per adegan, identitas konten yang bisa dipakai ulang, serta ajakan yang sesuai tujuan.
 - Pemeriksaan baru mencatat keberatan pembeli dan membandingkan naskah yang disetujui dengan transkrip. Laporan evaluasi mengusulkan satu variabel untuk diperiksa.
 - Tiga belas palet tersedia, termasuk 10 kombinasi preview terpilih (lima palet lama dan lima baru). Galeri menampilkan pilihan 01–10 terlebih dahulu. Foto produk dan warna asli varian tetap utuh.
-- Style 1: posisi keseluruhan teks, produk dan CTA turun 10% (192px) tanpa mengubah ukuran atau animasi. Cek overlay aplikasi; jika tertutup, perkecil offset atau set 0.
+- Style 1 tetap; Style 2–6 menurunkan stage visual 192px. Style 2 menggunakan framing editorial baru. Style 7–10 memiliki offset judul, produk dan skala masing-masing. Lihat [layout final dan font](skills/my-affiliate-skill/references/17-approved-layouts.md). Cek overlay aplikasi; jika tertutup, sesuaikan offset atau framing.
 
 ## Uji tanpa akun
 

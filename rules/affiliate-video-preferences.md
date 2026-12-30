@@ -1,6 +1,6 @@
 # Affiliate Video Production Preferences (Permanent Rules)
 
-> **2.0.0-rc.3** — For new briefs, follow references 15 and 16 in the skill. Use one complete video by default. The selected palette overrides legacy color examples, including CTA colors. Product color, key screen and swatches remain unchanged.
+> **2.0.0-rc.4** — For new briefs, follow references 15 and 16 in the skill. Use one complete video by default. The selected palette overrides legacy color examples, including CTA colors. Product color, key screen and swatches remain unchanged.
 
 > **v2 scope.** Studio photo instructions use green as the default. For green products substitute magenta #FF00FF throughout the prompt and processing steps. For conflicting colors use a reviewed matte. Presets 7–10 use independent media layouts. In A/B mode change only the declared variable.
 
@@ -22,9 +22,9 @@ Pick one of six studio designs on a **selected solid backdrop, seamless in every
 1. **Style 1 — Bright Sky Studio (`Style1BrightBlueTemplate.tsx` / `AffiliateAdTemplate.tsx`):** Selected solid color, `Anton + Plus Jakarta Sans`, opposing `KineticMarquee`, rotating `StudioHalo`, diagonal `SlashWipe`, 4-angle flash hook. Default stage lower 10% (192px) without resizing; verify platform UI before delivery.
 2. **Style 2 — Editorial Sky & Gold (`Style2EditorialMinimalistTemplate.tsx`):** Selected solid color, `Plus Jakarta Sans + Instrument Serif Italic`, Curved SVG Callout Pointers, Jet-Black + Gold `EditorialShutter`, Redacted Ink `Rp ??.???` + Gold Hairline.
 3. **Style 3 — POV Organik Breeze Sky (`Style3PovOrganicStoryTemplate.tsx`):** Selected solid color, Deep Teal + Warm Butter marker, **NO top progress bar**, truthful question sticker (NO fake follower comments!), Mobile Gallery Swipe, `Outfit + Caveat`, Brushed Highlighter Marker Tape + Hand-Drawn SVG Doodle Arrows/Squiggles.
-4. **Style 4 — Kinetic Pop Sky Waves (`Style4KineticPopTemplate.tsx`):** Selected solid color framed by decorative blue SVG waves (`#3EA3E8 / #5BB8F0` — **ZERO clashing mint or peach waves**), `Bricolage Grotesque 800`, **NO `"Stop scroll"` filler**, sharp tilted `01 / 02 / 03` `KineticTape`, Whip-Pan cuts, hopping variant underline.
+4. **Style 4 — Kinetic Pop Sky Waves (`Style4KineticPopTemplate.tsx`):** Selected solid color framed by decorative low-opacity SVG waves derived from the selected accent, `Bricolage Grotesque 800`, **NO `"Stop scroll"` filler**, sharp tilted `01 / 02 / 03` `KineticTape`, Whip-Pan cuts, hopping variant underline.
 5. **Style 5 — Upgrade Check Cobalt Sky (`Style5UpgradeCheckTemplate.tsx`):** Selected solid color, `Space Grotesk + Plus Jakarta Sans`, Silky Blur-Lift Before→After Reveal (**ZERO `✕` & ZERO red slash**), Active-Focus Cobalt `#1D4ED8` Split Feature Columns (**ZERO green progress bars**), 360° inspect.
-6. **Style 6 — Femme Chic / Boutique Lookbook (`Style6FemmeChicTemplate.tsx` — Dedicated Women Mode):** For **women-targeted products** (sepatu wanita, baju/blouse/dress/hijab, celana kulot/jeans/rok, tas wanita, beauty/skincare). Uses 4 solid boutique colors (`blush-rose #FADCE6`, `warm-cream #F5E9DC`, `lavender-mist #EAE2FB`, `sage-silk #E2F0E8`), `Instrument Serif + Plus Jakarta Sans`, hairline eyebrows, `SilkWipe`, diamond `OccasionStrip`, and minimal `SwatchDots` — **no template `drop-shadow`**, using the exact same `chroma-key-green-shadow.py` preserved-shadow PNGs (`references/09`).
+6. **Style 6 — Femme Chic / Boutique Lookbook (`Style6FemmeChicTemplate.tsx` — Dedicated Women Mode):** For **women-targeted products** (sepatu wanita, baju/blouse/dress/hijab, celana kulot/jeans/rok, tas wanita, beauty/skincare). Uses the selected palette, or 4 legacy solid boutique colors (`blush-rose #FADCE6`, `warm-cream #F5E9DC`, `lavender-mist #EAE2FB`, `sage-silk #E2F0E8`), `Instrument Serif + Plus Jakarta Sans`, hairline eyebrows, `SilkWipe`, diamond `OccasionStrip`, and minimal `SwatchDots` — **no template `drop-shadow`**, using the exact same `chroma-key-green-shadow.py` preserved-shadow PNGs (`references/09`).
 
 ## 3. Creative Intelligence, Storytelling & Gate 0 QA
 - **Routing.** Use references 09, 15 and 16 for product evidence, the buyer decision and color. Aim at women by default while respecting the brief. Deliver one complete video unless more are requested. Mannequins have no head or face.
@@ -36,7 +36,7 @@ Pick one of six studio designs on a **selected solid backdrop, seamless in every
 - **Mandatory Gate 0 Script QA (`references/08`):** Score every script across 10 categories (`/100`) BEFORE generating VO/TSX: **Total ≥ 80/100**, **Credibility ≥ 9/10** (hard gate), **every category ≥ 7/10**. Never predict numeric CTR%/CVR% without real performance data.
 
 ## 4. Visual Taste Rules — NO Boxes & NO AI-Template SaaS Pills
-- **NO Boxed Photo Frames, NO White Circle & NO Moving Box:** Use green-chroma-key transparent cutout PNGs (`scripts/chroma-key-green-shadow.py`, built-in shadow preserved) directly on the **selected solid backdrop** with **NO template `drop-shadow`** — the image's own shadow is the only shadow (**NO `AntiBleedShield` white circle, NO opaque moving rectangle, NO green fringe, NO `mixBlendMode: "multiply"`**), portrait `3:4` container `920–960 × 920–940`. Enlarge the product **+30% in Style 2–5** (Style 1 keeps its original size); the enlargement must never cover on-screen text, and annotation labels go only in empty space, never over the product.
+- **NO Boxed Photo Frames, NO White Circle & NO Moving Box:** Use green-chroma-key transparent cutout PNGs (`scripts/chroma-key-green-shadow.py`, built-in shadow preserved) directly on the **selected solid backdrop** with **NO template `drop-shadow`** — the image's own shadow is the only shadow (**NO `AntiBleedShield` white circle, NO opaque moving rectangle, NO green fringe, NO `mixBlendMode: "multiply"`**), approved per-style framing described in reference 17. The product must never cover on-screen text, and annotation labels go only in empty space, never over the product.
 - **Anti-AI-Pill Rule:** NEVER use generic white bordered Tailwind/SaaS rounded pills (`borderRadius: 999`, thin border, `✓` circle icon), top story progress bars (Style 3), green progress bars or `✕`/red slash (Style 5), `"Stop scroll"` (Style 4), or stretched fonts like `Syne`. *(Style 1's solid typographic highlight tag `PopPill` is permitted.)*
 - **No Clutter, Promo Spam, or Mid-Video Bottom Bars:** Zero SKU codes, zero fake promo/warranty/sold-count spam, zero hard-sell marquees (`LANGSUNG CHECKOUT`), and keep below the product **100% clean in Scenes 1–3**.
 
@@ -49,7 +49,7 @@ Pick one of six studio designs on a **selected solid backdrop, seamless in every
 
 ## 6. Technical & Delivery Standards
 - Format: **9:16 Native Vertical ONLY (`1080×1920`, `30 fps`)**.
-- **Safe Zone:** Keep critical content inside **`x = 135..915`** and the conservative unshifted **`y = 218..1118`**. Style 1 applies `STYLE1_OFFSET_Y = 192` by default, moving all content together; its CTA starts at y=1188. Check live mobile UI; reduce the offset or set it to zero if the CTA is obscured. Other styles retain their original layout.
+- **Safe Zone:** Keep critical content inside **`x = 135..915`** and the conservative unshifted **`y = 218..1118`**. Style 1 stays at +192px; Styles 2–6 foreground +192px; Styles 7–10 use the approved per-style offsets and sizes in reference 17. Studio CTA starts at y=1188, media CTA at y=1192. These are design defaults, not verified app safe zones. Check live mobile UI and adapt offsets or framing if obscured.
 - **Rendering.** Use the generated project commands in RUNBOOK.md and verify metadata, duration, audio and final frames.
 - Portable RenderKit ZIP (`scripts/package-renderkit.mjs`) & upload to Google Drive **`Affiliate Not Render`** when requested.
 
@@ -59,7 +59,7 @@ Pick one of six studio designs on a **selected solid backdrop, seamless in every
 
 ## 8. Mandatory Visual QC Before Delivery
 - **Zoom into the area under the product in every shot and every scene:** no black marks/patches or dark artifacts, soft natural built-in shadow (not excessive, product not floating), clean flawless edges, no green fringe.
-- Product **+30% in Style 2–5** (Style 1 original size) and never covering on-screen text; annotation labels only in empty space, never over the product; bottom area clean in Scenes 1–3; no photo boxes/frames and no AI-style pills/chips.
+- Approved product sizing in reference 17, never covering on-screen text; annotation labels only in empty space, never over the product; bottom area clean in Scenes 1–3; no photo boxes/frames and no AI-style pills/chips.
 - If a generated shot drifts from the real product or fails the under-product check, regenerate it — never force it into render.
 
 > **DEPRECATED — historical only, do NOT use for new production:** the old pipeline (Sky-Blue `#87CEEB` photo background, gradient video backdrop, template CSS `drop-shadow`, `scripts/prep-single-shots.mjs`) was replaced on 2026-12-22 by the green chroma-key + preserved-shadow pipeline described here.

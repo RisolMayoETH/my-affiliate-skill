@@ -1,3 +1,4 @@
+import { fieldLayout } from "./layout.mjs";
 import { theme } from "./theme";
 import React from "react";
 import {
@@ -64,8 +65,13 @@ function Panel({
 }) {
   const f = useCurrentFrame();
   const { style, platform } = brief;
+  const layout = fieldLayout(style);
   const base = art[style as keyof typeof art];
   const a = theme ? { ...base, background: theme.bg, ink: theme.ink, accent: theme.accent } : base;
+  // Closing frame reserves the free band, preventing the CTA from hiding the product.
+  const titleTop = 226 + layout.titleY;
+  const ctaTop = 1000 + layout.ctaY;
+  const ctaMediaTop = titleTop + 280;
   const film = style === 8,
     demo = style === 9,
     social = style === 10;
@@ -105,8 +111,10 @@ function Panel({
       <div
         style={{
           position: "absolute",
-          top: film ? 104 : 0,
-          height: film ? 1520 : 1920,
+          top: cta ? ctaMediaTop : (film ? 104 : 0) + layout.productY,
+          transform: `scale(${layout.productScale})`,
+          transformOrigin: "center center",
+          height: cta ? ctaTop - ctaMediaTop - 32 : film ? 1520 : 1920,
           width: 1080,
           overflow: "hidden",
         }}
@@ -135,7 +143,7 @@ function Panel({
         ref={copy}
         style={{
           position: "absolute",
-          top: 226,
+          top: titleTop,
           left: 145,
           width: 760,
           textAlign: a.left ? "left" : "center",
@@ -187,7 +195,7 @@ function Panel({
         <div
           style={{
             position: "absolute",
-            top: 1000,
+            top: ctaTop,
             left: 145,
             width: 760,
             lineHeight: "92px",

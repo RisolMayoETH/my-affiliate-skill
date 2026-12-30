@@ -101,6 +101,7 @@ try {
   };
   write("package.json", JSON.stringify(pkg, null, 2));
   copy("templates/timeline.mjs", "src/timeline.mjs");
+  copy("templates/layout.mjs", "src/layout.mjs");
   write(
     "src/Transcript.ts",
     "export const FPS=30, VO_DELAY=" +

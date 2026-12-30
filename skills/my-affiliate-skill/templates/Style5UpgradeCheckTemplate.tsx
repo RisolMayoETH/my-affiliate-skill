@@ -1,3 +1,4 @@
+import { STUDIO_STAGE_OFFSET_Y } from "./layout.mjs";
 import { onCta, overrides, theme } from "./theme";
 import "@fontsource/plus-jakarta-sans/latin-500.css";
 import "@fontsource/plus-jakarta-sans/latin-600.css";
@@ -23,7 +24,7 @@ import {StudioTimeline,useMotionFrame} from "./StudioTimeline";
  *      2. Active-Focus Architectural Split Feature Columns (4px Cobalt `#1D4ED8` accent strip spotlights Left then Right synced to VO!)
  *      3. 360°-Style Multi-Angle Inspection (`orbitTurn` -> `detailZoom` -> `crossSlide`)
  *      4. Early-entry Zero-Pressure CTA (`↙ NGGAK HARUS BELI, INTIP AJA`)
- *  - 100% Shopee Video 20:9 Safe Zone (x=135..915, y=228..1118), ZERO mid-video bottom bars in Scenes 1-3
+ *  - Horizontal safe zone (x=135..915); stage lowered 192px by default, check app overlays, ZERO mid-video bottom bars in Scenes 1-3
  */
 import React from "react";
 import {
@@ -103,7 +104,9 @@ const LabCanvas: React.FC<{ children: React.ReactNode }> = ({ children }) => (
         +
       </div>
     ))}
-    {children}
+    <AbsoluteFill style={{ transform: `translateY(${STUDIO_STAGE_OFFSET_Y}px)` }}>
+      {children}
+    </AbsoluteFill>
   </AbsoluteFill>
 );
 
@@ -193,7 +196,7 @@ const LabWipe: React.FC<{ color?: string }> = ({ color = C.cobalt }) => {
   const p = interpolate(f, [0, 11], [0, 1], { ...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1) });
   if (p >= 1) return null;
   return (
-    <AbsoluteFill style={{ pointerEvents: "none", overflow: "hidden" }}>
+    <AbsoluteFill style={{ pointerEvents: "none", overflow: "hidden", transform: `translateY(-${STUDIO_STAGE_OFFSET_Y}px)` }}>
       <div style={{ position: "absolute", top: 0, bottom: 0, left: interpolate(p, [0, 1], [0, 1120]), width: 1080, background: C.ink }} />
       <div style={{ position: "absolute", top: 0, bottom: 0, left: interpolate(p, [0, 1], [-8, 1112]), width: 10, background: color }} />
     </AbsoluteFill>
@@ -396,9 +399,9 @@ const Scene4ZeroPressureCTA: React.FC = () => {
       <LabProduct
         key={`s4-p-${idx}`}
         src={`${SLUG}/studio/04-angle.png`}
-        top={224}
-        width={960}
-        height={920}
+        top={420}
+        width={850}
+        height={510}
         startFrame={idx === 0 ? 0 : b1}
         duration={idx === 0 ? b1 : S4_DUR - b1}
         mode={idx === 0 ? "panAcross" : "pullOut"}
@@ -451,7 +454,7 @@ const Scene4ZeroPressureCTA: React.FC = () => {
 export const Style5UpgradeCheckTemplate: React.FC = () => (
   <AbsoluteFill style={{ background: C.bg }}>
     <FontLoader />
-    <StudioTimeline slug={SLUG} scenes={[Scene1UpgradeFlip, Scene2LabProof, Scene3LabInspect, Scene4ZeroPressureCTA]}
+    <StudioTimeline slug={SLUG} proofOffset={STUDIO_STAGE_OFFSET_Y} scenes={[Scene1UpgradeFlip, Scene2LabProof, Scene3LabInspect, Scene4ZeroPressureCTA]}
       lengths={[200, 224, 206, 210]} bgm="bgm.mp3" level={0.15}
       effects={[
         [2, 0, 26, "sfx-whoosh-clean.mp3", 0.44],

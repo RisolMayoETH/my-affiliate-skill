@@ -1,4 +1,4 @@
-# Panduan produksi 2.0.0-rc.3
+# Panduan produksi 2.0.0-rc.4
 
 Jalankan perintah awal dari folder yang berisi SKILL.md. Gunakan Node.js 20 atau
 lebih baru, npm, Python 3.10+, FFmpeg, FFprobe dan Chrome. Di Linux/macOS sediakan
@@ -128,5 +128,7 @@ node scripts/analyze-performance.mjs examples/performance.json
 ```
 
 Untuk produksi, salin buyer.json dan qa-buyer.json ke job sebagai buyer.json dan qa.json. Ganti seluruh data simulasi serta hapus synthetic. Isi decision agar sama persis dengan focus ide utama. Sediakan setidaknya satu sumber dengan ID yang dirujuk oleh evidence pada ide. Rencana memilih ide pertama yang cocok dan didukung. Jika status revise, perbaiki sumber dahulu. Jika draft, pilih dan sunting hook terbaik. Simpan keluaran --scenes sebagai job/scenes.json dalam UTF-8 dan sesuaikan naskah sebelum mengisi QA. Salin teks final tiap beat ke approvedText dalam urutan VO. Jalankan pemeriksaan pada job/qa.json dan baca bukti asli sebelum VO. Brief studio dan media baru menyertakan "qa":"qa.json". Builder menolak data simulasi, QA gagal, atau transkrip yang berbeda dari approvedText. Bila naskah berubah, ulangi penilaian sebelum membangun proyek. Laporan QA tetap lokal dan tidak masuk RenderKit. Pemeriksa lama masih menerima format lama untuk kompatibilitas.
+
+Gunakan posisi dan font di [referensi 17](references/17-approved-layouts.md). Layout 7–10 berasal dari koordinat asli, bukan penambahan pada proyek yang sudah direvisi. Builder menyertakan src/layout.mjs di RenderKit; ubah salinan itu jika perbandingan dengan overlay ponsel menunjukkan benturan. Style 1 tetap memiliki STYLE1_OFFSET_Y di template.
 
 Isi palette, category dan productHex yang sama pada job/brief.json sebagaimana di job/buyer.json. Gunakan [panduan warna](references/16-palette-guide.md) dan periksa nama palet akhir di production.json. Template lama perlu diperbarui agar bisa memilih palet baru. Berkas tema sudah disertakan builder ke RenderKit.

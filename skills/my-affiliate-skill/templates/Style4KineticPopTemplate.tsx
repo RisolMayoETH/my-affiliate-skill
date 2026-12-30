@@ -1,3 +1,4 @@
+import { STUDIO_STAGE_OFFSET_Y } from "./layout.mjs";
 import { onCta, overrides, theme, inverse } from "./theme";
 import "@fontsource/plus-jakarta-sans/latin-500.css";
 import "@fontsource/plus-jakarta-sans/latin-600.css";
@@ -20,7 +21,7 @@ import {StudioTimeline,useMotionFrame} from "./StudioTimeline";
  *  - ZERO boxed frames, ZERO white spotlight circle, ZERO moving blue box
  *  - ZERO AI-template SaaS pills (sharp tilted KineticTape blocks + animated hopping variant underline)
  *  - Whip-Pan high-energy cuts synced to VO
- *  - 100% Shopee Video 20:9 Safe Zone (x=135..915, y=228..1118), ZERO mid-video bottom bars in Scenes 1-3
+ *  - Horizontal safe zone (x=135..915); stage lowered 192px by default, check app overlays, ZERO mid-video bottom bars in Scenes 1-3
  */
 import React from "react";
 import {
@@ -97,7 +98,9 @@ const PopWaveCanvas: React.FC<{ topColor?: string; bottomColor?: string; childre
         <path d={`M 0 460 L 1080 460 L 1080 ${170 - w1} Q 740 ${90 + w2} 480 ${175 - w1} T 0 ${140 + w2} Z`} fill={bottomColor} opacity={0.30} />
         <path d={`M 0 460 L 1080 460 L 1080 ${250 + w2} Q 640 ${185 - w1} 320 ${245 + w2} T 0 ${225 - w1} Z`} fill={C.waveLight} opacity={0.35} />
       </svg>
+      <AbsoluteFill style={{ transform: `translateY(${STUDIO_STAGE_OFFSET_Y}px)` }}>
       {children}
+    </AbsoluteFill>
     </AbsoluteFill>
   );
 };
@@ -336,9 +339,9 @@ const Scene4SizePopCTA: React.FC = () => {
       <PopProduct
         key={`s4-p-${idx}`}
         src={`${SLUG}/studio/04-angle.png`}
-        top={224}
-        width={960}
-        height={920}
+        top={420}
+        width={850}
+        height={510}
         startFrame={idx === 0 ? 0 : b1}
         duration={idx === 0 ? b1 : S4_DUR - b1}
         mode={idx === 0 ? "panAcross" : "pullOut"}
@@ -395,7 +398,7 @@ const Scene4SizePopCTA: React.FC = () => {
 export const Style4KineticPopTemplate: React.FC = () => (
   <AbsoluteFill style={{ background: C.bg }}>
     <FontLoader />
-    <StudioTimeline slug={SLUG} scenes={[Scene1PopHook, Scene2FactsOneTwo, Scene3FactThree, Scene4SizePopCTA]}
+    <StudioTimeline slug={SLUG} proofOffset={STUDIO_STAGE_OFFSET_Y} scenes={[Scene1PopHook, Scene2FactsOneTwo, Scene3FactThree, Scene4SizePopCTA]}
       lengths={[120, 262, 172, 245]} bgm="bgm.mp3" level={0.16}
       effects={[
         [1, 0, 14, "sfx-beat-snap.mp3", 0.48],

@@ -1,3 +1,4 @@
+import { STUDIO_STAGE_OFFSET_Y } from "./layout.mjs";
 import { onCta, overrides, theme } from "./theme";
 import "@fontsource/plus-jakarta-sans/latin-500.css";
 import "@fontsource/plus-jakarta-sans/latin-600.css";
@@ -115,7 +116,7 @@ const FONTS = {
   sans: "'Plus Jakarta Sans', 'Segoe UI', sans-serif",
 };
 
-// Shopee Video 20:9 Safe Zone Lock (x=135..915, y=218..1118)
+// Horizontal safe zone; vertical stage offset is applied by BoutiqueCanvas.
 const SAFE_L = 135;
 const SAFE_W = 780;
 const SAFE_CX = SAFE_L + SAFE_W / 2; // 525
@@ -172,7 +173,9 @@ const BoutiqueCanvas: React.FC<{ children: React.ReactNode }> = ({ children }) =
         pointerEvents: "none",
       }}
     />
-    {children}
+    <AbsoluteFill style={{ transform: `translateY(${STUDIO_STAGE_OFFSET_Y}px)` }}>
+      {children}
+    </AbsoluteFill>
   </AbsoluteFill>
 );
 
@@ -258,7 +261,7 @@ const SilkWipe: React.FC = () => {
   const p = interpolate(f, [0, 13], [0, 1], { ...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1) });
   if (p >= 1) return null;
   return (
-    <AbsoluteFill style={{ pointerEvents: "none", overflow: "hidden" }}>
+    <AbsoluteFill style={{ pointerEvents: "none", overflow: "hidden", transform: `translateY(-${STUDIO_STAGE_OFFSET_Y}px)` }}>
       <div
         style={{
           position: "absolute",
@@ -489,9 +492,9 @@ const Scene4LookbookCTA: React.FC = () => {
       <LookbookProduct
         key={`s4-${idx}`}
         src={`${SLUG}/studio/04-angle.png`}
-        top={236}
-        width={940}
-        height={900}
+        top={420}
+        width={850}
+        height={510}
         startFrame={idx === 0 ? 0 : b1}
         duration={idx === 0 ? b1 : S4_DUR - b1}
         mode={idx === 0 ? "runwayPan" : "softPullOut"}
@@ -573,7 +576,7 @@ const Scene4LookbookCTA: React.FC = () => {
 export const Style6FemmeChicTemplate: React.FC = () => (
   <AbsoluteFill style={{ background: P.bg }}>
     <FontLoader />
-    <StudioTimeline slug={SLUG} scenes={[Scene1LookbookHook, Scene2SilhouetteProof, Scene3MixAndMatch, Scene4LookbookCTA]}
+    <StudioTimeline slug={SLUG} proofOffset={STUDIO_STAGE_OFFSET_Y} scenes={[Scene1LookbookHook, Scene2SilhouetteProof, Scene3MixAndMatch, Scene4LookbookCTA]}
       lengths={[165, 195, 150, 180]} bgm="bgm-femme.mp3" level={0.14}
       effects={[
         [2, 0, 26, "sfx-whoosh-clean.mp3", 0.34],

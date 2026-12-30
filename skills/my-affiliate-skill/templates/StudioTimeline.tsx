@@ -25,6 +25,7 @@ type Props = {
   bgm: string;
   level: number;
   effects: [number, number, number, string, number][];
+  proofOffset?: number;
 };
 export function StudioTimeline({
   slug,
@@ -33,6 +34,7 @@ export function StudioTimeline({
   bgm,
   level,
   effects,
+  proofOffset = 0,
 }: Props) {
   const config = useVideoConfig();
   if (config.durationInFrames !== TOTAL_FRAMES || config.fps !== FPS)
@@ -52,7 +54,7 @@ export function StudioTimeline({
           <Sequence key={id} from={from} durationInFrames={duration}>
             <MotionScale.Provider value={(native - 1) / (duration - 1)}>
               {slot === 5 ? (
-                <AbsoluteFill style={{ alignItems: "center" }}>
+                <AbsoluteFill style={{ alignItems: "center", transform: proofOffset ? `translateY(${proofOffset}px)` : undefined }}>
                   <Img
                     src={staticFile(slug + "/studio/proof-b.png")}
                     style={{

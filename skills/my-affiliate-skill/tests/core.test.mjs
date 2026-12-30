@@ -94,6 +94,7 @@ test("standalone project, spaces, manifest and scoped ZIP cleanup", (t) => {
     { cwd, encoding: "utf8" },
   );
   assert.match(list, /01.svg/);
+  assert.match(list, /src\/layout\.mjs/);
   assert.doesNotMatch(list, /Other.ts|extra.png|\.env|\.tmp/);
   fs.unlinkSync(path.join(cwd, "public", m.assets[0]));
   assert.throws(() => audit(cwd));
@@ -133,4 +134,30 @@ test("offline VO through FFmpeg, timing and the JSON sidecar", (t) => {
   assert.equal(buildTimeline(tr).at(-1).slot,4);
   assert.ok(tr.scenes[1].startFrame>tr.scenes[0].endFrame);
   assert.ok(tr.scenes.every(s=>s.words.length>0));
+});
+
+test("approved layout offsets and scales are relative to original canvas", async () => {
+  const { STUDIO_STAGE_OFFSET_Y, fieldLayout } = await import("../templates/layout.mjs");
+  assert.equal(STUDIO_STAGE_OFFSET_Y, 192);
+  assert.deepEqual([7,8,9,10].map(s => fieldLayout(s)), [
+    { titleY:192, productY:0, productScale:1, ctaY:192 },
+    { titleY:192, productY:96, productScale:1, ctaY:192 },
+    { titleY:96, productY:96, productScale:0.9, ctaY:192 },
+    { titleY:192, productY:0, productScale:0.9, ctaY:192 },
+  ]);
+  assert.throws(() => fieldLayout(6));
+});
+test("studio foreground offset applies once and optional proof uses same shift", () => {
+  for (let style=2; style<=6; style++) {
+    const file = fs.readdirSync("templates").find(f => f.startsWith("Style"+style) && f.endsWith(".tsx"));
+    const code = fs.readFileSync("templates/"+file,"utf8");
+    assert.match(code, /translateY\(\$\{STUDIO_STAGE_OFFSET_Y\}px\)/);
+    assert.match(code, /proofOffset=\{STUDIO_STAGE_OFFSET_Y\}/);
+  }
+  assert.match(fs.readFileSync("templates/Style1BrightBlueTemplate.tsx","utf8"), /const STYLE1_OFFSET_Y = 192/);
+  assert.doesNotMatch(fs.readFileSync("templates/Style1BrightBlueTemplate.tsx","utf8"), /proofOffset=/);
+  assert.match(fs.readFileSync("templates/StudioTimeline.tsx","utf8"), /proofOffset = 0/);
+  const field = fs.readFileSync("templates/FieldVideo.tsx","utf8");
+  for (const k of ["productY", "productScale", "titleY", "ctaY"])
+    assert.ok(field.includes("layout."+k));
 });

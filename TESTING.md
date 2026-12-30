@@ -1,3 +1,19 @@
+# Verifikasi 2.0.0-rc.4
+
+Basis GitHub: `adcefb60e24ff570b1287ff48fc5586f02dcf0c1`. Pengujian lokal dengan Node, Python, FFmpeg dan Remotion 4.0.551.
+
+| Pemeriksaan | Hasil |
+|---|---|
+| npm test | 25 tes Node, 4 tes Python, kompilasi TypeScript berhasil |
+| Builder | 9 proyek fixture Style 2–10 dan tambahan proof lima beat Style 2 berhasil dibuat, diperiksa manifest/transkrip dan dikompilasi; layout.mjs tercantum dalam paket |
+| Framing dan warna | Sembilan frame pembuka dari template hasil builder pada Ice Blue cocok piksel demi piksel dengan masing-masing preview akhir yang disetujui (MAE = 0 pada skala 0,5); 13 ID palet tetap dan lima pasangan kontras tiap palet diuji |
+| Closing dan proof | Sembilan frame CTA, tambahan proof, serta delapan frame CTA yang dibatasi ulang agar tidak menutupi produk diperiksa secara visual; 7/9 juga menjalankan frame dari klip uji sintetis, bukan rekaman asli atau bukti demo |
+| Regresi | Style 1 dan config/palettes.json tidak berubah; proof tambahan hanya digeser sekali; tiga preset lama dan 10 palet pilihan tetap kompatibel |
+
+Pengujian still menggunakan aset foto yang ada pada ruang kerja privat serta klip geometris sintetis untuk jalur media; aset, hasil render, dan data produk tidak ikut diterbitkan. Foto Style 7/9 hanya untuk pencocokan layout; produksi tetap memerlukan rekaman asli. Tidak ada render video penuh baru. Benturan UI Shopee/TikTok pada perangkat nyata belum terverifikasi; lakukan pemeriksaan visual setiap produksi, termasuk ukuran foto dan hasil animasi.
+
+---
+
 # Verifikasi 2.0.0-rc.3
 
 Basis pembaruan rc.3: `e85f34de1649114b88891a0368bac8a0fafe1682`. Pengujian lokal di Linux dengan Node 24, Python, FFmpeg dan Remotion 4.0.551.

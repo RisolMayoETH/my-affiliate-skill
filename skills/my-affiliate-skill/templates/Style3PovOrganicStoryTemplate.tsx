@@ -1,3 +1,4 @@
+import { STUDIO_STAGE_OFFSET_Y } from "./layout.mjs";
 import { onCta, overrides, theme } from "./theme";
 import "@fontsource/caveat/latin-700.css";
 import "@fontsource/outfit/latin-500.css";
@@ -23,7 +24,7 @@ import {StudioTimeline,useMotionFrame} from "./StudioTimeline";
  *      2. Smooth Mobile Gallery Swipe transitions (outgoing glides left, incoming springs right)
  *      3. Brushed Highlighter Marker Tape + Hand-Drawn SVG Doodle Arrows & Squiggle Underlines (`Outfit + Caveat`)
  *      4. Early-entry Click-Curiosity CTA (`↙ INTIP PRODUKNYA DI BAWAH`)
- *  - 100% Shopee Video 20:9 Safe Zone (x=135..915, y=228..1118), ZERO mid-video bottom bars in Scenes 1-3
+ *  - Horizontal safe zone (x=135..915); stage lowered 192px by default, check app overlays, ZERO mid-video bottom bars in Scenes 1-3
  */
 import React from "react";
 import {
@@ -81,7 +82,9 @@ const StoryCanvas: React.FC<{ children: React.ReactNode }> = ({ children }) => (
       overflow: "hidden",
     }}
   >
-    {children}
+    <AbsoluteFill style={{ transform: `translateY(${STUDIO_STAGE_OFFSET_Y}px)` }}>
+      {children}
+    </AbsoluteFill>
   </AbsoluteFill>
 );
 
@@ -425,9 +428,9 @@ const Scene4BuyerSpyCTA: React.FC = () => {
         key={`s4-p-${idx}`}
         src={`${SLUG}/studio/${idx === 0 ? "01-angle.png" : "04-angle.png"}`}
         prevSrc={`${SLUG}/studio/${idx === 0 ? "07-angle.png" : "01-angle.png"}`}
-        top={224}
-        width={950}
-        height={920}
+        top={420}
+        width={850}
+        height={510}
         startFrame={idx === 0 ? 0 : b1}
         duration={idx === 0 ? b1 : S4_DUR - b1}
         mode={idx === 0 ? "swipeIn" : "pullOut"}
@@ -482,7 +485,7 @@ const Scene4BuyerSpyCTA: React.FC = () => {
 export const Style3PovOrganicStoryTemplate: React.FC = () => (
   <AbsoluteFill style={{ background: C.bg }}>
     <FontLoader />
-    <StudioTimeline slug={SLUG} scenes={[Scene1OrganicHook, Scene2DailyProof, Scene3FamilyMirror, Scene4BuyerSpyCTA]}
+    <StudioTimeline slug={SLUG} proofOffset={STUDIO_STAGE_OFFSET_Y} scenes={[Scene1OrganicHook, Scene2DailyProof, Scene3FamilyMirror, Scene4BuyerSpyCTA]}
       lengths={[186, 222, 216, 192]} bgm="bgm.mp3" level={0.14}
       effects={[
         [1, 4, 20, "sfx-pop-ui.mp3", 0.44],
