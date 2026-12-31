@@ -81,6 +81,10 @@ template agar builder menggantinya. Tandai copyReviewed true setelah diperiksa.
 python scripts/chroma-key-green-shadow.py job/raw job/public/tas/studio --key-color auto
 ```
 
+Periksa hasilnya dengan `node scripts/check-cutout.mjs job/public/tas/studio`. Untuk foto
+yang terlanjur berlatar putih, pakai `--key-color white` (bukan untuk produk putih, krem,
+atau abu-abu). Rinciannya di [panduan agent](PANDUAN-AGENT.md).
+
 Pilih latar magenta bila produk berwarna hijau. Untuk masker manual tambahkan
 `--mask-dir job/masks` dengan PNG abu-abu bernama sama dan dimensi setara.
 Periksa transparansi dan bayangan secara visual. Batas peringatan warna tersisa

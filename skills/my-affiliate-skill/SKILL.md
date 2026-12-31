@@ -71,7 +71,11 @@ Use 2×2 only if requested. Wait for missing assets if needed.
 
 Compare each image to the original. Check the underside, logos, color, edges and shadow.
 Run `python scripts/chroma-key-green-shadow.py input output --key-color auto` or use
-`--mask-dir masks` with grayscale mattes. Reject mismatched images. Never revive
+`--mask-dir masks` with grayscale mattes. Reject mismatched images.
+If the script refuses a photo, reshoot it on green. Do not switch to another background
+remover: it leaves a white patch around the shadow. For a photo that only exists on white,
+use `--key-color white`, never for white, cream or gray products. Then run
+`node scripts/check-cutout.mjs <studio folder>`; the builder runs it too. Never revive
 the legacy blue-key script. Keep original footage intact for field presets.
 
 ## 3. Write, score and voice

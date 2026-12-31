@@ -81,6 +81,25 @@ python scripts/chroma-key-green-shadow.py job/raw job/public/<slug>/studio --key
 
 Hijau atau magenta hanya untuk pemotongan, bukan warna latar video.
 
+**Jangan membuat foto di latar putih, dan jangan memotong dengan alat lain.** Bayangan di latar putih ikut terbawa sebagai pinggiran putih di video. Bila skrip menolak sebuah foto, buat ulang fotonya di latar hijau.
+
+Fotonya sudah terlanjur berlatar putih, atau PNG-nya sudah punya pinggiran putih:
+
+| Warna produk | Tindakan |
+|---|---|
+| Gelap atau pekat | `python scripts/chroma-key-green-shadow.py job/raw-putih job/public/<slug>/studio --key-color white` |
+| Putih, krem, atau abu-abu | Buat ulang di latar hijau |
+
+Tambahkan `--open-holes` hanya bila ada celah produk yang masih putih, misalnya lubang gagang tas. Jangan dipakai bila bagian putih itu label atau logo.
+
+Setelah memotong, periksa tepinya:
+
+```sh
+node scripts/check-cutout.mjs job/public/<slug>/studio
+```
+
+Semua foto harus `BERSIH`. Pembuat proyek juga menolak foto yang belum bersih. Isi `"cutoutReviewed": true` di brief hanya bila bagian putih itu memang milik produk, misalnya sol sepatu putih, dan kamu sudah melihatnya pada ukuran penuh.
+
 **4. Tulis naskah.** Ikuti [referensi 15](references/15-buyer-workflow.md). Satu video, satu pertanyaan pembeli, 3–5 bagian, 14–35 detik. Setiap klaim harus punya sumber penjual. Naskah harus lolos sebelum membuat suara:
 
 ```sh
@@ -113,7 +132,7 @@ npx remotion still src/index.ts Affiliate preview-1.png --frame=45
 - [ ] Warna latar di preview sama dengan hasil undian, di semua bagian. Bila `#92E0FD`, palet tidak terpasang: ulangi langkah 6. (Style 7–10 menampilkan media di latar, jadi periksa warna bidang judul, teks, dan tombolnya.)
 - [ ] Font sesuai daftar style.
 - [ ] Tidak ada teks contoh dari template yang tersisa.
-- [ ] Bentuk, warna, logo, dan jumlah produk sama dengan foto asli. Tidak ada tepi hijau atau kotak di sekitar produk.
+- [ ] Bentuk, warna, logo, dan jumlah produk sama dengan foto asli. Tidak ada tepi hijau, pinggiran putih, atau kotak di sekitar produk.
 - [ ] Teks tidak tertutup produk, tidak terpotong, dan masih terbaca di ukuran ponsel.
 - [ ] Tidak ada klaim, harga, diskon, atau testimoni tanpa sumber.
 

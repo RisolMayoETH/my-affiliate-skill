@@ -1,3 +1,4 @@
+import { checkCutouts, inspect } from "../scripts/check-cutout.mjs";
 import { test } from "node:test";
 import vm from "node:vm";
 import assert from "node:assert/strict";
@@ -191,4 +192,25 @@ test("pick-look locks one look per brief and the builder refuses a missing palet
   assert.equal(run("scripts/pick-look.mjs",file,"--reroll","--style","3","--palette","sage-ink").status,0);
   assert.equal(read(file).studioSource,"Style3PovOrganicStoryTemplate.tsx");
   assert.equal(read(path.join(base,"riwayat-tampilan.json")).length,2);
+});
+test("cutout check rejects pale rims and boxes, accepts clean and genuinely white products",t=>{
+  const base=fs.mkdtempSync(path.join(os.tmpdir(),"tepi uji "));t.after(()=>fs.rmSync(base,{recursive:true,force:true}));
+  const png=(name,body,rim)=>{const f=path.join(base,name),S=300,p=Buffer.alloc(S*S*4);for(let y=0;y<S;y++)for(let x=0;x<S;x++){const inside=x>=60&&x<240&&y>=60&&y<200,under=rim&&x>=60&&x<240&&y>=200&&y<225;if(inside||under)p.set([...(inside?body:rim),255],(y*S+x)*4);}
+    const r=spawnSync("ffmpeg",["-v","error","-y","-f","rawvideo","-pix_fmt","rgba","-s","300x300","-i","-","-frames:v","1",f],{input:p});assert.equal(r.status,0,String(r.stderr));return f;};
+  const clean=png("bersih.png",[90,40,20]),pale=png("pucat.png",[90,40,20],[225,224,220]),white=png("putih.png",[240,240,238]);
+  assert.equal(inspect(clean).problem,null);assert.equal(inspect(white).problem,null);assert.match(inspect(pale).problem,/putih atau abu-abu/);
+  const box=path.join(base,"kotak.png");spawnSync("ffmpeg",["-v","error","-y","-f","lavfi","-i","color=white:s=300x300","-frames:v","1",box]);assert.match(inspect(box).problem,/kotak/);
+  assert.throws(()=>checkCutouts([clean,pale]),/pucat\.png[\s\S]*#00FF00/);assert.doesNotThrow(()=>checkCutouts([clean,white]));assert.doesNotThrow(()=>checkCutouts([pale],true));
+});
+test("studio builder stops on pale rims until cleaned or reviewed",t=>{
+  const base=fs.mkdtempSync(path.join(os.tmpdir(),"studio uji "));t.after(()=>fs.rmSync(base,{recursive:true,force:true}));
+  const write=(f,v)=>{const x=path.join(base,f);fs.mkdirSync(path.dirname(x),{recursive:true});fs.writeFileSync(x,typeof v==="string"?v:JSON.stringify(v));};
+  const brief={...read("examples/studio.json"),style:3,slug:"uji",studioSource:"Style3PovOrganicStoryTemplate.tsx",copyReviewed:true,palette:"oat-cherry",transcript:"tr.json",qa:"qa.json",extraAssets:[]},qa=read("examples/qa-buyer.json");delete qa.synthetic;
+  const tr={fps:30,delay:8,totalFrames:450,scenes:qa.approvedText.slice(0,3).map((text,i)=>({text,id:"beat"+i,startFrame:i?150*i:8,endFrame:150*(i+1)-25}))};qa.approvedText=tr.scenes.map(s=>s.text);
+  write("tr.json",tr);write("qa.json",qa);const src=fs.readFileSync("templates/"+brief.studioSource,"utf8");write(brief.studioSource,src);
+  const S=200,shot=(f,rim)=>{const p=Buffer.alloc(S*S*4);for(let y=40;y<150;y++)for(let x=40;x<160;x++)p.set(y<130?[90,40,20,255]:rim?[225,224,220,255]:[0,0,0,60],(y*S+x)*4);const x=path.join(base,"public/uji/studio",f);fs.mkdirSync(path.dirname(x),{recursive:true});assert.equal(spawnSync("ffmpeg",["-v","error","-y","-f","rawvideo","-pix_fmt","rgba","-s","200x200","-i","-","-frames:v","1",x],{input:p}).status,0);};
+  const files=[...new Set([...src.matchAll(/([\w.-]+\.(?:png|webp|jpe?g|mp3|wav))\b/g)].map(m=>m[1].replaceAll("product_slug","uji")))],pics=files.filter(f=>/\.png$/.test(f));assert.ok(pics.length);
+  for(const f of files)if(/\.(mp3|wav)$/.test(f))write("public/uji/audio/"+f,"fixture");write("public/uji/audio/uji-vo.mp3","fixture");pics.forEach(f=>shot(f,false));shot(pics[0],true);
+  let n=0;const build=o=>{write("brief.json",{...brief,...o});return spawnSync(process.execPath,["scripts/create-project.mjs",path.join(base,"brief.json"),path.join(base,"hasil"+n++)],{encoding:"utf8"});};
+  let r=build({});assert.notEqual(r.status,0);assert.match(r.stderr,/Tepi foto belum bersih/);assert.ok(r.stderr.includes(pics[0]));r=build({cutoutReviewed:true});assert.equal(r.status,0,r.stderr);shot(pics[0],false);r=build({});assert.equal(r.status,0,r.stderr);
 });

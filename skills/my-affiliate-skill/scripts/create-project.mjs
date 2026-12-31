@@ -1,4 +1,5 @@
 import { review } from "./check-script.mjs";
+import { checkCutouts } from "./check-cutout.mjs";
 import { choose } from "./palettes.mjs";
 import fs from "node:fs";
 import path from "node:path";
@@ -154,6 +155,10 @@ try {
     if (beats.length === 5) assets.add(slug + "/studio/proof-b.png");
     b.voice = slug + "/audio/" + slug + "-vo.mp3";
     for (const item of b.extraAssets ?? []) assets.add(item);
+    checkCutouts(
+      [...assets].filter((a) => a.startsWith(slug + "/studio/") && /\.(png|webp)$/i.test(a)).map((a) => local(path.join(base, "public"), a)),
+      b.cutoutReviewed === true,
+    );
   } else {
     check(b.shots?.length === beats.length, "Provide one shot per beat");
     for (const shot of b.shots) {

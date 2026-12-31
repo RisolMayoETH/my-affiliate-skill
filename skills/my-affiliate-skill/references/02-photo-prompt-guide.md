@@ -32,6 +32,8 @@ Inspect EVERY screenshot the user provides and extract an exact factual inventor
   2. Then attach the clean **Shot 1** result (alongside 1 clean detail ref photo if needed) as your **primary reference in Muse** when generating **Shots 2–8**! Because Muse no longer sees noisy Shopee text/banners, every angle stays **99% identical** in shape, color, handle/logo, and material!
 
 ### Rule B — 100% Solid Flat Chroma-Key Green Background (Built-In Shadow Preserved)
+NEVER generate on white. A gray shadow on white cannot be separated cleanly and shows up as a pale patch around the product.
+
 Every single prompt MUST explicitly enforce:
 - `"100% solid flat chroma-key green background — uniform pure green edge-to-edge with ZERO gradient, ZERO vignetting, ZERO dark corners"`
 - `"ZERO Shopee banners, ZERO text, ZERO stickers, ZERO numbers, ZERO watermarks, ZERO tables, ZERO walls, ZERO room props, ZERO hands"`

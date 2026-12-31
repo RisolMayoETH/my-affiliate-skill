@@ -1,3 +1,16 @@
+# Verifikasi pembersih tepi foto (31 Desember 2026)
+
+| Pemeriksaan | Hasil |
+|---|---|
+| Tes Node dan Python | 29 dan 9 lolos. Kompilasi TypeScript tidak dijalankan karena berkas TSX tidak berubah |
+| Latar putih | 16 foto sepatu yang sudah bersih ditempel ke latar putih lalu dipotong lagi. Selisih yang terlihat paling banyak 0,54% luas produk |
+| PNG berpinggiran putih | Potongan handuk dari video asli: tepi pucat 27% dan 39% menjadi di bawah 1% |
+| Produk putih dan abu-abu | Ditolak, dengan saran membuat ulang di latar hijau |
+
+Belum diuji dengan foto asli hasil generator yang berlatar putih, dan belum dijalankan di Windows.
+
+---
+
 # Verifikasi 2.0.0-rc.4
 
 Basis GitHub: `adcefb60e24ff570b1287ff48fc5586f02dcf0c1`. Pengujian lokal dengan Node, Python, FFmpeg dan Remotion 4.0.551.
